@@ -57,9 +57,25 @@ In the **`scenario`** stage, the climate also varies from year to year,
 but rather than observed variability, a predicted climate scenario is
 used.
 
-Calibration Interface
-=====================
 
+Loop Order
+----------
+
+Run mode
+--------
+
+Parameters
+----------
+
+Inputs/Outputs
+--------------
+[[images/dvmdostem-overview.png]]
+
+Cohort/Grid/Regional
+--------------------
+
+Calibration Interface
+---------------------
 
 Extrapolation Interface
-=======================
+-----------------------
