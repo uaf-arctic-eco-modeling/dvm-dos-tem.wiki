@@ -36,8 +36,8 @@ the seasons, but from year to year the calculations will be carried out using
 the same annual cycles. Equlibrium run stage is used in the calibration mode, 
 and is typically the first stage run for any complete simulation. There are 
 constants set in the model's source code that define the minimum and maximun
-number of years to run in `eq` stage in the event that an internal equilibrium is
-not reached.
+number of years to run in `eq` stage in the event that an internal equilibrium 
+is not reached.
 
 ### spinup (sp)
 
@@ -75,7 +75,9 @@ The dvmdostem program requires 3 types of information in order to run:
  - Parameters
  - Input (driving) data
 
-All outputs from dvmdostem are in the NetCDF file format, but there are several "shapes" of NetCDF file that are produced (different dimensions, variables, ordering etc).
+All outputs from dvmdostem are in the NetCDF file format, but there are several
+"shapes" of NetCDF file that are produced (different dimensions, variables, 
+ordering etc).
 
 [[images/dvmdostem-overview.png]]
 
