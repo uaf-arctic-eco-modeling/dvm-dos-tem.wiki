@@ -1,6 +1,3 @@
-Key Concepts and Terms
-======================
-
 There are several key terms used within the dvmdostem model/framework:
 
 * Run Stages
