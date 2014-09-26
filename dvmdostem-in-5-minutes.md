@@ -3,5 +3,7 @@ and dynamic soil.
 
 The software is written in C++.
 
-??
+The application stack looks like this:
+
+[[images/dvmdostem-stack.png]]
 
