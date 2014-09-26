@@ -1,5 +1,9 @@
-Calibration Interface
----------------------
+`dmvdostem` has two primary "modes":
+ * Extrapolation Mode
+ * Calibration Mode
+
+Calibration Mode (interface)
+----------------------------
 The calibration interface to dvmdostem provides a way to dynamically view the
 progress of a dvmdostem simulation in the `eq` run stage as well as pause 
 the simulation and modify certain run-time variables before resuming the 
@@ -19,3 +23,6 @@ the `json` files in your `/tmp` directory.
 The arrangement is depicted in the image below.
 
 [[images/dvmdostem-calibration.png]]
+
+Extrapolation Mode (interface)
+------------------------------
