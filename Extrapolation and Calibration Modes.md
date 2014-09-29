@@ -2,6 +2,10 @@
  * Extrapolation Mode
  * Calibration Mode
 
+### Extrapolation Mode (interface)
+
+MORE INFO....
+
 ### Calibration Mode (interface)
 
 The calibration interface to dvmdostem provides a way to dynamically view the
@@ -39,5 +43,3 @@ with the `--help` flag:
                           [--tar-cmtname {heath tundra,shrub tundra,tussock tundra,BLANK,wet sedge tundra,deciduous forest,black spruce forest,maritime forest,white spruce forest} | --tar-cmtnum {7,4,5,0,6,3,1,8,2}]
                           [--list-caltargets] [-l LOGLEVEL]
 
-
-### Extrapolation Mode (interface)
