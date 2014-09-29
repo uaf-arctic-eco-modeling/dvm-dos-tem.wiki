@@ -1,11 +1,15 @@
-Welcome to the wiki for dvmdostem.
-
---> See pages at right for more info -->
+Welcome to the wiki for dvmdostem!
+ 
+--> Special Topic Pages -->
 
 **Please update as you see fit!**
 
-#### Overview
+##### Overview
 
 The general technology stack:
 
 [[images/dvmdostem-stack.png]]
+
+The general idea:
+
+[[images/dvmdostem-overview.png]]
