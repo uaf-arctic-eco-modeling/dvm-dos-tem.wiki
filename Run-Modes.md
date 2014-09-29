@@ -2,8 +2,8 @@
  * Extrapolation Mode
  * Calibration Mode
 
-Calibration Mode (interface)
-----------------------------
+### Calibration Mode (interface)
+
 The calibration interface to dvmdostem provides a way to dynamically view the
 progress of a dvmdostem simulation in the `eq` run stage as well as pause 
 the simulation and modify certain run-time variables before resuming the 
@@ -24,5 +24,20 @@ The arrangement is depicted in the image below.
 
 [[images/dvmdostem-calibration.png]]
 
-Extrapolation Mode (interface)
-------------------------------
+#### Calibration Viewer
+
+Right now our calibration viewer consists of the `ExpandingWindow.py` python
+script in the `calibration/` directory. "Expanding Window" refers to the fact 
+that the x-axis of the plot will adjust its range to accommodate the `.json` 
+files present in `/tmp/`. There is much more info about the script available
+with the `--help` flag:
+
+    $ ./calibration/ExpandingWindow.py
+    usage: ExpandingWindow.py [-h] [--pft {0,1,2,3,4,5,6,7,8,9}]
+                          [--suite {Environment,Soil,VegSoil,Vegetation}]
+                          [--list-suites]
+                          [--tar-cmtname {heath tundra,shrub tundra,tussock tundra,BLANK,wet sedge tundra,deciduous forest,black spruce forest,maritime forest,white spruce forest} | --tar-cmtnum {7,4,5,0,6,3,1,8,2}]
+                          [--list-caltargets] [-l LOGLEVEL]
+
+
+### Extrapolation Mode (interface)
