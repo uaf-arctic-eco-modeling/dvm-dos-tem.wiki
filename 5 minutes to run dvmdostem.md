@@ -73,8 +73,3 @@ for controlling/working with the calibration viewer. Try
 `./calibration/ExpandingWindow.py --help`
 
 [[images/dvmdostem-cal-example.png]] 
-
-
-The general technology stack (dependencies) looks like this:
-
-[[images/dvmdostem-stack.png]]
