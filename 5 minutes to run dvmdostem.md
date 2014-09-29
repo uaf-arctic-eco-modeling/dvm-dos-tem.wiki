@@ -67,6 +67,10 @@ Now in the first window, start the simulation:
 
 The simulation should run a 100 year "warm-up" period and then stop and
 ask for input. The calibration viewer should update to show the progress.
+In the calibration viewer, you can change the PFT that is being displayed
+with the (incredibly ugly) buttons on the right. There are more options
+for controlling/working with the calibration viewer. Try 
+`./calibration/ExpandingWindow.py --help`
 
 [[images/dvmdostem-cal-example.png]] 
 
