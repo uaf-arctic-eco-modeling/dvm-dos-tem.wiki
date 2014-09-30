@@ -30,7 +30,12 @@ ordering etc).
 
 ### restart-xx.nc files
 
+These are "snapshot" files that contain enough info to start the next run-stage.
+
 ### cmtxxx-xxx-xx.nc files
+
+These have detailed output about a single cohort.
 
 ### output-xx.nc files
 
+These have less detailed output from many cohorts.
