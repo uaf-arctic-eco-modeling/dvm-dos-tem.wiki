@@ -14,6 +14,7 @@ mixture of Python, R, and shell scripts.
 Clone from github, checkout the devel branch
 
     $ git clone git@github.com:ua-snap/dvm-dos-tem
+    $ git checkout devel
 
 ### Install dependencies
 
