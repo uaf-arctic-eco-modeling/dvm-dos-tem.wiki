@@ -18,3 +18,5 @@ typically be done with code from the master branch. The `devel` branch
 is our "almost production" code. We perform tests before merging 
 into `devel` and generally try to keep the `devel` branch stable 
 and readily usable.
+
+This page seems to be full of good advice: http://sethrobertson.github.io/GitBestPractices/
