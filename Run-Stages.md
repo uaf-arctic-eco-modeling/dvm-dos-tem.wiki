@@ -21,7 +21,7 @@ the same annual cycles. Equlibrium run stage is used in the calibration mode,
 and is typically the first stage run for any complete simulation. There are 
 constants set in the model's source code that define the minimum and maximun
 number of years to run in `eq` stage in the event that an internal equilibrium 
-is not reached.
+is not reached. 
 
 ### spinup (sp)
 
