@@ -1,3 +1,14 @@
+
+# Overview
+
+There are several ways to set yourself up to use and work with `dmvdostem`. They are:
+
+1. A dual boot or standalone machine -  the OS installation and setup process is basically the same.
+1. A "hand built" VM, provided by VirtualBox, probably with GUI/desktop environment.
+1. A "Vagrant built" VM, provided by VirtualBox, probably a server accessed by `ssh`.
+
+
+
 We are using a tool called "Vagrant" to provide a standardized and quick-to-setup 
 development environment for working with dvmdostem. The goal of using Vagrant is
 that you can have a fully functioning dvmdostem running in less than 15 minutes.
