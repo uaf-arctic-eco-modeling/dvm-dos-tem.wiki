@@ -1,3 +1,7 @@
+This page gives a very high level view of how to get started with `dvmdostem`.
+If this does not feel like enough information for you to get started, see the 
+longer (more minutes) tutorials.
+
 The dvmdostem software simulates terrestrial ecosystems with dynamic vegetation, 
 and dynamic soil.
 
@@ -8,6 +12,14 @@ successfully run dvmdostem on Fedora 20, Ubuntu 12.04, and MacOSX 10.9.
 The main simulation software is written in C++. The supporting software
 (visualization, pre processing, post processing, and analysis) is written in a 
 mixture of Python, R, and shell scripts.
+
+We are using a tool called [Vagrant](http://www.vagrantup.com) that helps to 
+provide a pre-configured Virtual Machine. Vagrant helps to manage the specific 
+settings and configurations for the Virtual Machine, and provides a quick way 
+to get a repeatable, "clean", development environment running for `dvmdostem`. 
+But depending on your specific needs and experience, it may not be the best 
+option for you. For more options see: TODO:add link (longer tutorial?)!
+
 
 ### Getting dvmdostem
 
