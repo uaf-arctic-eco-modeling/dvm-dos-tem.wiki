@@ -145,13 +145,16 @@ Multi-site, different loop order:
 
 ### Running, Calibration
 
-Open one terminal window (`vagrant ssh`) session for running the model itself. 
-Open a second `vagrant ssh` session for running a calibration viewing script.
-In the second window, start the calibration viewer:
+You will need one terminal window (`vagrant ssh` session) for running the model 
+itself and an additional terminal for running the calibration viewing script. With 
+more terminals open you can simultaneously run more instances of the calibration
+viewing script.
+
+In one window, start the calibration viewer:
 
     [vagrant@localhost dvm-dos-tem (devel)]$ ./calibration/ExpandingWindow.py
 
-Now in the first window, start the simulation:
+Now in another window, start the simulation:
 
     [vagrant@localhost dvm-dos-tem (devel)]$ ./dvmdostem --cal-mode
 
