@@ -1,6 +1,8 @@
+### Overview 
+
 This page gives a very high level view of how to get started with `dvmdostem`.
-If this does not feel like enough information for you to get started, see the 
-longer (more minutes) tutorials.
+If this does not feel like enough information for you to get started, check out
+some of the longer tutorials.
 
 The dvmdostem software simulates terrestrial ecosystems with dynamic vegetation, 
 and dynamic soil.
@@ -14,75 +16,170 @@ The main simulation software is written in C++. The supporting software
 mixture of Python, R, and shell scripts.
 
 We are using a tool called [Vagrant](http://www.vagrantup.com) that helps to 
-provide a pre-configured Virtual Machine. Vagrant helps to manage the specific 
-settings and configurations for the Virtual Machine, and provides a quick way 
-to get a repeatable, "clean", development environment running for `dvmdostem`. 
-But depending on your specific needs and experience, it may not be the best 
-option for you. For more options see: TODO:add link (longer tutorial?)!
+provide a pre-configured Virtual Machine (VM). Vagrant helps to manage the specific 
+settings and configurations for the VM, and provides a quick way 
+to get a repeatable, "clean", development environment with all the appropriate
+packages installed so that `dvmdostem` and associated tools will run with 
+minimum fuss. 
 
+> Note: Depending on your specific needs and experience, this may not be the best 
+option for you. For more options see: (45-minutes-to-run-dvmdostem)[http:://???]
 
-### Getting dvmdostem
+### Getting started
 
-Clone from github, checkout the devel branch
+Install Vagrant: https://www.vagrantup.com/downloads.html
 
-    $ git clone git@github.com:ua-snap/dvm-dos-tem
-    $ git checkout devel
+Install VirtualBox: https://www.virtualbox.org/wiki/Downloads
+> Note: Make sure to get and install the Extension Pack for Virtual Box.
 
-### Install dependencies
+Next you need a Vagrantfile with instructions so that Vagrant knows how to 
+assemble and configure the VM. For `dvmdostem` the Vagrantfile and an associated
+directory titled `vagrant/` are stored in the root of the project and are kept
+in version control. Clone the repo to get the files:
 
-Make sure you have all the right stuff. 
- 
-    $ yum install -y git gcc-c++ jsoncpp-devel \
-    readline-devel netcdf-devel netcdf-cxx-devel \
-    boost-devel
-    
-    # must install after netcdf to
-    # get proper netcdf build!
-    $ yum install openmpi-devel
+    (host)$ git clone git@github.com:<your-fork>/dvm-dos-tem.git
+    (host)$ cd dvm-dos-tem
 
-    # for the calibration viewing scripts:
-    $ yum install python-matplotlib python-matplotlib-wx \
-    netcdf4-python python-ipython"
+> Note: Cloning the repo from github, will mean that you keep a copy of
+`dvmdostem` on your host computer, even though you may do most of your work on the 
+guest VM. This is not really a problem.
+
+### Building your VM
+
+The Vagrantfile is essentially a Ruby script with instructions for how to 
+download an operating system image, install it through a Virtual Machine 
+provider (Virtual Box), and further install packages inside the Virtual Machine.
+
+The machine specified in the Vagrantfile is roughly this:
+
+ * Fedora 20, ~0.75GB RAM, 4 CPUs
+ * Has a handful variety of software libraries installed.
+ * Has clones of `dvmdostem`.
+ * Has settings specific to our lab or working group.
+
+#### Host Requirements
+
+ * Depending on the specifications of your host computer, you may need to 
+adjust the RAM and number of CPUs given to the guest by modifying the Vagrantfile.
+
+ * You will need an ssh client, ssh keys for your host setup with Github, and an
+ ssh-agent running with your keys added. Vagrant will handle forwarding these keys 
+ to your guest VM so that your guest can easily connect with github and even `atlas`.
+
+ * You will need an X Windows Server installed on the host. On Fedora, Ubuntu, and OSX
+ should be available through the pacakge manager if not installed by default. 
+ For Windows, see Special Note.
+
+##### Special Note for Windows Hosts:
+
+To get ssh and other tools, install [Cygwin/X](x.cygwin.com)
+
+ * Make sure to install various x-tools, git, openssh, more?
+
+Open a cygwin shell
+
+ * One time only: 
+  - create keys `ssh-keygen -t rsa`
+
+ * Each time you open a shell: 
+  - Start ssh-agent: eval `ssh-agent -s`
+  - Add key to agent: `ssh add ~/.ssh/id_rsa`
+
+ * After cloning, but before running `vagrant up`, make sure that all the files
+in your `dvm-dos-tem/vagrant` directory have Unix style line-endings.
+
+Build the VM. This can take several minutes, especailly if you do not already have
+the base image for the VM cached locally:
+
+    (host)$ vagrant up
+
+> Note: You will want a decent internet connection for this!
+
+The output from `vagrant up` is pretty informative as to what is happening, especially
+when paired with the Vagrantfile.
+
+### Using your VM
+
+If the `vagrant up` command succeeds without any terribly alarming warnings, you
+should not have a virtual machine running. You can find out more about the machine
+with by using `vagrant`.
+
+    (host)$ vagrant status
+
+This is a "server installation" in the sense that it does not have a desktop or 
+graphical environment installed. So you access the VM through `ssh`, in more or less 
+the same way you would interact with `atlas`. To access your VM, use:
+
+    (host)$ vagrant ssh
+
+This will attempt to connect to github with appropriate permissions, and should 
+eventually give you a shell on your new VM:
+
+    Last login: Thu Apr  2 18:28:00 2015 from 10.0.2.2
+    [vagrant@localhost ~]$
+
+If there were no errors in the `vagrant up` step, then you should have copies of 
+`dvmdostem` and `ddtv` in the home directory:
+
+    [vagrant@localhost ~]$ ls
+     ddtv dvm-dos-tem
+
+In addition, the following things should be setup:
+
+ * `devel` branch checked out in main repo
+ * remote repository point to github.com:ua-snap named `upstream`
+ * already installed boost, netcdf, jsoncpp, vim, gitk, git gui, qt-creator, 
+ ipython, gdal, and more
+ * conveniences added to `~/.bashrc` file 
+ * X-11 forwarding setup so that you can use graphical tools on your VM.
+
+When you are finished working with the VM, you can logout and then shutdown the VM:
+
+    [vagrant@localhost ~]$ exit
+
+At this point your VM is still running, which you will see if you check `vagrant status`.
+To shutdown the VM, run:
+
+    (host)$ vagrant halt
 
 ### Compile the model
     
-    $ make
+    [vagrant@localhost ~]$ cd dvm-dos-tem
+    [vagrant@localhost dvm-dos-tem (devel)]$ make
 
     Or:
 
-    $ scons
+    [vagrant@localhost dvm-dos-tem (devel)]$ scons
 
 ### Running
 
 Single site, nothing special:
 
-    $ ./dvmdostem
+    [vagrant@localhost dvm-dos-tem (devel)]$ ./dvmdostem
 
 Multi-site
 
-    $ ./dvmdostem --ctrl-file config/controlfile_regn.txt
+    [vagrant@localhost dvm-dos-tem (devel)]$ ./dvmdostem --ctrl-file config/controlfile_regn.txt
 
 Multi-site, different loop order:
 
-    $ ./dvmdostem --ctrl-file config/controlfile_regn.txt --loop-order space-major
+    [vagrant@localhost dvm-dos-tem (devel)]$ ./dvmdostem --ctrl-file config/controlfile_regn.txt --loop-order space-major
 
 ### Running, Calibration
 
-Open one terminal window for running the model itself. Open a 
-second terminal window for running a calibration viewing script.
+Open one terminal window (`vagrant ssh`) session for running the model itself. 
+Open a second `vagrant ssh` session for running a calibration viewing script.
 In the second window, start the calibration viewer:
 
-    $ ./calibration/ExpandingWindow.py
+    [vagrant@localhost dvm-dos-tem (devel)]$ ./calibration/ExpandingWindow.py
 
 Now in the first window, start the simulation:
 
-    $ ./dvmdostem --cal-mode
+    [vagrant@localhost dvm-dos-tem (devel)]$ ./dvmdostem --cal-mode
 
 The simulation should run a 100 year "warm-up" period and then stop and
-ask for input. The calibration viewer should update to show the progress.
-In the calibration viewer, you can change the PFT that is being displayed
-with the (incredibly ugly) buttons on the right. There are more options
-for controlling/working with the calibration viewer. Try 
-`./calibration/ExpandingWindow.py --help`
-
+ask for input. The graphs in the calibration viewer should update to show the 
+progress. In the calibration viewer, you can change the PFT that is being 
+displayed with the (incredibly ugly) buttons on the right. Both `dvmdostem` 
+and the calibration viewer have more information visible with the `--help` flag.
 [[images/dvmdostem-cal-example.png]] 
