@@ -36,7 +36,8 @@ the calibration plotting. Especially true if you can't allocate enough RAM and
 disk space.
 * You will have to install and manage the virtual machine
 * There are many small adjustments that make working on the VirtualMachine more or 
-less comfortable, and it can be time consuming to track these down. E.g.:
+less comfortable, and it can be time consuming to track these down. Guest additions 
+should fix most of these issues, but can be tricky to install.E.g.:
  - flexible screen size
  - networking
  - shared clipboards
