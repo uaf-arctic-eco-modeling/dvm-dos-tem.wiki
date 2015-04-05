@@ -51,8 +51,14 @@ in version control. Clone the repo to get the files:
     (host)$ cd dvm-dos-tem
 
 > Note: Cloning the repo from github, will mean that you keep a copy of
-`dvmdostem` on your host computer, even though you may do most of your work on the 
-guest VM. This is not really a problem.
+`dvmdostem` on your host computer, even though you will likely do most of your 
+work on the guest VM. While slightly awkward, this is not really a problem. 
+
+> Note: The Vagrant VM is setup such that the project directory on the host (dvm-dos-tem)
+is shared with the guest. In the guest, the folder is mounted at `/vagrant/`. In theory
+it should be possible to do most of your work on the host machine (using your normal editor)
+and compile and run on the guest machine, but we've encountered some issues with NetCDF, 
+and have found it easier to simply do all work inside the guest machine.
 
 ### Building your VM
 
