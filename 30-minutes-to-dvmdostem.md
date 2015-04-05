@@ -26,13 +26,14 @@ best option for you. For more options see the longer tutorial: [90-minutes-to-dv
  * Depending on the specifications of your host computer, you may need to 
 adjust the RAM and number of CPUs given to the guest by modifying the Vagrantfile.
 
- * You will need an ssh client, ssh keys for your host setup with Github, and an
- ssh-agent running with your keys added. Vagrant will handle forwarding these keys 
- to your guest VM so that your guest can easily connect with github and even `atlas`.
+ * On your host computer, you will need an ssh client, your ssh keys need to be setup
+with Github, and you will need to have an ssh-agent running with your keys added. 
+These components allow the Vagrant VM to make connections to Github and `atlas`.
 
  * You will need an X Windows Server installed on the host. On Fedora, Ubuntu, and OSX
- should be available through the pacakge manager if not installed by default. 
- For Windows, see Special Notes in the longer tutorial: [90-minutes-to-dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/90-minutes-to-dvmdostem).
+hosts, the X Windows system should be available through the pacakge manager if it is not
+already installed. On Windows hosts, see the "Special Notes" section in the longer tutorial: 
+[90-minutes-to-dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/90-minutes-to-dvmdostem).
 
 ### Getting started
 
