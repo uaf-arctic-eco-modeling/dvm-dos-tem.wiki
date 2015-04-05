@@ -1,8 +1,8 @@
 ### Overview 
 
-This page gives a very high level view of how to get started with `dvmdostem`.
-If this does not feel like enough information for you to get started, check out
-some of the longer tutorials.
+This page gives a very high level view of how to get started with `dvmdostem` by
+using a Virtual Machine provided by Vagrant. If this does not feel like enough 
+information for you to get started, check out some of the longer tutorials.
 
 We have desinged dvmdostem to run on *nix systems, although the build system is 
 not robust enough to automatically configure for a given system. We have
