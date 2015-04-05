@@ -19,8 +19,8 @@ to get a repeatable, "clean", development environment with all the appropriate
 packages installed so that `dvmdostem` and associated tools will run with 
 minimum fuss. 
 
-> Note: Depending on your specific needs and experience, this may not be the best 
-option for you. For more options see the longer tutorial: [90-minutes-to-dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/90-minutes-to-dvmdostem)
+> Note: Depending on your specific needs and experience, Vagrant may not be the 
+best option for you. For more options see the longer tutorial: [90-minutes-to-dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/90-minutes-to-dvmdostem)
 
 #### Host Requirements
 
