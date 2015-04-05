@@ -48,8 +48,24 @@ should fix most of these issues, but can be tricky to install.E.g.:
 
 ## Vagrant Built VM
 
-* Tradeoffs?
+"Vagrant" is a tool to help provide a standardized and quick-to-setup 
+development environment for working with dvmdostem. The goal of using Vagrant is
+that you can have a fully functioning dvmdostem running in less than 15 minutes.
 
+Vagrant is a tool that helps in creating and managing virtual machine 
+environments. Vagrant does not actually provide the Virtual Macine, so you also
+need a Virtualization Software on you computer. Virtual Box is reccomended
+becuase a) we have tried it and b) it is free.
+
+* Once you have your host correctly setup, it is easy to setup and tear-down a
+complete development environment
+* Development environments are easily managed and controlled
+* It is possible to have several different development environments on one host 
+computer
+* If you somehow ruin the development environment, you can simply re-create it.
+* Allows standardization between the development environments for different team 
+members
+* May require special knowledge (git, ssh, ssh-agent) to get the host setup correctly.
 For the general setup notes, see the shorter tutorial: [30-minutes-to-dvm-dos-tem](https://github.com/ua-snap/dvm-dos-tem/wiki/30-minutes-to-dvmdostem).
 
 > Special Note for Windows Hosts:
@@ -59,22 +75,13 @@ For the general setup notes, see the shorter tutorial: [30-minutes-to-dvm-dos-te
 >  * One time only: 
 >   - create keys `ssh-keygen -t rsa`
 >  * Each time you open a shell: 
->   - Start ssh-agent: eval `ssh-agent -s`
+>   - Start ssh-agent: 
+        eval `ssh-agent -s`
 >   - Add key to agent: `ssh add ~/.ssh/id_rsa`
 >  * After cloning, but before running `vagrant up`, make sure that all the files
 > in your `dvm-dos-tem/vagrant` directory have Unix style line-endings.
  
-
-We are using a tool called "Vagrant" to provide a standardized and quick-to-setup 
-development environment for working with dvmdostem. The goal of using Vagrant is
-that you can have a fully functioning dvmdostem running in less than 15 minutes.
-
-Vagrant is a tool that helps in creating and managing virtual machine 
-environments. Vagrant does not actually provide the Virtual Macine, so you also
-need a Virtualization Software on you computer. Virtual Box is reccomended
-becuase a) we have tried it and b) it is free.
-
-The steps to running dvmdostem with Vagrant and Virtual Box are (should be?):
+Roughly, the steps to running dvmdostem with Vagrant and Virtual Box are (should be?):
 
 1) Download and install VirtualBox on your computer. Install the Extension Pack
 too.
@@ -110,4 +117,4 @@ your new machine with `vagrant ssh`):
 
     $ ./dvmdostem --help
     
-Choose your settings and your are off to the races!> 
+Choose your settings and your are off to the races!>
