@@ -122,36 +122,34 @@ If there were no errors in the `vagrant up` step, then you should have copies of
 `dvmdostem` and `ddtv` in the home directory:
 
     [vagrant@localhost ~]$ ls
-     ddtv dvm-dos-tem
+    ddtv dvm-dos-tem
 
 In addition, the following things should be setup:
 
- * `devel` branch checked out in main repo
- * remote repository point to github.com:ua-snap named `upstream`
- * already installed boost, netcdf, jsoncpp, vim, gitk, git gui, qt-creator, 
+ * The `devel` branch is checked out in the main repo
+ * Remote repository points to github.com:ua-snap named `upstream`
+ * Already installed boost, netcdf, jsoncpp, vim, gitk, git gui, qt-creator, 
  ipython, gdal, and more
- * conveniences added to `~/.bashrc` file 
+ * Conveniences added to `~/.bashrc` file 
  * X-11 forwarding setup so that you can use graphical tools on your VM.
 
 When you are finished working with the VM, you can logout and then shutdown the VM:
 
     [vagrant@localhost ~]$ exit
-
-At this point your VM is still running, which you will see if you check `vagrant status`.
-To shutdown the VM, run:
-
     (host)$ vagrant halt
 
 ### Compile the model
     
+Using Make:
+
     [vagrant@localhost ~]$ cd dvm-dos-tem
     [vagrant@localhost dvm-dos-tem (devel)]$ make
 
-    Or:
+Or using Scons:
 
     [vagrant@localhost dvm-dos-tem (devel)]$ scons
 
-### Running
+### Running the model
 
 Single site, nothing special:
 
@@ -183,3 +181,7 @@ progress. In the calibration viewer, you can change the PFT that is being
 displayed with the (incredibly ugly) buttons on the right. Both `dvmdostem` 
 and the calibration viewer have more information visible with the `--help` flag.
 [[images/dvmdostem-cal-example.png]] 
+
+### Plotting, Pre and Post Analysis
+
+To be continued...
