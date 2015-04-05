@@ -23,7 +23,8 @@ when switching operating systems.
 * Other Tradeoffs?
 * Setup notes
  - Recommend using Fedora or Ubuntu
- - Recommend consulting the Vagrantfile for the list of packages to install
+ - Recommend consulting the [Vagrantfile](https://github.com/ua-snap/dvm-dos-tem/blob/devel/Vagrantfile) for the list of packages to install
+
 
 ## Hand Built VM
 
