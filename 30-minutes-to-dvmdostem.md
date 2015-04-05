@@ -4,9 +4,6 @@ This page gives a very high level view of how to get started with `dvmdostem`.
 If this does not feel like enough information for you to get started, check out
 some of the longer tutorials.
 
-The dvmdostem software simulates terrestrial ecosystems with dynamic vegetation, 
-and dynamic soil.
-
 We have desinged dvmdostem to run on *nix systems, although the build system is 
 not robust enough to automatically configure for a given system. We have
 successfully run dvmdostem on Fedora 20, Ubuntu 12.04, and MacOSX 10.9.
