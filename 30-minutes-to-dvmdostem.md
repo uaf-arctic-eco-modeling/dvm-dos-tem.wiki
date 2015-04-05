@@ -20,7 +20,7 @@ packages installed so that `dvmdostem` and associated tools will run with
 minimum fuss. 
 
 > Note: Depending on your specific needs and experience, this may not be the best 
-option for you. For more options see: (45-minutes-to-run-dvmdostem)[http:://???]
+option for you. For more options see the longer tutorial: [90-minutes-to-dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/90-minutes-to-dvmdostem)
 
 #### Host Requirements
 
@@ -33,25 +33,7 @@ adjust the RAM and number of CPUs given to the guest by modifying the Vagrantfil
 
  * You will need an X Windows Server installed on the host. On Fedora, Ubuntu, and OSX
  should be available through the pacakge manager if not installed by default. 
- For Windows, see Special Note.
-
-##### Special Note for Windows Hosts:
-
-To get ssh and other tools, install [Cygwin/X](x.cygwin.com)
-
- * Make sure to install various x-tools, git, openssh, more?
-
-Open a cygwin shell
-
- * One time only: 
-  - create keys `ssh-keygen -t rsa`
-
- * Each time you open a shell: 
-  - Start ssh-agent: eval `ssh-agent -s`
-  - Add key to agent: `ssh add ~/.ssh/id_rsa`
-
- * After cloning, but before running `vagrant up`, make sure that all the files
-in your `dvm-dos-tem/vagrant` directory have Unix style line-endings.
+ For Windows, see Special Notes in the longer tutorial: [90-minutes-to-dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/90-minutes-to-dvmdostem).
 
 ### Getting started
 
