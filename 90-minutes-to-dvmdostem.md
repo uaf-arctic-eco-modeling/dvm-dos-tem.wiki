@@ -49,7 +49,20 @@ should fix most of these issues, but can be tricky to install.E.g.:
 ## Vagrant Built VM
 
 * Tradeoffs?
-* Setup notes?
+
+For the general setup notes, see the shorter tutorial: [30-minutes-to-dvm-dos-tem](https://github.com/ua-snap/dvm-dos-tem/wiki/30-minutes-to-dvmdostem).
+
+> Special Note for Windows Hosts:
+> To get ssh and other tools, install [Cygwin/X](x.cygwin.com)
+>  * Make sure to install various x-tools, git, openssh, more?
+> Open a cygwin shell
+>  * One time only: 
+>   - create keys `ssh-keygen -t rsa`
+>  * Each time you open a shell: 
+>   - Start ssh-agent: eval `ssh-agent -s`
+>   - Add key to agent: `ssh add ~/.ssh/id_rsa`
+>  * After cloning, but before running `vagrant up`, make sure that all the files
+> in your `dvm-dos-tem/vagrant` directory have Unix style line-endings.
  
 
 We are using a tool called "Vagrant" to provide a standardized and quick-to-setup 
@@ -65,21 +78,12 @@ The steps to running dvmdostem with Vagrant and Virtual Box are (should be?):
 
 1) Download and install VirtualBox on your computer. Install the Extension Pack
 too.
-
 2) Downlaod and install Vagrant on your computer.
-
 3) Make sure you have a decent Terminal or command prompt prgram installed on
 your computer. 
-> TODO: Windows: Putty??
-
 4) Make sure you have an X Server installed on your computer. 
-> TODO: Windows?? 
-> FEdora and Ubuntu, I think it is installed?
-
 5) Make sure you has `ssh-keys` and `ssh-agent` working.
-
 6) Clone the `dvmdostem` repository from Github to your local computer.
-
 7) Change into your freshly cloned repository and type:
 
     $ vagrant up
@@ -106,19 +110,4 @@ your new machine with `vagrant ssh`):
 
     $ ./dvmdostem --help
     
-Choose your settings and your are off to the races!
-
-Commands:
----------
-    
-## OSX
-    $ brew install virtualbox
-    $ brew install vagrant
-    $ brew cask install xquartz
-    
-    
-## Ubuntu
-    $ apt-get install virtualbox
-    
-## Fedora
-    $ yum install virtualbox
+Choose your settings and your are off to the races!> 
