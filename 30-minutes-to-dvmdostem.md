@@ -1,9 +1,7 @@
 ### Overview 
 
 This page gives a very high level view of how to get started with `dvmdostem` by
-using a Virtual Machine provided by [Vagrant](http://www.vagrantup.com). If this
-does not feel like enough information for you to get started, check out some of 
-the longer tutorials.
+using a Virtual Machine provided by [Vagrant](http://www.vagrantup.com).
 
 The main simulation software is written in C++. The supporting software
 (visualization, pre processing, post processing, and analysis) is written in a 
