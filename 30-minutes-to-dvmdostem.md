@@ -25,6 +25,37 @@ minimum fuss.
 > Note: Depending on your specific needs and experience, this may not be the best 
 option for you. For more options see: (45-minutes-to-run-dvmdostem)[http:://???]
 
+#### Host Requirements
+
+ * Depending on the specifications of your host computer, you may need to 
+adjust the RAM and number of CPUs given to the guest by modifying the Vagrantfile.
+
+ * You will need an ssh client, ssh keys for your host setup with Github, and an
+ ssh-agent running with your keys added. Vagrant will handle forwarding these keys 
+ to your guest VM so that your guest can easily connect with github and even `atlas`.
+
+ * You will need an X Windows Server installed on the host. On Fedora, Ubuntu, and OSX
+ should be available through the pacakge manager if not installed by default. 
+ For Windows, see Special Note.
+
+##### Special Note for Windows Hosts:
+
+To get ssh and other tools, install [Cygwin/X](x.cygwin.com)
+
+ * Make sure to install various x-tools, git, openssh, more?
+
+Open a cygwin shell
+
+ * One time only: 
+  - create keys `ssh-keygen -t rsa`
+
+ * Each time you open a shell: 
+  - Start ssh-agent: eval `ssh-agent -s`
+  - Add key to agent: `ssh add ~/.ssh/id_rsa`
+
+ * After cloning, but before running `vagrant up`, make sure that all the files
+in your `dvm-dos-tem/vagrant` directory have Unix style line-endings.
+
 ### Getting started
 
 Install Vagrant: https://www.vagrantup.com/downloads.html
@@ -56,37 +87,6 @@ The machine specified in the Vagrantfile is roughly this:
  * Has a handful variety of software libraries installed.
  * Has clones of `dvmdostem`.
  * Has settings specific to our lab or working group.
-
-#### Host Requirements
-
- * Depending on the specifications of your host computer, you may need to 
-adjust the RAM and number of CPUs given to the guest by modifying the Vagrantfile.
-
- * You will need an ssh client, ssh keys for your host setup with Github, and an
- ssh-agent running with your keys added. Vagrant will handle forwarding these keys 
- to your guest VM so that your guest can easily connect with github and even `atlas`.
-
- * You will need an X Windows Server installed on the host. On Fedora, Ubuntu, and OSX
- should be available through the pacakge manager if not installed by default. 
- For Windows, see Special Note.
-
-##### Special Note for Windows Hosts:
-
-To get ssh and other tools, install [Cygwin/X](x.cygwin.com)
-
- * Make sure to install various x-tools, git, openssh, more?
-
-Open a cygwin shell
-
- * One time only: 
-  - create keys `ssh-keygen -t rsa`
-
- * Each time you open a shell: 
-  - Start ssh-agent: eval `ssh-agent -s`
-  - Add key to agent: `ssh add ~/.ssh/id_rsa`
-
- * After cloning, but before running `vagrant up`, make sure that all the files
-in your `dvm-dos-tem/vagrant` directory have Unix style line-endings.
 
 Build the VM. This can take several minutes, especailly if you do not already have
 the base image for the VM cached locally:
@@ -132,11 +132,6 @@ In addition, the following things should be setup:
  ipython, gdal, and more
  * Conveniences added to `~/.bashrc` file 
  * X-11 forwarding setup so that you can use graphical tools on your VM.
-
-When you are finished working with the VM, you can logout and then shutdown the VM:
-
-    [vagrant@localhost ~]$ exit
-    (host)$ vagrant halt
 
 ### Compile the model
     
@@ -185,3 +180,13 @@ and the calibration viewer have more information visible with the `--help` flag.
 ### Plotting, Pre and Post Analysis
 
 To be continued...
+
+### Turning off your Virtual Machine
+
+When you are finished working with the VM, you can logout and then shutdown
+the VM:
+
+    [vagrant@localhost ~]$ exit
+    (host)$ vagrant halt
+
+More options are available. See `vagrant --help`
