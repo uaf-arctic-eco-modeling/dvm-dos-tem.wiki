@@ -1,13 +1,26 @@
 
 # Overview
 
-There are several ways to set yourself up to use and work with `dmvdostem`. They are:
+There are many ways to set yourself up to use and work with `dmvdostem`. Each has 
+its tradeoffs, and it is up to you to pick the best option for your habits, needs, and 
+workflow. Here are several options: 
 
-1. A dual boot or standalone machine -  the OS installation and setup process is basically the same.
-1. A "hand built" VM, provided by VirtualBox, probably with GUI/desktop environment.
-1. A "Vagrant built" VM, provided by VirtualBox, probably a server accessed by `ssh`.
+1. Hardware installation; Dual boot or standalone machine -  the OS installation and setup process is basically the same.
+1. A hand built Virtual Machine (VM), provided by VirtualBox, probably with GUI/desktop environment.
+1. A Vagrant built VM, provided by VirtualBox, probably a server accessed by `ssh`.
 
+## Hardware installation
+### Tradeoffs
+### Setup notes
 
+## Hand Built VM
+### Tradeoffs
+### Setup notes
+
+## Vagrant Built VM
+### Tradeoffs
+### Setup notes
+ 
 
 We are using a tool called "Vagrant" to provide a standardized and quick-to-setup 
 development environment for working with dvmdostem. The goal of using Vagrant is
