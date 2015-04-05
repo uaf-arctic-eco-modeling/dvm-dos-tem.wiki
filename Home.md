@@ -4,7 +4,7 @@ Welcome to the wiki for dvmdostem!
 
 **Please update as you see fit!**
 
-### General tech stack
+### General software stack
 
 [[images/dvmdostem-stack.png]]
 
