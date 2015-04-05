@@ -1,19 +1,20 @@
 ### Overview 
 
 This page gives a very high level view of how to get started with `dvmdostem` by
-using a Virtual Machine provided by Vagrant. If this does not feel like enough 
-information for you to get started, check out some of the longer tutorials.
-
-We have desinged dvmdostem to run on *nix systems, although the build system is 
-not robust enough to automatically configure for a given system. We have
-successfully run dvmdostem on Fedora 20, Ubuntu 12.04, and MacOSX 10.9.
+using a Virtual Machine provided by [Vagrant](http://www.vagrantup.com). If this
+does not feel like enough information for you to get started, check out some of 
+the longer tutorials.
 
 The main simulation software is written in C++. The supporting software
 (visualization, pre processing, post processing, and analysis) is written in a 
 mixture of Python, R, and shell scripts.
 
-We are using a tool called [Vagrant](http://www.vagrantup.com) that helps to 
-provide a pre-configured Virtual Machine (VM). Vagrant helps to manage the specific 
+We have desinged dvmdostem to run on *nix systems, although the build system is 
+not robust enough to automatically configure for a given system. We have
+successfully run dvmdostem on Fedora 20, Ubuntu 12.04, and MacOSX 10.9.
+
+[Vagrant](http://www.vagrantup.com) is a tool that helps to provide a 
+pre-configured Virtual Machine (VM). Vagrant helps to manage the specific 
 settings and configurations for the VM, and provides a quick way 
 to get a repeatable, "clean", development environment with all the appropriate
 packages installed so that `dvmdostem` and associated tools will run with 
