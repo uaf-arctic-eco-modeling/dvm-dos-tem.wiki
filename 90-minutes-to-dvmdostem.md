@@ -9,17 +9,45 @@ workflow. Here are several options:
 1. A hand built Virtual Machine (VM), provided by VirtualBox, probably with GUI/desktop environment.
 1. A Vagrant built VM, provided by VirtualBox, probably a server accessed by `ssh`.
 
+Expect to sink several hours into whichever setup process you choose.
+
 ## Hardware installation
-### Tradeoffs
-### Setup notes
+ 
+ - Should be very performant - you don't have the overhead of 
+virtualization.
+ - You either need a dedicated machine for Linux or will 
+need to partition your hard drive and dual-boot. 
+ - If you dual boot, you will have to shutdown your computer
+when switching operating systems.
+
+* Other Tradeoffs?
+* Setup notes
+ - Recommend using Fedora or Ubuntu
+ - Recommend consulting the Vagrantfile for the list of packages to install
 
 ## Hand Built VM
-### Tradeoffs
-### Setup notes
+
+* You can run the `dvmdostem` environment in parallel with your normal Operating
+System without shutting down.
+* You will need enough RAM, and Hard drive space to run a VirtualMachine.
+* You may have to adjust something in your computer's BIOS to allow virutalization
+* Performance may not be very good, especially for animated graphical tasks, such as 
+the calibration plotting. Especially true if you can't allocate enough RAM and 
+disk space.
+* You will have to install and manage the virtual machine
+* There are many small adjustments that make working on the VirtualMachine more or 
+less comfortable, and it can be time consuming to track these down. E.g.:
+ - flexible screen size
+ - networking
+ - shared clipboards
+ - more?
+
+* Setup notes?
 
 ## Vagrant Built VM
-### Tradeoffs
-### Setup notes
+
+* Tradeoffs?
+* Setup notes?
  
 
 We are using a tool called "Vagrant" to provide a standardized and quick-to-setup 
