@@ -5,9 +5,12 @@ There are many ways to set yourself up to use and work with `dmvdostem`. Each ha
 its tradeoffs, and it is up to you to pick the best option for your habits, needs, and 
 workflow. Here are several options: 
 
-1. Hardware installation; Dual boot or standalone machine -  the OS installation and setup process is basically the same.
-1. A hand built Virtual Machine (VM), provided by VirtualBox, probably with GUI/desktop environment.
-1. A Vagrant built VM, provided by VirtualBox, probably a server accessed by `ssh`.
+1. Hardware installation; Dual boot or standalone machine -  the OS 
+installation and setup process is basically the same.
+1. A hand built Virtual Machine (VM), provided by VirtualBox, 
+probably with GUI/desktop environment.
+1. A Vagrant built VM, provided by VirtualBox, probably a server 
+(no desktop environment) accessed by `ssh`.
 
 Expect to sink several hours into whichever setup process you choose.
 
