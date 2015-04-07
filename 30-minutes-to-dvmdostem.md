@@ -3,14 +3,6 @@
 This page gives a very high level view of how to get started with `dvmdostem` by
 using a Virtual Machine provided by [Vagrant](http://www.vagrantup.com).
 
-The main simulation software is written in C++. The supporting software
-(visualization, pre processing, post processing, and analysis) is written in a 
-mixture of Python, R, and shell scripts.
-
-We have desinged dvmdostem to run on *nix systems, although the build system is 
-not robust enough to automatically configure for a given system. We have
-successfully run dvmdostem on Fedora 20, Ubuntu 12.04, and MacOSX 10.9.
-
 [Vagrant](http://www.vagrantup.com) is a tool that helps to provide a 
 pre-configured Virtual Machine (VM). Vagrant helps to manage the specific 
 settings and configurations for the VM, and provides a quick way 
@@ -20,6 +12,14 @@ minimum fuss.
 
 > Note: Depending on your specific needs and experience, Vagrant may not be the 
 best option for you. For more options see the longer tutorial: [90-minutes-to-dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/90-minutes-to-dvmdostem)
+
+The main simulation software is written in C++. The supporting software
+(visualization, pre processing, post processing, and analysis) is written in a 
+mixture of Python, R, and shell scripts.
+
+We have desinged dvmdostem to run on *nix systems, although the build system is 
+not robust enough to automatically configure for a given system. We have
+successfully run dvmdostem on Fedora 20, Ubuntu 12.04, and MacOSX 10.9.
 
 #### Host Requirements
 
