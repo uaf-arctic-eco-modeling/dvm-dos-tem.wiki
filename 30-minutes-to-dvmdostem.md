@@ -78,7 +78,11 @@ the base image for the VM cached locally:
 
     (host)$ vagrant up
 
-> Note: You will want a decent internet connection for this!
+> Note: You will want a decent internet connection for the first time you 
+run this!! The setup and install process (provisioning) will download a base
+operating system from the web and will install many packages from software 
+repositories on the web. After your machine has been provisioned the first time
+you will be able to bring it up without an internet connection.
 
 The output from `vagrant up` is pretty informative as to what is happening, especially
 when paired with the Vagrantfile.
