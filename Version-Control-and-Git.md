@@ -28,9 +28,12 @@ Requests to manage project collaboration.
 
 Here is a graphic depicting a few key concepts.
 
- - Note that we are using one more "long running" branch named `devel`
+ - Note that we are using one more "long running" branch named `devel` where we
+will be doing the bulk of our work. `devel` can be considered to be pretty stable, 
+and when we reach a point of true stability, we will merge into `master`
  - In general commits on `master` (or `devel`) will represent "stable" code
  while commit on other branches might be "unstable"
+ - The commits on the lower half of the graphic represent "experiment" branches.
 
 
 [[images/carman-VersionControlCollaboration.png]]
