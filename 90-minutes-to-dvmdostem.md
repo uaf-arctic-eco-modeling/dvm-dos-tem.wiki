@@ -22,11 +22,16 @@ virtualization.
 need to partition your hard drive and dual-boot. 
  - If you dual boot, you will have to shutdown your computer
 when switching operating systems.
-
+ - You will need to manage the software installation and configuration
+on your system.
+ - `dvmdostem` has been shown to work on recent releases of Ubuntu 
+and Fedora. Other systems may work as well.
 * Other Tradeoffs?
-* Setup notes
- - Recommend using Fedora or Ubuntu
- - Recommend consulting the [Vagrantfile](https://github.com/ua-snap/dvm-dos-tem/blob/devel/Vagrantfile) for the list of packages to install
+
+#### Setup notes
+ - Recommend consulting the [Vagrantfile](https://github.com/ua-snap/dvm-dos-tem/blob/devel/Vagrantfile) for the list and order of packages to install.
+ - *Highly* recommend making sure that your prompt will show which `git` branch you
+have checked out!!
 
 
 ## Hand Built VM
@@ -38,8 +43,8 @@ System without shutting down.
 * Performance may not be very good, especially for animated graphical tasks, such as 
 the calibration plotting. Especially true if you can't allocate enough RAM and 
 disk space.
-* You will have to install and manage the virtual machine
-* There are many small adjustments that make working on the VirtualMachine more or 
+* You will have to install and manage the virtual machine's software.
+* There are many small adjustments that make working on the Virtual Machine more or 
 less comfortable, and it can be time consuming to track these down. Guest additions 
 should fix most of these issues, but can be tricky to install.E.g.:
  - flexible screen size
