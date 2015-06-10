@@ -93,16 +93,15 @@ when paired with the Vagrantfile.
 
 If the `vagrant up` command succeeds without any terribly alarming warnings, you
 should now have a virtual machine up and running. The machine is configured as a
-"server" in the sense that there is not a Desktop GUI. Your primary interactions with the
-machine will be thru command line over an `ssh` connection (it is still possible to run
-some graphical applications). You can find out more about the machine from 
-`vagrant`'s command line interface:
+"server" in the sense that there is not a Desktop GUI. Your primary interactions
+with the machine will be thru command line over an `ssh` connection (it is still
+possible to run some graphical applications). Your will interact with the the VM
+in more or less the same way you would interact with `atlas`. You can find out 
+more about the machine from `vagrant`'s command line interface:
 
     (host)$ vagrant status
 
-This is a "server installation" in the sense that it does not have a desktop or 
-graphical environment installed. So you access the VM through `ssh`, in more or less 
-the same way you would interact with `atlas`. To access your VM, use:
+To access your VM, use:
 
     (host)$ vagrant ssh
 
