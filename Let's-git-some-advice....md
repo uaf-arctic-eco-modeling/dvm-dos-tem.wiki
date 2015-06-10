@@ -19,4 +19,6 @@ is our "almost production" code. We perform tests before merging
 into `devel` and generally try to keep the `devel` branch stable 
 and readily usable.
 
+* `git-stash` is very handy. Learn to use it!
+
 This page seems to be full of good advice: http://sethrobertson.github.io/GitBestPractices/
