@@ -92,8 +92,11 @@ when paired with the Vagrantfile.
 ### Using your VM
 
 If the `vagrant up` command succeeds without any terribly alarming warnings, you
-should not have a virtual machine running. You can find out more about the machine
-with by using `vagrant`.
+should now have a virtual machine up and running. The machine is configured as a
+"server" in the sense that there is not a Desktop GUI. Your primary interactions with the
+machine will be thru command line over an `ssh` connection (it is still possible to run
+some graphical applications). You can find out more about the machine from 
+`vagrant`'s command line interface:
 
     (host)$ vagrant status
 
