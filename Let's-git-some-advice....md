@@ -1,6 +1,9 @@
 A list of reminders for how we are using Git to help manage 
 the software development for `dvmdostem` and related tools.
 
+ * This article really helped clear up the distinction between merge and rebase
+and discusses when each is preferable: https://blog.sourcetreeapp.com/2012/08/21/merge-or-rebase/
+
  * Your `git` remote repositories should be appropriately named. If everyone 
 in our group has repositories that are similarly setup and configured, it is
 easier to write generic directions and to diagnose problems.
