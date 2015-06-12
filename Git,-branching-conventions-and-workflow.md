@@ -18,7 +18,7 @@ and I need to get updates from upstream, if I choose to merge into my
 
 Then I get a merge message by default that starts with this:
 
-> "Merge branch 'devel' from github.com:ua-snap/dvm-dos-tem into 'long-running-branch'
+> Merge branch 'devel' from github.com:the-upstream/special-project into 'long-running-branch'
 
 All well and good, but later, when I understand the nature of the work
 on 'long-running-branch' a bit better, I may want to re-name it:
@@ -27,7 +27,9 @@ on 'long-running-branch' a bit better, I may want to re-name it:
     (more-descriptive-name)$ git branch -D long-running-branch
 
 While renaming the branch is not a problem in and of itself, the merge 
-commit's title will contain "...into 'long-running-branch'" which 
-no longer exists. Without good commit messages, it is harder to
-understand the history and without a good understanding of the history
-it is easy to lose control of the project.
+commit's title will contain "...into 'long-running-branch'". The 'long-
+running-branch' no longer exists, so the merge commit message will be co
+fusing to anyone who was not involved with 'long-running-branch' or forgot
+about it. Without good commit messages, it is harder to understand the 
+history and without a good understanding of the history it is easy to 
+lose control of the project.
