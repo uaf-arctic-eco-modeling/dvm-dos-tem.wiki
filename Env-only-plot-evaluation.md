@@ -2,7 +2,7 @@ Description of what to look for in the `--suite Environment` plot after the 100y
 
 ## In general:
 
-* **Non-calculated** values should be constant. `Tair` for example. This is the average annual temperature over the first 100 years, and in this "pre-run" we are using the same climate year to year, so the average annual value should be the same.
+* **Non-calculated** values should be constant. `Tair` for example. This is the average annual temperature over the first X years, and in this "pre-run" we are using the same climate year to year, so the average annual value should be the same for the entire 100 year "pre-run"
 
 * **Calculated** values may not be constant, but should stabilize by the end of the 100 years. An ideal outcome has all traces flat-lined by the end of the pre-run.
 
