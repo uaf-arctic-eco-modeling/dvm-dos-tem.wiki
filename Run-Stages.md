@@ -72,7 +72,35 @@ Need format for restart file...
   - `::initializeState(..)` functions initialize from CohortLookup values
   - `::initializeState5restart(..)` functions initialize from RestartData values
 
+The restart-xx.nc file looks like this:
+~~~
+$ ncdump -h restart-sp.nc
+netcdf restart-sp {
+dimensions:
+	CHTID = UNLIMITED ; // (1 currently)
+	PFT = 10 ;
+	PFTPART = 3 ;
+	ROOTLAYER = 10 ;
+	SNOWLAYER = 6 ;
+	SOILLAYER = 23 ;
+	ROCKLAYER = 5 ;
+	FRONTNUM = 10 ;
+	PRVYEAR = 10 ;
+	PRVMONTH = 12 ;
+variables:
+	int CHTID(CHTID) ;
+	int ERRCODE(CHTID) ;
+	int DSR(CHTID) ;
+	int FIREA2SORGN(CHTID) ;
+	int YSF(CHTID) ;
+	int IFWOODY(CHTID, PFT) ;
+	int IFDECIWOODY(CHTID, PFT) ;
+	int IFPERENIAL(CHTID, PFT) ;
+	int NONVASCULAR(CHTID, PFT) ;
+	int VEGAGE(CHTID, PFT) ;
+....
 
+~~~
 
 ##### Properties/Description of refactored code:
 
