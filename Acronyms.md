@@ -6,7 +6,8 @@
 * GIPL - Geophysical Institute Permafrost Lab
 * TEM - Terrestrial Ecosystem Model
 
-# Organization
+# Organizations
+* GIPL - Geophysical Institute Permafrost Lab
 * SEL - Spatial Ecology Lab
 * SNAP - Scenarios Network for Alaskan and Arctic Planning
 
