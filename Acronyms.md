@@ -1,4 +1,4 @@
-## Models
+### Models
 * ALFRESCO - ALaska FRame-based EcoSystem COde
 * ATM - Alaska Thermokarst Model
 * DOS - Dynamic Organic Soil
@@ -6,12 +6,12 @@
 * GIPL - Geophysical Institute Permafrost Lab
 * TEM - Terrestrial Ecosystem Model
 
-## Organizations
+### Organizations
 * GIPL - Geophysical Institute Permafrost Lab
 * SEL - Spatial Ecology Lab
 * SNAP - Scenarios Network for Alaskan and Arctic Planning
 
-## TEM Internal
+### TEM Internal
 * FRI - Fire Recurrence Index
 * LAI - Leaf Area Index
 * PAR - Photosynthetic Active Radiation
