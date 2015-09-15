@@ -2,6 +2,7 @@ Name | Involvement | Timeframe
 ---- | ---- | ---
 Alec Bennett | ALFRESCO programmer | ??-current
 Bob Bolton | ATM scientist/programmer | ??-current
+Bob Torgerson | SNAP Server Admin | ??-current
 Colin Tucker | dvm-dos-tem scientist/programmer | ??-Fall 2015
 Dave McGuire | Early TEM development, PI for DDT grants | ??-current
 Eugenie Euskirchen | dvm-tem development?, PI for DDT grants | ??-current
