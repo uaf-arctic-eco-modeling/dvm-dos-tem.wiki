@@ -4,7 +4,7 @@
 It operates on spatially explicit grid cells or pixels and can advance each
 grid cell or pixel through a variety of processes and time-steps.
 
-<img src="https://docs.google.com/drawings/d/17AWgyjGv3fWRLhEPX7ayJKSZt3AXcBILXN2S-FGQHeY/pub?w=9.60&amp;h=7.20">
+<img src="https://docs.google.com/drawings/d/17AWgyjGv3fWRLhEPX7ayJKSZt3AXcBILXN2S-FGQHeY/pub?w=960&amp;h=720">
 
 ##### Dynamic Vegetation Concepts
 
