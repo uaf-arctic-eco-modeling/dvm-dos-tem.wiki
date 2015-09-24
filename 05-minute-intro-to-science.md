@@ -15,4 +15,4 @@ Rough outline of a Plant Functional Type with major pools and fluxes.
 
 ##### Soil Concepts
 
-<img src="??">
+<img src="https://docs.google.com/drawings/d/1cGr4b90CHsh98TxpB5_ymMaft1wJ62t1gsWGdBVy6QM/pub?w=820&amp;h=884">
