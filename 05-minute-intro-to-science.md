@@ -27,4 +27,4 @@ of disturbance) makes it less of a landscape-level process, and more of a grid c
 process.
 
 <!-- From Tobey Carman's google drawing "dvmdostem-general-idea-process"-->
-<img src="https://docs.google.com/drawings/d/14XotpYi-4uAKbeRugtiPTMQQlZV6RoRP-Ra7AJSqAJw/pub?w=480&amp;h=360">
+<img src="https://docs.google.com/drawings/d/14XotpYi-4uAKbeRugtiPTMQQlZV6RoRP-Ra7AJSqAJw/pub?w=960&amp;h=720">
