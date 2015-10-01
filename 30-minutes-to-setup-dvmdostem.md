@@ -161,7 +161,7 @@ viewing script.
 
 In one window, start the calibration viewer:
 
-    [vagrant@localhost dvm-dos-tem (devel)]$ ./calibration/ExpandingWindow.py
+    [vagrant@localhost dvm-dos-tem (devel)]$ ./calibration/calibration-viewer.py
 
 Now in another window, start the simulation:
 
