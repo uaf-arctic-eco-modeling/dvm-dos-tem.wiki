@@ -19,10 +19,15 @@ The calibration interface relies on two primary components:
 * Visualization of the simulation is handled on the "Python side". 
 
 The linkage between these two components is done
-with `json` files that are stored in your `/tmp` directory. Provided in the 
+with `json` files that are stored in your `/tmp/` directory. Provided in the 
 project's' `calibration/` directory are a set of scripts for visualizing the 
 progress of the simulation. The progress of the simulation is being recorded in
-the `json` files in your `/tmp` directory.
+the `json` files in your `/tmp/` directory.
+
+> **Why write files to `/tmp/` and not some location within
+the project directory?** The volume of files produced is not insignificant.
+Writing to `/tmp/` means that the operating system will eventually
+clean up the files if we forget to delete them.
 
 The arrangement is depicted in the image below.
 
