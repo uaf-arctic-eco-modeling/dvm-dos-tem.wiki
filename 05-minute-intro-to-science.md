@@ -20,6 +20,9 @@ Rough outline of a Plant Functional Type with major pools and fluxes.
 <!-- From Tobey Carman's google drawing "dvmdostem-general-idea-soil"-->
 <img src="https://docs.google.com/drawings/d/1cGr4b90CHsh98TxpB5_ymMaft1wJ62t1gsWGdBVy6QM/pub?w=820&amp;h=884">
 
+<!-- From Tobey Carman's google drawing "dvmdostem-soil-detail" -->
+<img src="https://docs.google.com/drawings/d/1TPZNC_DazpOpkxSKkTJ3oMQlLvzBjUaY6DmBW9LR9cY/pub?w=1005&amp;h=746">
+
 ##### Process Concepts
 
 This is not totally accurate (9/25/2015). At this time, the design for fire (a type
