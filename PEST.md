@@ -41,3 +41,18 @@ pestdata.f:320:50:
 Solution:
 > Something about specifying to use the `C` pre-processor. Specify `-cpp` on the compile line in the make file.
 
+Problem/Error:
+
+```
+sensan.f:226:38:
+
+      +    action='readwrite,denynone',blocksize=1)
+                                      1
+Error: Syntax error in OPEN statement at (1)
+sensan.f:338:72: Error: End of nonblock DO statement at (1) is within another block
+sensan.f:342.72:
+
+```
+
+Solution:
+> This is something about different version of Fortran, and some of them not supporting the "blocksize" keyword argument. My solution was to remove this from all locations in the code (w/in the appropriate `#ifdef` pre-processor directives). 
