@@ -83,16 +83,20 @@ Here are my step by step instructions:
 
         tcarman2@atlas ~/pest13 $ make install
 
-I think thats it! I got a few warnings during the compilation along the lines of:
+I think thats it! 
 
+> NOTE: I got a few warnings during the compilation. Hopefully these are not a big problem. For example:
+
+        ....
         gfortran -c -O1  pestsub2.f
         pestsub2.f:1704.72:
 
              +  err=8500)                                                       
                                                                                 1
         Warning: FORM specifier in OPEN statement at (1) has invalid value 'binary
+        ....
 
-so hopefully this is not a problem and the software will run correctly.
+
 
 ## OSX
 
