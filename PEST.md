@@ -1,8 +1,22 @@
 # Compile/Install Notes
 
+## Fedora 20
+
+Problem/error:
+> `ld cannot find -lm and -lc` 
+
+Solution: 
+> `sudo yum install glibc-static` 
+
+Problem/error: 
+> `ld cannot find -lgfortran` 
+
+Solution: 
+> `sudo yum install libgfortran-static`
+
 ## Atlas
 
-Basically follow the directions in `unixpest.pdf`, but with a slight modifications. The main thing I encountered (Tobey, 1/29/2016) was that there is not a static math library on atlas (`libm.a`). So `ld` fails with the message:
+Basically follow the directions in `unixpest.pdf`, but with a slight modifications. The main thing I (Tobey, 1/29/2016) encountered was that there is not a static math library on atlas (`libm.a`). So `ld` fails with the message:
 
         /usr/bin/ld: cannot find -lm 
  
@@ -69,24 +83,20 @@ Here are my step by step instructions:
 
         tcarman2@atlas ~/pest13 $ make install
 
-I think thats it! 
+I think thats it! I got a few warnings during the compilation along the lines of:
 
+        gfortran -c -O1  pestsub2.f
+        pestsub2.f:1704.72:
 
-## Fedora 20
+             +  err=8500)                                                       
+                                                                                1
+        Warning: FORM specifier in OPEN statement at (1) has invalid value 'binary
 
-Problem/error:
-> `ld cannot find -lm and -lc` 
-
-Solution: 
-> `sudo yum install glibc-static` 
-
-Problem/error: 
-> `ld cannot find -lgfortran` 
-
-Solution: 
-> `sudo yum install libgfortran-static`
+so hopefully this is not a problem and the software will run correctly.
 
 ## OSX
+
+> NOTE: I (Tobey, Nov 2015) was eventually able to compile all the PEST programs using the steps/fixes below, but I don't think the software is working properly. I am able to run the various PEST utilities just fine, but when I run PEST itself, it fails with a cryptic error.
 
 Problem/error:
 
