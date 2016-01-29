@@ -1,5 +1,77 @@
 # Compile/Install Notes
 
+## Atlas
+
+Basically follow the directions in `unixpest.pdf`, but with a slight modifications. The main thing I encountered (Tobey, 1/29/2016) was that there is not a static math library on atlas (`libm.a`). So `ld` fails with the message:
+
+        /usr/bin/ld: cannot find -lm 
+ 
+My fix was to modify the flags in the make files so that the `-static` option is not set for `FFLAGS` or `LDFLAGS`. The top of my pest.mak file looks like this, and I modified the other make files similarly: 
+
+        tcarman2@atlas ~/pest13 $ head -n16 pest.mak
+        ######################################################################
+        # PLATFORM  UNIX
+        # COMPILER: GNU g95 FORTRAN95 compiler
+
+        DEFINES= -DUNIX -DFLUSHFILE -DSLEEP
+        F90=gfortran
+        LD=gfortran
+        FFLAGS=-c -O0
+        LDFLAGS=
+        ######################################################################
+
+Here are my step by step instructions:
+
+ - Log on to `atlas` and then download and extract the software. Not sure why `wget` ends up naming the file with "get files.php...".
+
+        $ ssh atlas
+        tcarman2@atlas ~ $ wget http://www.pesthomepage.org/getfiles.php?file=pest13.tar.zip
+        tcarman2@atlas ~ $ mkdir pest13
+        tcarman2@atlas ~ $ mv getfiles.php?file=pest13.tar.zip pest13/pest13.tar.zip
+        tcarman2@atlas ~ $ cd pest13
+        tcarman2@atlas ~/pest13 $ tar -xvzf pest13.tar.zip
+
+ - Compiling the provided pre-processor seemed to work just fine:
+
+        tcarman2@atlas ~$ make cppp
+
+ - Modify each of the make files to remove the `-static` option from `FFLAGS` and `LDFLAGS`. Leave everything else the same.
+
+ - Compile all the files as indicated in the `unixpest.pdf`:
+
+        make -f pest.mak all
+        make clean
+        make -f ppest.mak all
+        make clean
+        make -f pestutl1.mak all
+        make clean
+        make -f pestutl2.mak all
+        make clean
+        make -f pestutl3.mak all
+        make clean
+        make -f pestutl4.mak all
+        make clean
+        make -f pestutl5.mak all
+        make clean
+        make -f pestutl6.mak all
+        make clean
+        make -f sensan.mak all
+        make clean
+        make –f beopest.mak all
+        make clean       
+
+ - Make yourself a `bin` directory in your home folder and make it executable. If you don't have a `~/bin` directory, then the install step fails with a semi-cryptic error - something about `addreg` if I recall.
+
+        tcarman2@atlas ~/pest13 $ mkdir ~/bin
+        tcarman2@atlas ~/pest13 $ chmod +x ~/bin
+
+ - Install the program
+
+        tcarman2@atlas ~/pest13 $ make install
+
+I think thats it! 
+
+
 ## Fedora 20
 
 Problem/error:
