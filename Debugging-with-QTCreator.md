@@ -13,8 +13,11 @@ Using a graphical debugger can be extremely useful for understanding a codebase.
  [[images/qtcreator-breakpoint.png]]
 7. From the debug menu, choose "Start Debugging" > "Start and Debug External Application"
  [[images/qtcreator-start-debugging1.png]]
+
 8. Fill out the options - path to your (compiled) executable, command line options, etc.
  [[images/qtcreator-start-debugging2.png]]
- > NOTE: With my version of QTCreator, I tend to have problems if I select "break at main", or if I set breakpoints too early in the application. Everything seems to work fine if I set my first breakpoint after the `BOOST_LOG_SEV(glg, note) << "Start dvmdostem @ " << ctime(&stime);` line (~TEM.cpp:173).
+
+  > NOTE: With my version of QTCreator, I tend to have problems if I select "break at main", or if I set breakpoints too early in the application. Everything seems to work fine if I set my first breakpoint after the `BOOST_LOG_SEV(glg, note) << "Start dvmdostem @ " << ctime(&stime);` line (~TEM.cpp:173).
+
 9. Use the debugger.
  [[images/qtcreator-using-the-debugger.png]]
