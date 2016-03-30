@@ -1,1 +1,0 @@
-[pre IO-refactor input, outputs](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_(PRE-IO-REFACTOR):-Inputs-Outputs,-and-Parameters)
