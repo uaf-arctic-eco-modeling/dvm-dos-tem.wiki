@@ -47,7 +47,7 @@ do separately for veg and soil
 
 ## veg
 
-    delta vegN: (sum Veg N across (root, stem, leaves)) = NUptake - litterfallC - veg fire emission - deadN
+    delta vegN: (sum Veg N across (root, stem, leaves)) = NUptake - litterfallN - veg fire emission - deadN
 
 deadN is "dead burned biomass"
 
