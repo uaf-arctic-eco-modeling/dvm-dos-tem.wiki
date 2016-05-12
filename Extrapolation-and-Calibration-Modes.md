@@ -2,9 +2,13 @@
  * Extrapolation Mode
  * Calibration Mode
 
+Using calibration mode, you can view the program's progress in real time, you can puase and resume the program, and edit some program options and parameters.
+
+Extrapolation mode does not provide these capabilities, and should be slightly more efficient. Extrapolation mode should be used for any large scale runs or productions runs.
+
 ### Extrapolation Mode (interface)
 
-MORE INFO....
+Running the model without `--cal-mdoe` will result in an extrapolation run. During an extrapolation run, there are no `.json` files produced by the model, and you cannot pause the simulation. The model should run faster in extrapilation mode and consume fewer resources because the json files do not have to be written to the file system at the end of each timestep. 
 
 ### Calibration Mode (interface)
 
@@ -41,10 +45,12 @@ refers to the fact that the x-axis of the plot will adjust its range to accommod
 the `.json` that the script finds in the `/tmp/` directory. There is much more 
 info about the script available with the `--help` flag:
 
-    $ ./calibration/calibration-viewer.py
-    usage: calibration-viewer.py [-h] [--pft {0,1,2,3,4,5,6,7,8,9}]
-                          [--suite {Environment,Soil,VegSoil,Vegetation}]
-                          [--list-suites]
-                          [--tar-cmtname {heath tundra,shrub tundra,tussock tundra,BLANK,wet sedge tundra,deciduous forest,black spruce forest,maritime forest,white spruce forest} | --tar-cmtnum {7,4,5,0,6,3,1,8,2}]
-                          [--list-caltargets] [-l LOGLEVEL]
+	$ ./calibration/calibration-viewer.py
+	usage: calibration-viewer.py [-h] [--pft {0,1,2,3,4,5,6,7,8,9}]
+	                             [--suite {VegSoil,Fire,Soil,NCycle,Environment,Vegetation}]
+	                             [--list-suites] [--tar-cmtname  | --tar-cmtnum ]
+	                             [--list-caltargets] [-l LOGLEVEL] [--static]
+	                             [--save-name SAVE_NAME]
+	                             [--save-format SAVE_FORMAT] [--no-show]
+	                             [--from-archive FROM_ARCHIVE] [--monthly]
 
