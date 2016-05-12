@@ -6,6 +6,6 @@ This image shows the main software components used in this project. The lighter 
 
 ### General Operation
 
-09/24/2015 - This is out of date! Needs to be updated to reflect NEW-Style I/O.
+This is an overview of the `dvmdostem` software, showing generally, the inputs and outputs. In addition, you can see that there are several "run stages", each of which will run the model over a series of years, but with different settings. The run stages may be run individually, or in series.
 
 [[images/dvmdostem-overview.png]]
