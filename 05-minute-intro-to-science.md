@@ -12,7 +12,7 @@ grid cell or pixel through a variety of processes and time-steps.
 Rough outline of a Plant Functional Type with major pools and fluxes.
 
 <!-- From Tobey Carman's google drawing "dvmdostem-general-idea-pft"-->
-<img src="https://docs.google.com/drawings/d/14vNsPCuorCy3PuE6ucgAmerAks42SxZCtWr4vV5p4Pg/pub?w=480&amp;h=360">
+<img src="https://docs.google.com/drawings/d/14vNsPCuorCy3PuE6ucgAmerAks42SxZCtWr4vV5p4Pg/pub?w=960&amp;h=720">
 
 
 ##### Soil Concepts
