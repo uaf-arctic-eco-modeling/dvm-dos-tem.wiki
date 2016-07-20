@@ -1,4 +1,8 @@
+NOTE: 07-20-16, this evolved into the `diagnostics.py` script. Maybe this page should contain some descriptions of that script and how one might use it?
+
 Ideally these are done in the code
+
+
 
 # Sum over PFTs
 
@@ -62,7 +66,6 @@ deadN is "dead burned biomass"
 
 Run model for 5 years, extract annual output for 5 years so that you can compute the deltas
 Then extract all these variables, 
-
 
 
 
