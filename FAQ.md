@@ -10,7 +10,7 @@ Not sure what it means, but it happens sometimes when building the model for the
 
 Here is one instance of the entire error for example:
 
-    [vagrant@localhost dvm-dos-tem] (devel %)$ scons -j4
+    [vagrant@localhost dvm-dos-tem] (devel)$ scons -j4
     scons: Reading SConscript files ...
     /usr/lib64/openmpi/bin/mpic++
     scons: done reading SConscript files.
