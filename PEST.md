@@ -1,3 +1,23 @@
+# (potentially) Helpful links
+
+ * http://wiki.gridengine.info/wiki/index.php/Integrating_PEST_and_Grid_Engine
+ * http://wi.water.usgs.gov/models/pestplusplus/
+ * http://www.novametrixgm.com/blog/a-closer-look-at-parameter-estimation-pest-for-visual-modflow-flex-20122
+ * http://pubs.usgs.gov/sir/2010/5211//
+ * http://www.prinmath.com/pest/
+ * http://www.inversemodeler.org
+ * http://onlinelibrary.wiley.com/doi/10.1111/j.1745-6584.2010.00699.x/full
+ * http://mads.lanl.gov
+ * https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwjNiZKJ8IfOAhVE3GMKHTblBfAQFggcMAA&url=https%3A%2F%2Fwww.mikepoweredbydhi.com%2F-%2Fmedia%2Fshared%2520content%2Fmike%2520by%2520dhi%2Fflyers%2520and%2520pdf%2Fproduct-documentation%2Ffepest-user-guide.pdf&usg=AFQjCNF_rVl4Hm_JQ0tEYUe62GzT2XcbrQ&sig2=mvpGlLMPBXv3fuhJ6dp58Q
+ * https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&cad=rja&uact=8&ved=0ahUKEwjNiZKJ8IfOAhVE3GMKHTblBfAQFggnMAI&url=http%3A%2F%2Fwww.feflow.info%2Fuploads%2Fmedia%2Fuser_manual.pdf&usg=AFQjCNEVLzpwd1AgOv80pO5DJZw-7bjlVw&sig2=2QbpszTgmMjhM0h4Tx-4pw
+ * http://pubs.usgs.gov/tm/07/c12/tm7c12.pdf
+ * https://pubs.usgs.gov/tm/tm7c6/pdf/TM-7-C6.pdf
+ * http://www.readcube.com/articles/10.1111/gwat.12021 (doi: 10.1111/gwat.12021)
+ * http://www.twdb.texas.gov/publications/reports/contracted_reports/doc/0804830820_Edwards-Trinity_PecosGAM.pdf
+ * http://onlinelibrary.wiley.com/store/10.1002/wrcr.20064/asset/wrcr20064.pdf?v=1&t=iqy6tfz4&s=08f298a78d2255bf9b544f393544bac9b130ded5
+
+
+
 # Compile/Install Notes
 
 ## Fedora 20
