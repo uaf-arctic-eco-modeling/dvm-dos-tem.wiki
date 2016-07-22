@@ -1,5 +1,5 @@
 ### Q 
-I ran `scons -j4` to compile the code, the build failed and I got this error: 
+I ran `scons -j4` to compile the code, but the build seems to take forever on TEMLogger.cpp and eventually, if I stop the build with Ctrl-C, I get this error: 
 
     g++: internal compiler error: Killed (program cc1plus) 
 
