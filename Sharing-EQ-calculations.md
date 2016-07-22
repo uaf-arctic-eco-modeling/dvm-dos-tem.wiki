@@ -3,7 +3,7 @@
 Given the current estimated runtime of dvmdostem, the only way to reach a feasible runtime is to drastically reduce the number of cells that need to be run. One way to achieve this would be to share the EQ calculations among similar cells, since EQ consumes the vast majority of the runtime. There are two major decisions to be made: how to define "similar", and how to select cells and redistribute the results in a defensible manner.
 
 List of parameterizations for dvmdostem, 5/18/16  
-Note: Does not include FRI or lat/lon, so there are more than 15 sets.
+Note: Does not include FRI or lat/lon, so there are more than 15 sets.  
 1. Black Spruce, dry  
 2. Black Spruce, wet  
 3. White Spruce, dry  
