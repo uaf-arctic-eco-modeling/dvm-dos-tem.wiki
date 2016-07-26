@@ -2,13 +2,17 @@
 
 We need to install [PEST++](http://inversemodeler.org), and it needs to be compiled using GCC version 5.2 or greater. On Atlas, the GCC installed is ~ v4.4. So we need to install a newer version of GCC and then use it to compile PEST++.
 
-Solution
+# Solution
 
 We will use a tool called [EasyBuild](http://easybuild.readthedocs.io) to install GCC and also to compile PEST++. The "recipe" for GCC is provided with EasyBuild, and then we will write our own EasyBuild "recipe" (also known as an "easyconfig" file).
+
+## Setup
 
 First, log on, use git to update both the `~/dvm-dos-tem` repo and `~/pestdemo`.
 
 Make sure the model builds and runs in `~/dvm-dos-tem` (I can't get `scons` to work; `make` worked).
+
+## Install EasyBuild
 
 Install [EasyBuild](http://easybuild.readthedocs.io/en/latest/Installation.html#bootstrapping-easybuild) using the bootstrapping method: (http://easybuild.readthedocs.io/en/latest/Installation.html#bootstrapping-easybuild)
 
@@ -33,6 +37,8 @@ Check that it all works:
 
     tcarman2@atlas ~ $ eb --version
     This is EasyBuild 2.8.2 (framework: 2.8.2, easyblocks: 2.8.2) on host atlas.snap.uaf.edu.
+
+## Install GCC-5.3.0
 
 First look to see that there is a recipe for GCC, version 5.3.0:
 
