@@ -38,6 +38,12 @@ Check that it all works:
     tcarman2@atlas ~ $ eb --version
     This is EasyBuild 2.8.2 (framework: 2.8.2, easyblocks: 2.8.2) on host atlas.snap.uaf.edu.
 
+> NOTE: It might be helpful to add these two lines to your `.bashrc` so that you don't have to remember
+to type them each time you start a new shell on atlas:
+
+     EASYBUILD_PREFIX=$HOME/.local/easybuild
+     module use $EASYBUILD_PREFIX/modules/all
+
 ## Install GCC-5.3.0
 
 First look to see that there is a recipe for GCC, version 5.3.0:
@@ -223,7 +229,6 @@ And you should be able to run the program:
     --------------------------------------------------------
 
 Success!
-
 
 
 
