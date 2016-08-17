@@ -47,3 +47,71 @@ the climate data for the 20th century, so roughly 1901-2009.
 In the **`scenario`** stage, the climate also varies from year to year,
 but rather than observed variability, a predicted climate scenario is
 used.
+
+How to run different stages
+---------------------------
+
+1. Change the config file, `stage_settings` section. For `run_stage`, supply the
+two letter key for the stages you want to run (eq, sp, tr, sc). The order you 
+provide the keys does not matter, the model will always follow this order: 
+
+        pre-run -> equilibrium -> spinup -> transient -> scenario
+
+2. Create the template restart files. Use the python utility
+`scripts/create_region_input.py` to make your template files for the size of area
+you are working on. For instance:
+
+        $ ./scripts/create_region_input.py  --crtf-only --xsize 10 --ysize 10 --tag Toolik
+
+This should create 4 files that you can then copy into `dvmdostem`'s output 
+directory.
+
+3. Run the model with approproate command line flags. For example:
+
+        $ ./dvmdostem --pre-run-yrs 10 --max-eq 150 --sp-yrs 45
+
+There is not an abundance of safety code that verifies the validity of 
+differenent combinations of options from the config file, command line, and 
+state of the input files. Caveat emptor - it is possible to specifiy 
+combinations that don't make sense and to set up model runs that may fail later.
+
+Diagram of run-stage I/O:
+<img width="600px" src="run-stages-io.png" />
+
+Dot code to make the diagram:
+
+    // run-stages-io.dot
+
+    digraph run_stages {
+    
+      rankdir = LR;
+      rank = same;
+    
+      subgraph stages {
+        "pre-run" -> equlibrium -> spinup -> transient -> scenario
+      }
+    
+      subgraph files {
+        node [shape=box style=filled, color=green];
+        "restart-eq.nc"
+        "restart-sp.nc"
+        "restart-tr.nc"
+        "restart-sc.nc"
+      }
+    
+      edge [label="writes", color=red];
+      equlibrium -> "restart-eq.nc" 
+      spinup -> "restart-sp.nc"
+      transient -> "restart-tr.nc"
+      scenario -> "restart-sc.nc"
+    
+      edge [label="reads", color=black];
+      "restart-eq.nc" -> spinup
+      "restart-sp.nc" -> transient
+      "restart-tr.nc" -> scenario
+    
+    }
+
+Run with:
+    
+    $ dot -Tpng -o "run-stages-io.png"
