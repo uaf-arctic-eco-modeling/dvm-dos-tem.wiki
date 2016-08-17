@@ -1,5 +1,5 @@
-Run Stages
-----------
+Descriptions of the Run Stages
+------------------------------
 In dvmdostem, the concept of a "run stage" is used to run the model
 over different climatic periods of generally increasing complexity.
 
@@ -76,6 +76,7 @@ state of the input files. Caveat emptor - it is possible to specifiy
 combinations that don't make sense and to set up model runs that may fail later.
 
 Diagram of run-stage I/O:
+
 <img src="run-stages-io.png" />
 
 Dot code to make the diagram:
