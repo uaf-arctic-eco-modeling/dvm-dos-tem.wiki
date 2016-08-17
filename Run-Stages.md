@@ -76,7 +76,7 @@ state of the input files. Caveat emptor - it is possible to specifiy
 combinations that don't make sense and to set up model runs that may fail later.
 
 Diagram of run-stage I/O:
-<img width="600px" src="run-stages-io.png" />
+<img src="run-stages-io.png" />
 
 Dot code to make the diagram:
 
