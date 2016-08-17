@@ -1,9 +1,6 @@
 A description of the conventions we are using to manage the development of 
 `dvmdostem` and related tool/utilities.
 
- * This article really helped clear up the distinction between merge and rebase
-and discusses when each is preferable: https://blog.sourcetreeapp.com/2012/08/21/merge-or-rebase/
-
 ## Setup
 
  * Your `git` remote repositories should be appropriately named. If everyone 
@@ -44,7 +41,10 @@ line of work, possibly creating a new commit.
 
 3. Rebase - "replay" a series of commits onto another part of the history tree. 
 
-The problem with a basic merge workflow as opposed to workflow using rebase is 
+This article really helped clear up the distinction between merge and rebase
+and discusses when each is preferable: https://blog.sourcetreeapp.com/2012/08/21/merge-or-rebase/
+
+One problem with a basic merge workflow as opposed to a workflow using rebase is 
 that the default merge messages can a) clutter the history and b) end up 
 confusing if you end up changing a branch name at a later date. For instance
 if you have a long-running branch with a large feature you are working on
