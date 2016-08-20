@@ -23,6 +23,12 @@ constants set in the model's source code that define the minimum and maximun
 number of years to run in `eq` stage in the event that an internal equilibrium 
 is not reached.
 
+> Note, as of 8/19/2016, I (tbc) don't think there is any kind of internal test 
+for whether or not equilibrium has been reached. In other words, if you specify
+`--max-eq=20000`, the model will run for 20,000 years no matter what internal state
+it reached. It appears that some of the variable names and the command line flag
+`--max-eq` are vestigial remains of an attempt at "automatic equilibrium detection".
+
 During the `eq` stage, the annual climate inputs used are actually calculated as 
 the mean of the first 30 years of the historic climate dataset, so the mean of the
 values from 1901-1930. 
