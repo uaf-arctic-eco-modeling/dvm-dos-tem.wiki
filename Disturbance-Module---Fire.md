@@ -1,0 +1,17 @@
+## Fire Module Concept
+
+The Alaska ecosystem requires a process to transfer materials from one pool to another to mimic wildfires.
+
+EQ, SP - Shuhua's paper  
+TR, SC - Helene's paper
+
+EQ and SP, FRI, julian day of burn based on historic data from 1950-1980?
+
+## Fire Module Mechanics
+
+Inputs:
+FRI (x,y). This is necessary for EQ and SP only.  
+Year of burn (x,y,time).  
+Area of burn (x,y,time). This is for calculating severity of burn when not using ALFRESCO data.  
+Julian day of burn (x,y,time).  
+Severity (x,y,time). This will be from ALFRESCO, and will replace the severity calculated with AOB.  
