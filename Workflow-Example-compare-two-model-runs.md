@@ -16,19 +16,19 @@ Look at run-mask.nc with `ncview` to check which pixel we are running  (lower le
 
 		tobeycarman@lituya:dvm-dos-tem (devel)$ ncview DATA/Toolik_10x10_allyrs/run_mask.nc
 
-[[images/screenshot]]
+[[images/workflow-example-how-to-compare/default-run-mask.png]]
 
 Look at vegetation.nc with `ncview` to check which other pixels might be the same veg type, but ever so slightly different climate (most cells in this 10x10 region near Toolik are CMT05, or Tussock Tundra)
 
 		tobeycarman@lituya:dvm-dos-tem (devel)$ ncview DATA/Toolik_10x10_allyrs/vegetation.nc
 
-[[screenshot]]
+[[images/workflow-example-how-to-compare/veg-class.png]]
 
 Look at historic-climate.nc and soil_texture.nc files with ncview to find pixels that might be different than the one we have been using.
 
 		tobeycarman@lituya:dvm-dos-tem (devel)$ ncview DATA/Toolik_10x10_allyrs/soil_texture.nc
 
-[[screenshot]]
+[[images/workflow-example-how-to-compare/soil-texture.png]]
 
 Generally, it looks like the upper right area of the 10x10 window are going to be most different from the test pixel we've been using. Lets start with px (9,9)
 
@@ -54,9 +54,9 @@ Note that the messages coming out of the script are incorrect regarding which pi
 
 Check that the file got created correctly with ncview:
 
-		tobeycarman@lituya:dvm-dos-tem (devel)$ ncview DATA/Toolik_10x10_allyrs/run_mask.nc
+		tobeycarman@lituya:dvm-dos-tem (devel)$ ncview DATA/Toolik_10x10/run_mask.nc
 
-[[screenshot]]
+[[images/workflow-example-how-to-compare/diff-px-run-mask.png]]
 
 Now we try to run the model, so we can save the outputs for this "default parameters, different pixel" experiment.
 
@@ -133,4 +133,21 @@ Finally, create the html page. Because I have the data from the most recent run 
 
 Open the resulting "three-view.html" in your web browser and take a look:
 
-[[screenshot]]
+[[images/workflow-example-how-to-compare/diff-view-environment.png]]
+
+> Note that the difference in the climate variables is imperceptible, (as expected), and that there are some small differenced in the soil temperature and water content.
+
+Here are some more sample screen shots of the "three-view.html" that show that there are some very small, yet distinct, differences between computed values for two nearby pixels, and very different behavior from the default pixel using  the latest (October 10, 2016) "pest optimal" parameter set.
+
+
+[[images/workflow-example-how-to-compare/diff-view-ncycle.png]]
+
+[[images/workflow-example-how-to-compare/diff-view-soil.png]]
+
+[[images/workflow-example-how-to-compare/diff-view-veg2.png]]
+
+[[images/workflow-example-how-to-compare/diff-view-veg7.png]]
+
+
+
+
