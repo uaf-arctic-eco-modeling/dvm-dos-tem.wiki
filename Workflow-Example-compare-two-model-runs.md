@@ -149,5 +149,39 @@ Here are some more sample screen shots of the "three-view.html" that show that t
 [[images/workflow-example-how-to-compare/diff-view-veg7.png]]
 
 
+# Cleanup
+
+At this point, I have modified a few files in the repo and will need to do something with these modifications before I get the next updates from upstream.
+
+To see what I have modified, I run
+
+	(sel-plotting)tobeycarman@lituya:dvm-dos-tem (devel)$ git status
+	On branch devel
+	Your branch is up-to-date with 'upstream/devel'.
+	Changes to be committed:
+	  (use "git reset HEAD <file>..." to unstage)
+
+	Changes not staged for commit:
+	  (use "git add <file>..." to update what will be committed)
+	  (use "git checkout -- <file>..." to discard changes in working directory)
+
+		modified:   config/config.js
+		modified:   scripts/create_region_input.py
+
+	Untracked files:
+	  (use "git add <file>..." to include in what will be committed)
+
+		.gitattributes
+		.sconsign.dblite
+		DATA/Toolik_10x10/
+		DATA/Toolik_10x10_allyrs/explicit_fire.nc
+		DATA/Toolik_10x10_allyrs/fri_fire.nc
+
+I really should deal with the new fire files, but for now am going to ignore them. That leaves the `config.js` and the `scripts/create_region_input.py` files. For now I don't care to keep these changes, so I will just "reset" them. If I wanted to keep these modifications around for later, I could use `git stash` to retain them.
+
+	(sel-plotting)tobeycarman@lituya:dvm-dos-tem (devel)$ git checkout -- config/config.js
+	(sel-plotting)tobeycarman@lituya:dvm-dos-tem (devel)$ git checkout -- scripts/create_region_input.py
+
+
 
 
