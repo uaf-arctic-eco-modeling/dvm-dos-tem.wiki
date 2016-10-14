@@ -98,7 +98,7 @@ At each stage, tar the json outputs and copy them to the auto-post-process direc
 		tobeycarman@lituya:10-14-default-params-diff-px (devel)$ tar -czf tr-data.tar.gz /tmp/dvmdostem/
 		tobeycarman@lituya:10-14-default-params-diff-px (devel)$ tar -czf sc-data.tar.gz /tmp/dvmdostem/
 
-9. Now, generate the images. 
+9. Now, generate the images.
 > Note: On my computer, because of the way I have Python installed, I have to activate my particular python environment: 
 
 		tobeycarman@lituya:dvm-dos-tem (devel)$ pyenv activate del-plotting
