@@ -15,3 +15,7 @@ Year of burn (x,y,time).
 Area of burn (x,y,time). This is for calculating severity of burn when not using ALFRESCO data.  
 Julian day of burn (x,y,time).  
 Severity (x,y,time). This will be from ALFRESCO, and will replace the severity calculated with AOB.  
+
+Soil stack diagram:
+
+burndepth is calculated based on severity (0-4) and VWC. Moss layers always burn.
