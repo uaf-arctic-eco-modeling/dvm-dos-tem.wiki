@@ -13,32 +13,30 @@ Therefore, we have three tasks:
 
 From field work, we have a spreadsheet with the lat/lon coordinates of several sites where the community type was classified on the ground. From field notes, we know that "Willow-birch" corresponds to IEM's "Tussock Tundra". Here are the sites:
 
-	```
-  "TT-2"        "Tussock tundra",                         65.16225,  164.80856
-  "TT-3"        "Tussock tundra",                         65.16626,  164.81894
-  "TT-4"        "Tussock tundra",                         65.16720,  164.81679
-  "TT-5"        "Tussock tundra",                         65.15893,  164.81047
-  "TT-WBT-4"    "Tussock tundra, willow-birch tundra",    65.16048,  164.81447
-  "TT-WBT-5"    "Tussock tundra, willow-birch tundra",    65.16603,  164.81821
-  "WBT-1"       "Willow-birch tundra",                    65.16422,  164.83080
-  "WBT-3"       "Willow-birch tundra",                    65.15993,  164.81975
-  "WBT-4"       "Willow-birch tundra",                    65.15939,  164.82047
-  "WBT-5"       "Willow-birch tundra",                    65.16524,  164.82913
-  "DSLT-1"      "Dwarf-shrub, lichen tundra",             65.16550,  164.82451
-  "DSLT-2"      "Dwarf-shrub, lichen tundra",             65.15924,  164.82753
-  "DSLT-3"      "Dwarf-shrub, lichen tundra",             65.16244,  164.83061
-  "DSLT-4"      "Dwarf-shrub, lichen tundra",             65.15875,  164.82368
-  "DSLT-5"      "Dwarf-shrub, lichen tundra",             65.16181,  164.82494
-  "AS-1"        "Alder shrubland",                        65.16483,  164.82314
-  "AS-2"        "Alder shrubland",                        65.15861,  164.82213
-  "AS-3"        "Alder shrubland",                        65.16179,  164.83173
-  "AS-4"        "Alder shrubland",                        65.16428,  164.82372
-  "AS-5"        "Alder shrubland",                        65.15751,  164.82510
-  "NAMC-2"      "Non-acidic mountain complex",            65.16265,  164.82611
-  "NAMC-3"      "Non-acidic mountain complex",            65.16119,  164.82651
-  "NAMC-4"      "Non-acidic mountain complex",            65.15863,  164.82516
-  "NAMC-5"      "Non-acidic mountain complex",            65.15730,  164.82515
-	```
+	"TT-2"        "Tussock tundra",                         65.16225,  164.80856
+	"TT-3"        "Tussock tundra",                         65.16626,  164.81894
+	"TT-4"        "Tussock tundra",                         65.16720,  164.81679
+	"TT-5"        "Tussock tundra",                         65.15893,  164.81047
+	"TT-WBT-4"    "Tussock tundra, willow-birch tundra",    65.16048,  164.81447
+	"TT-WBT-5"    "Tussock tundra, willow-birch tundra",    65.16603,  164.81821
+	"WBT-1"       "Willow-birch tundra",                    65.16422,  164.83080
+	"WBT-3"       "Willow-birch tundra",                    65.15993,  164.81975
+	"WBT-4"       "Willow-birch tundra",                    65.15939,  164.82047
+	"WBT-5"       "Willow-birch tundra",                    65.16524,  164.82913
+	"DSLT-1"      "Dwarf-shrub, lichen tundra",             65.16550,  164.82451
+	"DSLT-2"      "Dwarf-shrub, lichen tundra",             65.15924,  164.82753
+	"DSLT-3"      "Dwarf-shrub, lichen tundra",             65.16244,  164.83061
+	"DSLT-4"      "Dwarf-shrub, lichen tundra",             65.15875,  164.82368
+	"DSLT-5"      "Dwarf-shrub, lichen tundra",             65.16181,  164.82494
+	"AS-1"        "Alder shrubland",                        65.16483,  164.82314
+	"AS-2"        "Alder shrubland",                        65.15861,  164.82213
+	"AS-3"        "Alder shrubland",                        65.16179,  164.83173
+	"AS-4"        "Alder shrubland",                        65.16428,  164.82372
+	"AS-5"        "Alder shrubland",                        65.15751,  164.82510
+	"NAMC-2"      "Non-acidic mountain complex",            65.16265,  164.82611
+	"NAMC-3"      "Non-acidic mountain complex",            65.16119,  164.82651
+	"NAMC-4"      "Non-acidic mountain complex",            65.15863,  164.82516
+	"NAMC-5"      "Non-acidic mountain complex",            65.15730,  164.82515
 
 It would be really nice to get a visual on how these points relate to the IEM 1x1km pixel grid. Do all the points fall within one pixel? How close is the IEM vegetation map to agreeing with the classification of the field sites?
 
@@ -46,7 +44,6 @@ It would be really nice to get a visual on how these points relate to the IEM 1x
 
 First I want to simply plot the field sites on a basemap and see where they are. This is accomplished (after some frustration) with the `mpl_toolkit.basemap` package:
 
-	```
 	#!/usr/bin/env python
 
 	import numpy as np
@@ -113,7 +110,6 @@ First I want to simply plot the field sites on a basemap and see where they are.
 	points = m.scatter(x,y, marker='o', color='k')
 
 	plt.show(block=False)
-	```
 
 > Note: Using `IPython.embed()` after the `plt.show()`, you should be able to run the remainder of the snippets in this example.
 
@@ -127,7 +123,7 @@ Next I want to look at the IEM vegetation map (from SNAP), just to get an idea o
 
 So my process is to convert the `.tif` to `.nc` and then use the `ncview` program to view the file:
 
-  $ gdalwarp -of netCDF -co WRITE_LONLAT=YES iem_ancillary_data/Landcover/LandCover_iem_TEM_2005.tif temopoary-veg.nc
+	$ gdalwarp -of netCDF -co WRITE_LONLAT=YES iem_ancillary_data/Landcover/LandCover_iem_TEM_2005.tif temopoary-veg.nc
 
 Using `ncview` is also nice because it has a bunch of features for looking at both the data in the `tif` file and also the geographic coordinates associated with the data.
 
@@ -137,13 +133,9 @@ Using `ncview` is also nice because it has a bunch of features for looking at bo
 
 Using `ncview`'s readout of both latitude and longitude as well as the pixel coordinates, (i and j), we could carefully examine all the coordinates of the field sites and get an idea where the sites are in relation to the IEM pixels. But that would be very tedious. So ideally we can find a way to overlay the IEM vegetation map pixels with the field site pixels. The first step is simply opening the vegetation mapm and displaying it:
 
-
-  ```
-  vf = nc.Dataset("../snap-data/temporary-veg.nc", 'r')
+	vf = nc.Dataset("../snap-data/temporary-veg.nc", 'r')
 	plt.figure()
-  plt.imshow(vf.variables['Band1'][1000:1500,50:550], origin='lower')
-
-  ```
+	plt.imshow(vf.variables['Band1'][1000:1500,50:550], origin='lower')
 
 We have to specify `origin='lower'` because the default for `matplotlib` is to use the upper left corner as the (0,0) point, whereas `ncview` defaults to lower left. Also, we've taken a crude slice of the data, just to zoom in on our area of interest a bit more. The values to use for the slice were chosen by a combination of trial and error, and examining the (i,j) pixel coordinates with `ncview`.
 
@@ -153,43 +145,37 @@ Then I realized that the `mpl_toolkits.basemap` package has a facility for trans
 
 This method of plotting will draw one circle for every IEM vegetation pixel (1x1km cell), and I've found that the `plt.scatter()` function can be slow with many points, so it makes sense to select a subset of the full IEM vegetation map. Also, it was also necessary to re-work the Longitude coordinates to fit the form expected by `mpl_toolkits.basemap` (from +/-180 degees to 0-360 degrees). For a subsequent step, it was also helpful to "flatten" the 2-D array that was returned by slicing the data from the netcdf file.
 
-	```
-  LATS = vf.variables['lat'][1200:1275,200:275].reshape(5625,)
-  LONS = 180+(180-(-1*np.array(vf.variables['lon'][1200:1275,200:275].reshape(5625,))))
-	```
+	LATS = vf.variables['lat'][1200:1275,200:275].reshape(5625,)
+	LONS = 180+(180-(-1*np.array(vf.variables['lon'][1200:1275,200:275].reshape(5625,))))
 
 Then we can find our X, Y coordinate vectors using the `Basemap()` instance we created above:
 
-	```
 	X, Y = m(LONS, LATS)
-	```
 
 Finally, we can actually plot the points on the map, assigning a different color for each vegetation class. The default name for the 
 
-	```
-  veg_values = vf.variables['Band1'][1200:1275, 200:275].reshape(5625,)
-  color_map = ['r', 'orange','y','g','c','b','m','k','w']
-  color_vec = [color_map[i] for i in veg_values]
-  veg_legend = [
-    "BLANK",
-    "black spruce forest",
-    "white spruce forest",
-    "deciduous forest",
-    "shrub tundra",
-    "tussock tundra",
-    "wet sedge tundra",
-    "heath tundra",
-    "maritime forest"
-  ]
-  color_label_vec = [veg_legend[i] for i in veg_values]
+	veg_values = vf.variables['Band1'][1200:1275, 200:275].reshape(5625,)
+	color_map = ['r', 'orange','y','g','c','b','m','k','w']
+	color_vec = [color_map[i] for i in veg_values]
+	veg_legend = [
+	  "BLANK",
+	  "black spruce forest",
+	  "white spruce forest",
+	  "deciduous forest",
+	  "shrub tundra",
+	  "tussock tundra",
+	  "wet sedge tundra",
+	  "heath tundra",
+	  "maritime forest"
+	]
+	color_label_vec = [veg_legend[i] for i in veg_values]
 
 
-  X, Y = m(LONS, LATS)
-  points = m.scatter(X, Y, marker='o', color=color_vec)
-  for i in np.arange(0,8):
-    p = plt.scatter(np.arange(0,8), np.arange(0,8), marker='o', color=color_map[i], label=veg_legend[i])
-  plt.legend()
-  ```
+	X, Y = m(LONS, LATS)
+	points = m.scatter(X, Y, marker='o', color=color_vec)
+	for i in np.arange(0,8):
+	  p = plt.scatter(np.arange(0,8), np.arange(0,8), marker='o', color=color_map[i], label=veg_legend[i])
+	plt.legend()
 
 [[ zoomed out view of veg points on map ]]
 
