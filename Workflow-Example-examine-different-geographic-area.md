@@ -38,7 +38,7 @@ From field work, we have a spreadsheet with the lat/lon coordinates of several s
   "NAMC-3"      "Non-acidic mountain complex",            65.16119,  164.82651
   "NAMC-4"      "Non-acidic mountain complex",            65.15863,  164.82516
   "NAMC-5"      "Non-acidic mountain complex",            65.15730,  164.82515
-  ```
+	```
 
 It would be really nice to get a visual on how these points relate to the IEM 1x1km pixel grid. Do all the points fall within one pixel? How close is the IEM vegetation map to agreeing with the classification of the field sites?
 
