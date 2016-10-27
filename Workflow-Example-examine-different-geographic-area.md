@@ -166,7 +166,7 @@ Zooming in, we can find the field points in the lower part of the grid of IEM ve
 
 One way to find the (i,j) coordinates of tussock tundra pixel is to run the plotting commands again, but experimenting with the slice of data to grab from the IEM vegetation map file. For example, using slice `1205:1215, 228:238`, we can easily count the offset to the closest for the 'tussock tundra' pixel in the IEM Vegetation map. We can actually just use this slice (or these pixel coordinates) to create a sample 10x10km input dataset for `dvmdostem`, using the `create_region_input.py` script.
 
-[[images/workflow-example-different-area/cropped-veg-map-field-points-overlay-zoomed-in.png]]
+[[images/workflow-example-examine-different-area/cropped-veg-map-field-points-overlay-zoomed-in.png]]
 
 # Preparing the dataset
 
@@ -200,8 +200,9 @@ And finally, try calling the input-creation script. For prototyping we will ask 
 	
 This creates a file in `some-dvmdostem-inputs/SewardPen_10x10` that we can then compare with our plotted dots to make sure that we have the offsets specified correctly:
 
-[[images/workflow-example-different-area/cropped-veg-map-field-points-overlay-zoomed-in.png]]
-[[images/workflow-example-different-area/ncview-cropped-veg-map.png]]
+[[images/workflow-example-examine-different-area/cropped-veg-map-field-points-overlay-zoomed-in.png]]
+
+[[images/workflow-example-examine-different-area/ncview-cropped-veg-map.png]]
 
 Finally, with this done, we can create the entire input dataset. 
 
