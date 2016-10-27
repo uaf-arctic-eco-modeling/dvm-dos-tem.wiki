@@ -51,47 +51,48 @@ It would be really nice to get a visual on how these points relate to the IEM 1x
 
 First I want to simply plot the field sites on a basemap and see where they are. This is accomplished (after some frustration) with the `mpl_toolkit.basemap` package:
 
-	#!/usr/bin/env python
+```python
+#!/usr/bin/env python
 
-	import numpy as np
-	import matplotlib.pyplot as plt
-	from mpl_toolkits.basemap import Basemap
+import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.basemap import Basemap
 
-	# use field_points variable, defined earlier in the example.
+# use field_points variable, defined earlier in the example.
 
-	# Resolution options: coarse, low, intermediate, high, fine (clihf)
-	# High resolution is slow...
-	m = Basemap(
-			width=600000, 
-			height=437500, 
-			resolution='i', 
-			projection='laea', 
-			lon_0=-163.606, lat_0=65.56
-	)
-	m.drawcoastlines()
-	m.drawcountries()
-	m.fillcontinents(color='coral',lake_color='aqua', zorder=0) # <-- zorder IS ESSENTIAL!!!!
-	m.drawmapboundary(fill_color='aqua')
+# Resolution options: coarse, low, intermediate, high, fine (clihf)
+# High resolution is slow...
+m = Basemap(
+		width=600000, 
+		height=437500, 
+		resolution='i', 
+		projection='laea', 
+		lon_0=-163.606, lat_0=65.56
+)
+m.drawcoastlines()
+m.drawcountries()
+m.fillcontinents(color='coral',lake_color='aqua', zorder=0) # <-- zorder IS ESSENTIAL!!!!
+m.drawmapboundary(fill_color='aqua')
 
-	# Convert from geographic coordinates to map coordinates (meters from origin?)
-	lats = [i[2] for i in field_sites]
-	lons = [-1.0*i[3]for i in field_sites] # <-- "-165"
-	lons2 = 180+(180-(-1*np.array(lons)))  # <-- "195"
-	x, y = m(lons2, lats)
+# Convert from geographic coordinates to map coordinates (meters from origin?)
+lats = [i[2] for i in field_sites]
+lons = [-1.0*i[3]for i in field_sites] # <-- "-165"
+lons2 = 180+(180-(-1*np.array(lons)))  # <-- "195"
+x, y = m(lons2, lats)
 
-	points = m.scatter(x,y, marker='o', color='k')
+points = m.scatter(x,y, marker='o', color='k')
 
-	plt.show(block=False)
+plt.show(block=False)
+```
 
 > Note: Using `IPython.embed()` after the `plt.show()`, you should be able to run the remainder of the snippets in this example.
 
-[[  basic map with points ]]
-[[ map, but zoom in to see arangement of points ]]
-
+[[images/workflow-example-examine-different-area/field-points-zoomed-out.png]]
+[[images/workflow-example-examine-different-area/field-points-zoomed-in.png]]
 
 Next I want to look at the IEM vegetation map (from SNAP), just to get an idea of what the area looks like. The SNAP data is distributed as a `.tif` file, and due to the way color scaling works for OSX Preview, it is not very useful to look at the `.tif`:
 
-[[images/workflow-example-examine-different-area/preview-tif.png]]
+[[images/workflow-example-examine-different-area/osx-preview-tiff.png]]
 
 So my process is to convert the `.tif` to `.nc` and then use the `ncview` program to view the file:
 
@@ -101,13 +102,15 @@ Using `ncview` is also nice because it has a bunch of features for looking at bo
 
 	$ ncview temporary-veg.nc
 
-[[images/workflow-example-examine-different-geographic-area/]] # image of ncview, overview...
+[[images/workflow-example-examine-different-area/ncview-iem-veg-map.png]]
 
 Using `ncview`'s readout of both latitude and longitude as well as the pixel coordinates, (i and j), we could carefully examine all the coordinates of the field sites and get an idea where the sites are in relation to the IEM pixels. But that would be very tedious. So ideally we can find a way to overlay the IEM vegetation map pixels with the field site pixels. The first step is simply opening the vegetation mapm and displaying it:
 
-	vf = nc.Dataset("../snap-data/temporary-veg.nc", 'r')
-	plt.figure()
-	plt.imshow(vf.variables['Band1'][1000:1500,50:550], origin='lower')
+```python
+vf = nc.Dataset("../snap-data/temporary-veg.nc", 'r')
+plt.figure()
+plt.imshow(vf.variables['Band1'][1000:1500,50:550], origin='lower')
+```
 
 We have to specify `origin='lower'` because the default for `matplotlib` is to use the upper left corner as the (0,0) point, whereas `ncview` defaults to lower left. Also, we've taken a crude slice of the data, just to zoom in on our area of interest a bit more. The values to use for the slice were chosen by a combination of trial and error, and examining the (i,j) pixel coordinates with `ncview`.
 
@@ -117,39 +120,45 @@ Then I realized that the `mpl_toolkits.basemap` package has a facility for trans
 
 This method of plotting will draw one circle for every IEM vegetation pixel (1x1km cell), and I've found that the `plt.scatter()` function can be slow with many points, so it makes sense to select a subset of the full IEM vegetation map. Also, it was also necessary to re-work the Longitude coordinates to fit the form expected by `mpl_toolkits.basemap` (from +/-180 degees to 0-360 degrees). For a subsequent step, it was also helpful to "flatten" the 2-D array that was returned by slicing the data from the netcdf file.
 
-	LATS = vf.variables['lat'][1200:1275,200:275].reshape(5625,)
-	LONS = 180+(180-(-1*np.array(vf.variables['lon'][1200:1275,200:275].reshape(5625,))))
+```python
+LATS = vf.variables['lat'][1200:1275,200:275].reshape(5625,)
+LONS = 180+(180-(-1*np.array(vf.variables['lon'][1200:1275,200:275].reshape(5625,))))
+```
 
 Then we can find our X, Y coordinate vectors using the `Basemap()` instance we created above:
 
-	X, Y = m(LONS, LATS)
+```python
+X, Y = m(LONS, LATS)
+```
 
 Finally, we can actually plot the points on the map, assigning a different color for each vegetation class. The default name for the 
 
-	veg_values = vf.variables['Band1'][1200:1275, 200:275].reshape(5625,)
-	color_map = ['r', 'orange','y','g','c','b','m','k','w']
-	color_vec = [color_map[i] for i in veg_values]
-	veg_legend = [
-	  "BLANK",
-	  "black spruce forest",
-	  "white spruce forest",
-	  "deciduous forest",
-	  "shrub tundra",
-	  "tussock tundra",
-	  "wet sedge tundra",
-	  "heath tundra",
-	  "maritime forest"
-	]
-	color_label_vec = [veg_legend[i] for i in veg_values]
+```python
+veg_values = vf.variables['Band1'][1200:1275, 200:275].reshape(5625,)
+color_map = ['r', 'orange','y','g','c','b','m','k','w']
+color_vec = [color_map[i] for i in veg_values]
+veg_legend = [
+  "BLANK",
+  "black spruce forest",
+  "white spruce forest",
+  "deciduous forest",
+  "shrub tundra",
+  "tussock tundra",
+  "wet sedge tundra",
+  "heath tundra",
+  "maritime forest"
+]
+color_label_vec = [veg_legend[i] for i in veg_values]
 
 
-	X, Y = m(LONS, LATS)
-	points = m.scatter(X, Y, marker='o', color=color_vec)
-	for i in np.arange(0,8):
-	  p = plt.scatter(np.arange(0,8), np.arange(0,8), marker='o', color=color_map[i], label=veg_legend[i])
-	plt.legend()
-
-[[ zoomed out view of veg points on map ]]
+X, Y = m(LONS, LATS)
+points = m.scatter(X, Y, marker='o', color=color_vec)
+for i in np.arange(0,8):
+  p = plt.scatter(np.arange(0,8), np.arange(0,8), marker='o', color=color_map[i], label=veg_legend[i])
+plt.legend()
+plt.show()
+```
+[[images/workflow-example-examine-different-area/veg-map-field-points-zoomed-out.png]]
 
 Zooming in, we can find the field points in the lower part of the grid of IEM vegetation map points. All the field points fall within a roughly 1x1km area and we can see that the IEM veg map points are on a regular grid. Also, while the field points cover 6 vegetation types, the pixels near the field points are only 'shrub tundra'. The nearest 'tussock tundra' pixel is about 4km to the east.
 
