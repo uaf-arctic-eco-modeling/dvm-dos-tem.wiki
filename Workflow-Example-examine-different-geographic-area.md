@@ -2,9 +2,10 @@
 
 For this example, we will select and setup the input driving data for running dvmdostem over a different geographic area. 
 
-In this case, we have the input data for a 10x10km selection of pixels around Toolik Field Station, and we have been running one pixel - the default lower left corner, which is tussock tundra, or "community type 05" in the IEM project. What we'd like to do now is find a pixel in a different part of the state that is also "community type 5" and prepare a dataset with that pixel so that we can run the same community type, but with a differnt climate.
+In this case, we have the input data for a 10x10km selection of pixels around Toolik Field Station, and we have been running one pixel - the default lower left corner, which is "tussock tundra", (or community type 05; CMT05) in the IEM project. What we'd like to do now is find a pixel in a different part of the state that is also "tussock tundra" (CMT05) and prepare a dataset with that pixel so that we can run the same community type, but with a differnt climate.
 
 Therefore, we have three tasks:
+
 1. Using the full spatial domain input data map, find a "tussock tundra" pixel to use for our experiment.
 2. Prepare a dataset with the selected pixel.
 3. Run the model over the pixel see what differences there are between pixels of the same community type, but with different climates.
@@ -13,36 +14,36 @@ Therefore, we have three tasks:
 
 From field work, we have a spreadsheet with the lat/lon coordinates of several sites where the community type was classified on the ground. From field notes, we know that "Willow-birch" corresponds to IEM's "Tussock Tundra". Here are the sites, setup as a python variable (2D array):
 
-	```python
-	# Copied from excel sheet to a text editor and then used block editing
-	# to add commas, etc...
-	field_sites = [
-	  ["TT-2"    , "Tussock tundra",                      65.16225,  164.80856,],
-	  ["TT-3"    , "Tussock tundra",                      65.16626,  164.81894,],
-	  ["TT-4"    , "Tussock tundra",                      65.16720,  164.81679,],
-	  ["TT-5"    , "Tussock tundra",                      65.15893,  164.81047,],
-	  ["TT-WBT-4", "Tussock tundra, willow-birch tundra", 65.16048,  164.81447,],
-	  ["TT-WBT-5", "Tussock tundra, willow-birch tundra", 65.16603,  164.81821,],
-	  ["WBT-1"   , "Willow-birch tundra",                 65.16422,  164.83080,],
-	  ["WBT-3"   , "Willow-birch tundra",                 65.15993,  164.81975,],
-	  ["WBT-4"   , "Willow-birch tundra",                 65.15939,  164.82047,],
-	  ["WBT-5"   , "Willow-birch tundra",                 65.16524,  164.82913,],
-	  ["DSLT-1"  , "Dwarf-shrub, lichen tundra",          65.16550,  164.82451,],
-	  ["DSLT-2"  , "Dwarf-shrub, lichen tundra",          65.15924,  164.82753,],
-	  ["DSLT-3"  , "Dwarf-shrub, lichen tundra",          65.16244,  164.83061,],
-	  ["DSLT-4"  , "Dwarf-shrub, lichen tundra",          65.15875,  164.82368,],
-	  ["DSLT-5"  , "Dwarf-shrub, lichen tundra",          65.16181,  164.82494,],
-	  ["AS-1"    , "Alder shrubland",                     65.16483,  164.82314,],
-	  ["AS-2"    , "Alder shrubland",                     65.15861,  164.82213,],
-	  ["AS-3"    , "Alder shrubland",                     65.16179,  164.83173,],
-	  ["AS-4"    , "Alder shrubland",                     65.16428,  164.82372,],
-	  ["AS-5"    , "Alder shrubland",                     65.15751,  164.82510,],
-	  ["NAMC-2"  , "Non-acidic mountain complex",         65.16265,  164.82611,],
-	  ["NAMC-3"  , "Non-acidic mountain complex",         65.16119,  164.82651,],
-	  ["NAMC-4"  , "Non-acidic mountain complex",         65.15863,  164.82516,],
-	  ["NAMC-5"  , "Non-acidic mountain complex",         65.15730,  164.82515,],
-	]
-	```
+```python
+# Copied from excel sheet to a text editor and then used block editing
+# to add commas, etc...
+field_sites = [
+  ["TT-2"    , "Tussock tundra",                      65.16225,  164.80856,],
+  ["TT-3"    , "Tussock tundra",                      65.16626,  164.81894,],
+  ["TT-4"    , "Tussock tundra",                      65.16720,  164.81679,],
+  ["TT-5"    , "Tussock tundra",                      65.15893,  164.81047,],
+  ["TT-WBT-4", "Tussock tundra, willow-birch tundra", 65.16048,  164.81447,],
+  ["TT-WBT-5", "Tussock tundra, willow-birch tundra", 65.16603,  164.81821,],
+  ["WBT-1"   , "Willow-birch tundra",                 65.16422,  164.83080,],
+  ["WBT-3"   , "Willow-birch tundra",                 65.15993,  164.81975,],
+  ["WBT-4"   , "Willow-birch tundra",                 65.15939,  164.82047,],
+  ["WBT-5"   , "Willow-birch tundra",                 65.16524,  164.82913,],
+  ["DSLT-1"  , "Dwarf-shrub, lichen tundra",          65.16550,  164.82451,],
+  ["DSLT-2"  , "Dwarf-shrub, lichen tundra",          65.15924,  164.82753,],
+  ["DSLT-3"  , "Dwarf-shrub, lichen tundra",          65.16244,  164.83061,],
+  ["DSLT-4"  , "Dwarf-shrub, lichen tundra",          65.15875,  164.82368,],
+  ["DSLT-5"  , "Dwarf-shrub, lichen tundra",          65.16181,  164.82494,],
+  ["AS-1"    , "Alder shrubland",                     65.16483,  164.82314,],
+  ["AS-2"    , "Alder shrubland",                     65.15861,  164.82213,],
+  ["AS-3"    , "Alder shrubland",                     65.16179,  164.83173,],
+  ["AS-4"    , "Alder shrubland",                     65.16428,  164.82372,],
+  ["AS-5"    , "Alder shrubland",                     65.15751,  164.82510,],
+  ["NAMC-2"  , "Non-acidic mountain complex",         65.16265,  164.82611,],
+  ["NAMC-3"  , "Non-acidic mountain complex",         65.16119,  164.82651,],
+  ["NAMC-4"  , "Non-acidic mountain complex",         65.15863,  164.82516,],
+  ["NAMC-5"  , "Non-acidic mountain complex",         65.15730,  164.82515,],
+]
+```
 
 It would be really nice to get a visual on how these points relate to the IEM 1x1km pixel grid. Do all the points fall within one pixel? How close is the IEM vegetation map to agreeing with the classification of the field sites?
 
