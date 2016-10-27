@@ -11,45 +11,9 @@ Therefore, we have three tasks:
 
 # Finding a new pixel
 
-From field work, we have a spreadsheet with the lat/lon coordinates of several sites where the community type was classified on the ground. From field notes, we know that "Willow-birch" corresponds to IEM's "Tussock Tundra". Here are the sites:
+From field work, we have a spreadsheet with the lat/lon coordinates of several sites where the community type was classified on the ground. From field notes, we know that "Willow-birch" corresponds to IEM's "Tussock Tundra". Here are the sites, setup as a python variable (2D array):
 
-	"TT-2"        "Tussock tundra",                         65.16225,  164.80856
-	"TT-3"        "Tussock tundra",                         65.16626,  164.81894
-	"TT-4"        "Tussock tundra",                         65.16720,  164.81679
-	"TT-5"        "Tussock tundra",                         65.15893,  164.81047
-	"TT-WBT-4"    "Tussock tundra, willow-birch tundra",    65.16048,  164.81447
-	"TT-WBT-5"    "Tussock tundra, willow-birch tundra",    65.16603,  164.81821
-	"WBT-1"       "Willow-birch tundra",                    65.16422,  164.83080
-	"WBT-3"       "Willow-birch tundra",                    65.15993,  164.81975
-	"WBT-4"       "Willow-birch tundra",                    65.15939,  164.82047
-	"WBT-5"       "Willow-birch tundra",                    65.16524,  164.82913
-	"DSLT-1"      "Dwarf-shrub, lichen tundra",             65.16550,  164.82451
-	"DSLT-2"      "Dwarf-shrub, lichen tundra",             65.15924,  164.82753
-	"DSLT-3"      "Dwarf-shrub, lichen tundra",             65.16244,  164.83061
-	"DSLT-4"      "Dwarf-shrub, lichen tundra",             65.15875,  164.82368
-	"DSLT-5"      "Dwarf-shrub, lichen tundra",             65.16181,  164.82494
-	"AS-1"        "Alder shrubland",                        65.16483,  164.82314
-	"AS-2"        "Alder shrubland",                        65.15861,  164.82213
-	"AS-3"        "Alder shrubland",                        65.16179,  164.83173
-	"AS-4"        "Alder shrubland",                        65.16428,  164.82372
-	"AS-5"        "Alder shrubland",                        65.15751,  164.82510
-	"NAMC-2"      "Non-acidic mountain complex",            65.16265,  164.82611
-	"NAMC-3"      "Non-acidic mountain complex",            65.16119,  164.82651
-	"NAMC-4"      "Non-acidic mountain complex",            65.15863,  164.82516
-	"NAMC-5"      "Non-acidic mountain complex",            65.15730,  164.82515
-
-It would be really nice to get a visual on how these points relate to the IEM 1x1km pixel grid. Do all the points fall within one pixel? How close is the IEM vegetation map to agreeing with the classification of the field sites?
-
-> Note: There many other ways to carry out the following process using completely different software. If you are familar with GIS software such as Q or Arc, then that might be an easier path to follow.
-
-First I want to simply plot the field sites on a basemap and see where they are. This is accomplished (after some frustration) with the `mpl_toolkit.basemap` package:
-
-	#!/usr/bin/env python
-
-	import numpy as np
-	import matplotlib.pyplot as plt
-	from mpl_toolkits.basemap import Basemap
-
+	```python
 	# Copied from excel sheet to a text editor and then used block editing
 	# to add commas, etc...
 	field_sites = [
@@ -78,15 +42,22 @@ First I want to simply plot the field sites on a basemap and see where they are.
 	  ["NAMC-4"  , "Non-acidic mountain complex",         65.15863,  164.82516,],
 	  ["NAMC-5"  , "Non-acidic mountain complex",         65.15730,  164.82515,],
 	]
+	```
 
-	# Field point min/max
-	#
-	#    +---------- 65.16720 -----------+ 
-	#    |                               |
-	# 164.83173                    164.80856
-	#    |                               |
-	#    +---------- 65.15730 -----------+
-	  
+It would be really nice to get a visual on how these points relate to the IEM 1x1km pixel grid. Do all the points fall within one pixel? How close is the IEM vegetation map to agreeing with the classification of the field sites?
+
+> Note: There many other ways to carry out the following process using completely different software. If you are familar with GIS software such as Q or Arc, then that might be an easier path to follow.
+
+First I want to simply plot the field sites on a basemap and see where they are. This is accomplished (after some frustration) with the `mpl_toolkit.basemap` package:
+
+	#!/usr/bin/env python
+
+	import numpy as np
+	import matplotlib.pyplot as plt
+	from mpl_toolkits.basemap import Basemap
+
+	# use field_points variable, defined earlier in the example.
+
 	# Resolution options: coarse, low, intermediate, high, fine (clihf)
 	# High resolution is slow...
 	m = Basemap(
@@ -217,17 +188,18 @@ And finally, try calling the input-creation script. For prototyping we will ask 
 	0...10...20...30...40...50...60...70...80...90...100 - done.
 	DONE
 	
-This creates a file in some-dvmdostem-inputs/SewarcPen_10x10 that we can then compare with our plotted dots to make sure that we have the offsets specified correctly:
+This creates a file in `some-dvmdostem-inputs/SewardPen_10x10` that we can then compare with our plotted dots to make sure that we have the offsets specified correctly:
 
 [[ image of plotted dots, zoomed in ]]
 [[ image of ncview of new file, showing same pattern ]]
 
 Finally, with this done, we can create the entire input dataset. 
 
-	$ ./scripts/create_region_input.py --tifs ../snap-data/ --tag Seward --years -1 --yoff 635 --xoff 228 --xsize 10 --ysize 10 --which all
+	$ ./scripts/create_region_input.py --tifs ../snap-data/ --tag SewardPen --years -1 --yoff 635 --xoff 228 --xsize 10 --ysize 10 --which all
 
 > This takes about 30 minutes on a laptop; the script has not been parallelized, and could probably be made much more efficient.
 
+> The first time thru this, I discovered a few small glitches with the `create_region_input.py` script that I think have been fixed and pushed to upstream.
 
 
 
