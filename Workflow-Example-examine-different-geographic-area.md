@@ -162,15 +162,16 @@ plt.show()
 
 Zooming in, we can find the field points in the lower part of the grid of IEM vegetation map points. All the field points fall within a roughly 1x1km area and we can see that the IEM veg map points are on a regular grid. Also, while the field points cover 6 vegetation types, the pixels near the field points are only 'shrub tundra'. The nearest 'tussock tundra' pixel is about 4km to the east.
 
-[[ zoomed in, regular slice]]
+[[images/workflow-example-examine-different-area/veg-map-field-points-zoomed-in.png
+]]
 
 One way to find the (i,j) coordinates of tussock tundra pixel is to run the plotting commands again, but experimenting with the slice of data to grab from the IEM vegetation map file. For example, using slice `1205:1215, 228:238`, we can easily count the offset to the closest for the 'tussock tundra' pixel in the IEM Vegetation map. We can actually just use this slice (or these pixel coordinates) to create a sample 10x10km input dataset for `dvmdostem`, using the `create_region_input.py` script.
 
-[[ zoomed in, pared down slice ]]
+[[images/workflow-example-different-area/cropped-veg-map-field-points-overlay-zoomed-in.png]]
 
 # Preparing the dataset
 
-With the slice selected, now we can move on to preparing the dataset. This is quite easy using the `scripts/create_region_input.py`. There are a few small idiosyncracies with the script, but with those addressed, it is not difficult. Two of the odd points with the script are: on some computers, it won't create datasets smaller than 10x10pixels (some kind GDAL error), and the default location where the prepared datasets end up is usually not quite right and you have to manually move the files into their final home.
+With the slice selected, now we can move on to preparing the dataset. This is fairly straightforward using the `scripts/create_region_input.py`. There are a few small idiosyncracies with the script, but with those addressed, it is not difficult. Two of the odd points with the script are: on some computers, it won't create datasets smaller than 10x10pixels (some kind GDAL error), and the default location where the prepared datasets end up is usually not quite right so you have to manually move the files into their final home.
 
 With some trial and error, I discovered that the `gdal_translate` call that is is used to do the subsetting in our `create_region_input.py` script does it's referncing from the upper left corner, while `ncview` and `matplotlib` (due to passing `origin='lower'` to `plt.imshow()`) use the lower left corner for the zero-zero point. So to find the offset we need, we have to convert. For this it is handy to find the pixel dimensions:
 
@@ -200,8 +201,8 @@ And finally, try calling the input-creation script. For prototyping we will ask 
 	
 This creates a file in `some-dvmdostem-inputs/SewardPen_10x10` that we can then compare with our plotted dots to make sure that we have the offsets specified correctly:
 
-[[ image of plotted dots, zoomed in ]]
-[[ image of ncview of new file, showing same pattern ]]
+[[images/workflow-example-different-area/cropped-veg-map-field-points-overlay-zoomed-in.png]]
+[[images/workflow-example-different-area/ncview-cropped-veg-map.png]]
 
 Finally, with this done, we can create the entire input dataset. 
 
@@ -209,7 +210,8 @@ Finally, with this done, we can create the entire input dataset.
 
 > This takes about 30 minutes on a laptop; the script has not been parallelized, and could probably be made much more efficient.
 
-> The first time thru this, I discovered a few small glitches with the `create_region_input.py` script that I think have been fixed and pushed to upstream.
+> The first time thru this, I discovered a few small glitches with the `create_region_input.py` script that I think I fixed and pushed to upstream.
+
 
 
 
