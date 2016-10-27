@@ -162,8 +162,7 @@ plt.show()
 
 Zooming in, we can find the field points in the lower part of the grid of IEM vegetation map points. All the field points fall within a roughly 1x1km area and we can see that the IEM veg map points are on a regular grid. Also, while the field points cover 6 vegetation types, the pixels near the field points are only 'shrub tundra'. The nearest 'tussock tundra' pixel is about 4km to the east.
 
-[[images/workflow-example-examine-different-area/veg-map-field-points-zoomed-in.png
-]]
+[[images/workflow-example-examine-different-area/veg-map-field-points-zoomed-in.png]]
 
 One way to find the (i,j) coordinates of tussock tundra pixel is to run the plotting commands again, but experimenting with the slice of data to grab from the IEM vegetation map file. For example, using slice `1205:1215, 228:238`, we can easily count the offset to the closest for the 'tussock tundra' pixel in the IEM Vegetation map. We can actually just use this slice (or these pixel coordinates) to create a sample 10x10km input dataset for `dvmdostem`, using the `create_region_input.py` script.
 
