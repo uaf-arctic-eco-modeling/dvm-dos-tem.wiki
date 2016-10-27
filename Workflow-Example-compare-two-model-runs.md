@@ -123,8 +123,8 @@ Again, in another window:
 Then create the plots and manually delete the extra Environment and Fire plots:
 
 	$ ../../calibration/calibration-viewer.py --from-archive pr-data.tar.gz \
---archive-series eq-data.tar.gz sp-data.tar.gz tr-data.tar.gz sc-data.tar.gz \
---bulk --no-show
+	--archive-series eq-data.tar.gz sp-data.tar.gz tr-data.tar.gz sc-data.tar.gz \
+	--bulk --no-show
 
 Finally, create the html page. Because I have the data from the most recent run using the "pest optimal" parameters, I will include them too:
 
@@ -181,7 +181,6 @@ I really should deal with the new fire files, but for now am going to ignore the
 
 	(sel-plotting)tobeycarman@lituya:dvm-dos-tem (devel)$ git checkout -- config/config.js
 	(sel-plotting)tobeycarman@lituya:dvm-dos-tem (devel)$ git checkout -- scripts/create_region_input.py
-
 
 
 
