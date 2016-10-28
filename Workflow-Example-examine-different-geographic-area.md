@@ -214,10 +214,156 @@ Finally, with this done, we can create the entire input dataset.
 
 
 
+# Run model over new pixel
+
+Now that we have a complete input data set with a "tussock tundra" (CMT05) pixel for the Seward Peninsula, we can run the model and see how things look. However there are two small things we need to do first:
+
+1. Set the run-mask.nc so that the correct pixel is run.
+2. Setup the parameter file with the latest "PEST discovered optimal values"
 
 
+### Modifying the run-mask.nc file
 
+Looking at the (i,j) pixel coordinates with ncview, we find that pixel i=6, j=4 for the closest CMT05 pixel to our field sites. Knowing that, we can open the run-mask.nc file and edit it with a little Python:
 
+```python
+import netCDF4 as nc
+
+mask = nc.Dataset("DATA/SewardPen_10x10/run-mask.nc", 'a')
+
+# turn off the default pixel
+mask.variables['run'][0,0] = 0
+
+# turn on the right pixel
+mask.variables['run'][4,6] = 1
+
+mask.close()
+```
+
+Now just to check that we haven't transposed the coordiates, we check with `ncview` that we enabled the correct pixel and turned off the origin pixel:
+
+[[images/workflow-example-examine-different-area/ncview-new-mask.png]]
+
+### Setting up the parameters
+
+For this example, I want to compare the model's performance at two different geographic locatons that have the same ecosystem (community) type. Also I want to run the model using the most recent PEST-discovered optimal parameters. I could manually find the parameter values from the PEST output file (tussock_full.rec) and then manually enter those values into the `dmvdostem`'s 'cmt_calparbgc.txt' file, but that sounds tedious and error prone. So instead I cobbled together the following workflow to get the PEST parameters into place.
+
+First run this command that selects the values from the PEST outputs and gets it close to the format we want:
+
+```bash
+$ grep -A 114 Optimal /big_scratch/tem/oct-10-pestpp-posterior-results/master-00000/tussock_full.rec | tail -n+5 | paste -d " " - cmt_calparbgc.par > cmt_calparbgc_optimal.par
+
+$ head cmt_calparbgc_optimal.par 
+    ------------  ------------  double point
+    cmax0                    1  cmax0          2.5           1.0    0.0
+    cmax1              59.7244  cmax1          60.40         1.0    0.0
+    cmax2              58.7601  cmax2          50.7          1.0    0.0
+    cmax3              151.063  cmax3          150.6         1.0    0.0
+    cmax4              47.5764  cmax4          50.40         1.0    0.0
+    cmax5              92.6898  cmax5          90.1          1.0    0.0
+    cmax6               70.265  cmax6          70.7          1.0    0.0
+    cmax7              87.9704  cmax7          90.3          1.0    0.0
+    nmax0              1.84077  nmax0          0.9           1.0    0.0
+
+```
+
+Then notice that this file has some extra dashes in the first line and two extra columns, so use a text editor with block select mode to remove the extra columns:
+
+```bash
+$ head cmt_calparbgc_optimal.par
+    double point
+    cmax0                    1   1.0    0.0
+    cmax1              59.7244   1.0    0.0
+    cmax2              58.7601   1.0    0.0
+    cmax3              151.063   1.0    0.0
+    cmax4              47.5764   1.0    0.0
+    cmax5              92.6898   1.0    0.0
+    cmax6               70.265   1.0    0.0
+    cmax7              87.9704   1.0    0.0
+    nmax0              1.84077   1.0    0.0
+```
+
+Finally, use the PEST utility, `TEMPCHEK`, to copy the values from this ".par" file into a new file that we can later re-use directly with `dmvdostem`.
+
+> Note: Might be good to start including this "pest optimal parameter file" in the bundles of output I've been putting on `atlas`.
+
+```bash
+$ tempchek cmt_calparbgc.tpl /big_scratch/tem/oct-10-pestpp-posterior-results/cmt_calparbgc_pestoptimal.txt cmt_calparbgc_optimal.par
+```
+
+### Running the code
+
+Now to run the code, change to the `dvmdostem` directory. I have chosen to run this experiment on my local laptop, so first I need to get the "pest optimal" parameter file that we just created (and stored on atlas) downloaded to my local computer:
+
+```bash
+$ scp atlas:/big_scratch/tem/oct-10-pestpp-posterior-results/cmt_calparbgc_pestoptimal.txt parameters/
+
+$ mv parameters/cmt_calparbgc_pestoptimal.txt parameters/cmt_calparbgc.txt
+```
+
+We can always just use git to checkout the original parameter file, so we don't have to worry about overwriting it right now.
+
+Next step is to modify the "IO" section of the config file so that the model will use the dataset we just created. And then finally run the model:
+
+```bash
+$ ./dvmdostem --inter-stage-pause -c -p 100 -e 1000 -s 250 -t 109 -n 100
+```
+
+And in a different terminal window at each inter-stage-pause:
+
+```bash
+$ tar -czf pr-data.tar.gz /tmp/dvmdostem
+```
+
+Finally, make a new directory on atlas where I can upload and share the results:
+
+```bash
+$ ssh atlas
+$ mkdir /big_scratch/tem/oct28-pestpp-sewardpen-results
+$ logout
+```
+
+And upload the files:
+
+```bash
+$ scp pr-data.tar.gz atlas:/big_scratch/tem/oct28-pestpp-sewardpen-results
+$ scp eq-data.tar.gz atlas:/big_scratch/tem/oct28-pestpp-sewardpen-results
+$ scp sp-data.tar.gz atlas:/big_scratch/tem/oct28-pestpp-sewardpen-results
+$ scp tr-data.tar.gz atlas:/big_scratch/tem/oct28-pestpp-sewardpen-results
+$ scp sc-data.tar.gz atlas:/big_scratch/tem/oct28-pestpp-sewardpen-results
+```
+
+Then on my local machine, I can take a quick look by moving the data files into their own directory and running the `generate-html-viewer.py` script. I already have the plots generated for the october 10th run using the PEST optimal parameters and the default Toolik tussock tundra site.
+
+```bash
+$ mv pr-data.tar.gz ~/Downloads/oct28-seward-pen-cmt05-pest-optimal-params/
+$ mv eq-data.tar.gz ~/Downloads/oct28-seward-pen-cmt05-pest-optimal-params/
+$ mv sp-data.tar.gz ~/Downloads/oct28-seward-pen-cmt05-pest-optimal-params/
+$ mv tr-data.tar.gz ~/Downloads/oct28-seward-pen-cmt05-pest-optimal-params/
+$ mv sc-data.tar.gz ~/Downloads/oct28-seward-pen-cmt05-pest-optimal-params/
+
+$ cd ~/Downloads/oct28-seward-pen-cmt05-pest-optimal-params/
+$ ~/Documents/SEL/dvm-dos-tem/calibration/calibration-viewer.py --bulk \
+  --save-name SewPen-cmt05-pop --from-archive pr-data.tar.gz \
+  --archive-series eq-data.tar.gz sp-data.tar.gz tr-data.tar.gz sc-data.tar.gz
+
+$ cd ~/Downloads
+$ ~/Documents/SEL/dvm-dos-tem/scripts/generate-html-viewer.py --left oct-10-pestpp-posterior-results/ --center oct28-seward-pen-cmt05-pest-optimal-params/
+
+$ open -a Safari.app three-view.html 
+```
+
+Here are a few plots to glance at. To look at the remainder, you can download the files from atlas and run the viewer.
+
+[[images/workflow-example-examine-different-area/compare-env.png]]
+
+[[images/workflow-example-examine-different-area/compare-ncycle-pft0.png]]
+
+[[images/workflow-example-examine-different-area/compare-ncycle-pft2.png]]
+
+[[images/workflow-example-examine-different-area/compare-soil-pft1.png]]
+
+[[images/workflow-example-examine-different-area/compare-vegetation-pft1.png]]
 
 
 
