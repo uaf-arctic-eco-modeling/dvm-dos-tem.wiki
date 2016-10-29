@@ -131,7 +131,7 @@ Then we can find our X, Y coordinate vectors using the `Basemap()` instance we c
 X, Y = m(LONS, LATS)
 ```
 
-Finally, we can actually plot the points on the map, assigning a different color for each vegetation class. The default name for the 
+Finally, we can actually plot the points on the map, assigning a different color for each vegetation class.
 
 ```python
 veg_values = vf.variables['Band1'][1200:1275, 200:275].reshape(5625,)
