@@ -172,9 +172,9 @@ One way to find the (i,j) coordinates of tussock tundra pixel is to run the plot
 
 # Preparing the dataset
 
-With the slice selected, now we can move on to preparing the dataset. This is fairly straightforward using the `scripts/create_region_input.py`. There are a few small idiosyncracies with the script, but with those addressed, it is not difficult. Two of the odd points with the script are: on some computers, it won't create datasets smaller than 10x10pixels (some kind GDAL error), and the default location where the prepared datasets end up is usually not quite right so you have to manually move the files into their final home.
+With the slice selected, now we can move on to preparing the dataset. This is fairly straightforward using the `create_region_input.py` script. There are a few small idiosyncracies with the script, but with those addressed, it is not difficult. Two of the odd points with the script are: on some computers, it won't create datasets smaller than 10x10 pixels (some kind GDAL error), and the default location where the prepared datasets end up is usually not quite right so you have to manually move the files into their final home.
 
-With some trial and error, I discovered that the `gdal_translate` call that is is used to do the subsetting in our `create_region_input.py` script does it's referncing from the upper left corner, while `ncview` and `matplotlib` (due to passing `origin='lower'` to `plt.imshow()`) use the lower left corner for the zero-zero point. So to find the offset we need, we have to convert. For this it is handy to find the pixel dimensions:
+With some trial and error, I discovered that the `gdal_translate` call that is is used to do the subsetting in the `create_region_input.py` script does it's referncing from the upper left corner, while `ncview` and `matplotlib` (due to passing `origin='lower'` to `plt.imshow()`) use the lower left corner for the zero-zero point. So to find the offset we need, we have to convert. For this it is handy to find the pixel dimensions:
 
 	$ gdalinfo ../snap-data/temporary-veg.nc 
 	Driver: netCDF/Network Common Data Format
@@ -184,21 +184,23 @@ With some trial and error, I discovered that the `gdal_translate` call that is i
 	PROJCS["Albers_Conic_Equal_Area",
 	...
 
-Then we can convert our offset from the lower left corner to an offset from the upper right corner:
+Then we can convert our offset from the lower left corner to an offset from the upper left corner:
 
 	1850 - 1215 = 635
 
-And finally, try calling the input-creation script. For prototyping we will ask for just 10 years because it is faster. Actually for preparing the veg dataset, this is not important, as it does not have a time dimension, but when we are working with the climate, (or fire), preparing all the years can be a little slow.
+Now we can use the input-creation script. For prototyping we will ask for just 10 years because it is faster. Actually for preparing the vegetation dataset, the number of years is not important, as it does not have a time dimension, but when we are working with the climate, (or fire), preparing all the years can take a bit of time.
 
-	$ ./scripts/create_region_input.py --tifs ../snap-data/ --tag SewardPen --years 10 --yoff 635 --xoff 228 --xsize 10 --ysize 10 --which veg
-	Parsing command line arguments
-	args:  Namespace(crtf_only=False, outdir='some-dvmdostem-inputs', start_year=0, tag='SewardPen', tifs='../snap-data/', which='veg', xoff='228', xsize=10, years=10, yoff='635', ysize=10)
-	Will be looking for files in:       ../snap-data/
-	Will be (over)writing files to:     some-dvmdostem-inputs/SewardPen_10x10
-	Creating a vegetation classification file, 10 by 10 pixels. Fill with random data?: None
-	Input file size is 2560, 1850
-	0...10...20...30...40...50...60...70...80...90...100 - done.
-	DONE
+```bash
+$ ./scripts/create_region_input.py --tifs ../snap-data/ --tag SewardPen --years 10 --yoff 635 --xoff 228 --xsize 10 --ysize 10 --which veg
+Parsing command line arguments
+args:  Namespace(crtf_only=False, outdir='some-dvmdostem-inputs', start_year=0, tag='SewardPen', tifs='../snap-data/', which='veg', xoff='228', xsize=10, years=10, yoff='635', ysize=10)
+Will be looking for files in:       ../snap-data/
+Will be (over)writing files to:     some-dvmdostem-inputs/SewardPen_10x10
+Creating a vegetation classification file, 10 by 10 pixels. Fill with random data?: None
+Input file size is 2560, 1850
+0...10...20...30...40...50...60...70...80...90...100 - done.
+DONE
+```
 	
 This creates a file in `some-dvmdostem-inputs/SewardPen_10x10` that we can then compare with our plotted dots to make sure that we have the offsets specified correctly:
 
@@ -208,13 +210,12 @@ This creates a file in `some-dvmdostem-inputs/SewardPen_10x10` that we can then 
 
 Finally, with this done, we can create the entire input dataset. 
 
-	$ ./scripts/create_region_input.py --tifs ../snap-data/ --tag SewardPen --years -1 --yoff 635 --xoff 228 --xsize 10 --ysize 10 --which all
-
+```bash
+$ ./scripts/create_region_input.py --tifs ../snap-data/ --tag SewardPen --years -1 --yoff 635 --xoff 228 --xsize 10 --ysize 10 --which all
+```
 > This takes about 30 minutes on a laptop; the script has not been parallelized, and could probably be made much more efficient.
 
-> The first time thru this, I discovered a few small glitches with the `create_region_input.py` script that I think I fixed and pushed to upstream.
-
-
+> The first time thru this, I discovered a few small glitches with the `create_region_input.py` script that I think I have fixed and pushed to upstream (Oct 2016).
 
 # Run model over new pixel
 
@@ -222,7 +223,6 @@ Now that we have a complete input data set with a "tussock tundra" (CMT05) pixel
 
 1. Set the run-mask.nc so that the correct pixel is run.
 2. Setup the parameter file with the latest "PEST discovered optimal values"
-
 
 ### Modifying the run-mask.nc file
 
@@ -269,7 +269,7 @@ $ head cmt_calparbgc_optimal.par
 
 ```
 
-Then notice that this file has some extra dashes in the first line and two extra columns, so use a text editor with block select mode to remove the extra columns:
+Then notice that this file has some extra dashes in the first line and two extra columns, so use a text editor with block select mode to remove the extra columns and fix the first line so that the file looks like this:
 
 ```bash
 $ head cmt_calparbgc_optimal.par
@@ -303,9 +303,9 @@ $ scp atlas:/big_scratch/tem/oct-10-pestpp-posterior-results/cmt_calparbgc_pesto
 $ mv parameters/cmt_calparbgc_pestoptimal.txt parameters/cmt_calparbgc.txt
 ```
 
-We can always just use git to checkout the original parameter file, so we don't have to worry about overwriting it right now.
+I am not worried about overwriting the original `cmt_calparbgc.txt` file because I can always get it back by simply checking it out from git.
 
-Next step is to modify the "IO" section of the config file so that the model will use the dataset we just created. And then finally run the model:
+Next step is to modify the "IO" section of the `config.js` file so that the model will use the dataset we just created. And then finally run the model:
 
 ```bash
 $ ./dvmdostem --inter-stage-pause -c -p 100 -e 1000 -s 250 -t 109 -n 100
@@ -355,7 +355,7 @@ $ ~/Documents/SEL/dvm-dos-tem/scripts/generate-html-viewer.py --left oct-10-pest
 $ open -a Safari.app three-view.html 
 ```
 
-Here are a few plots to glance at. To look at the remainder, you can download the files from atlas and run the viewer.
+Here are a few plots to glance at. To look at the remainder, you can download the files from `atlas` and run the `calibration-viewer.py` and the `generate-html-viewer.py` scripts.
 
 [[images/workflow-example-examine-different-area/compare-env.png]]
 
@@ -366,7 +366,6 @@ Here are a few plots to glance at. To look at the remainder, you can download th
 [[images/workflow-example-examine-different-area/compare-soil-pft1.png]]
 
 [[images/workflow-example-examine-different-area/compare-vegetation-pft1.png]]
-
 
 
 
