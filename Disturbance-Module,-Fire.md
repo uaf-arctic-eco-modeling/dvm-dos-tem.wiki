@@ -22,6 +22,8 @@ burndepth is calculated based on severity (0-4) and VWC. Moss layers always burn
 
 
 ## Running with fire
-To modify fri:  
-ncap2 -h -O -s 'fri(,)=50' DATA/Toolik_10x10_allyrs/fri_fire.nc DATA/Toolik_10x10_allyrs/fri_fire50.nc  
+To run the model with fire disturbance, either set dsb on for EQ in TEM.cpp (this requires recompiling) or pause the model immediately after the PR to EQ transition and turn dsb on from the command menu.  
+
+To set FRI for all cells to 50 years:  
+`ncap2 -h -O -s 'fri(,)=50' DATA/Toolik_10x10_allyrs/fri_fire.nc DATA/Toolik_10x10_allyrs/fri_fire50.nc`  
 Change the fri filename in config/config.js to match the new filename.
