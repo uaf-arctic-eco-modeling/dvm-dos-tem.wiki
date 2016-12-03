@@ -19,3 +19,9 @@ Severity (x,y,time). This will be from ALFRESCO, and will replace the severity c
 Soil stack diagram:
 
 burndepth is calculated based on severity (0-4) and VWC. Moss layers always burn.
+
+
+## Running with fire
+To modify fri:  
+ncap2 -h -O -s 'fri(,)=50' DATA/Toolik_10x10_allyrs/fri_fire.nc DATA/Toolik_10x10_allyrs/fri_fire50.nc  
+Change the fri filename in config/config.js to match the new filename.
