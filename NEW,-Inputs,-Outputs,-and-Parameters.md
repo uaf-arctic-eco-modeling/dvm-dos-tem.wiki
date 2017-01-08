@@ -36,3 +36,7 @@ Inputs
 
 Outputs
 -------
+###Calibration JSON  
+###Extrapolation NetCDF
+NetCDF outputs are specified in a csv file named in config/config.js  
+A single output file will be produced for each entry in the specifying file, based on variable name and timestep.
