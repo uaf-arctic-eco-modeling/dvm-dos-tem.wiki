@@ -18,4 +18,4 @@
 * PFT - Plant Functional Type
 * PPF - Permafrost Plateau Forest
 * VWC - Volumetric Water Content
-* YSF - Years Since Fire
+* YSF/D - Years Since Fire/Disturbance
