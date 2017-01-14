@@ -1,3 +1,53 @@
+### Q
+
+How do I use the "side-by-side" HTML viewer for comparing two sets of outputs?
+
+### A
+
+1. Run the model    
+
+ 		(TERMINAL A)$ ./dvmdostem -p 100 -e 1000 -s 250 -t 109 -n 100 -c --inter-stage-pause
+
+2. Now decide on a name for this run: RUN1
+
+3. Then in a new terminal window, make a directory for RUN1, and at each 
+interstage pause run this to bundle up the results before they get overwritten
+by the next stage:
+
+ 		(TERMINAL B)$ cd /path/to/my/archive && mkdir RUN1
+ 		(TERMINAL B)$ tar -czf pr-data.tar.gz /tmp/dvmdostem
+
+ Change the command accordingly for subsequent stages (`eq-data.tar.gz`).
+
+4. When it is all done, then generate the plots (assume your are in RUN1 directory!):
+
+ 		(TERMINAL B)$ ~/Documents/SEL/dvm-dos-tem/calibration/calibration-viewer.py \
+ 		    --bulk \
+ 		    --tar-cmtnum=4 \
+ 		    --save-format=pdf \
+ 		    --save-name="RUN1" \
+ 		    --from-archive pr-data.tar.gz \
+ 		    --archive-series eq-data.tar.gz sp-data.tar.gz tr-data.tar.gz sc-data.tar.gz
+
+   This should result in one plot for each Suite and one for each PFT (so ~60 plots)
+
+5. Repeat steps 1 through 4 for a second run (RUN2)
+
+6. Then I run:
+
+		$ ~/Documents/SEL/dvm-dos-tem/scripts/generate-html-viewer.py \
+		    --left /path/to/RUN1 \
+		    --center /path/to/RUN2 
+
+7. And finally, open the creatively named "three-view.html" in my browswer
+
+On OSX using Safari, it can nicely display in-line pdfs, but Chrome doesn't like
+the pdfs. There are two possible work-arounds:
+
+  - generate `.png` files instead of pdf (with calibration-viewer.py, `--save-format=png`) 
+  - use the `--display-method=object/embed` option to the `generate-html-viewer.py` script.
+
+
 ### Q 
 I ran `scons -j4` to compile the code, but the build seems to take forever on TEMLogger.cpp and eventually, if I stop the build with Ctrl-C, I get this error: 
 
