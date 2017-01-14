@@ -10,6 +10,7 @@ Welcome to the wiki for dvmdostem!
 ### Introduction to Model
 
 ### Developing the Model
+Some of the information in the following links may overlap.  
 [Contribution Tutorial](https://github.com/ua-snap/dvm-dos-tem/wiki/Contribution-Tutorial)  
 [Debugging with QTCreator](https://github.com/ua-snap/dvm-dos-tem/wiki/Debugging-with-QTCreator)  
 [Git Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Git,-branching-conventions-and-workflow)  
