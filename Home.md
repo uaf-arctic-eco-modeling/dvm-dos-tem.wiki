@@ -4,10 +4,13 @@ Welcome to the wiki for dvmdostem!
 
 **Please update as you see fit!**
 
-### Introduction to Theory
-[5-minute Intro to Science](https://github.com/ua-snap/dvm-dos-tem/wiki/05-minute-intro-to-science)
+### Introduction to Science
+[5-minute Intro to Science](https://github.com/ua-snap/dvm-dos-tem/wiki/05-minute-intro-to-science)  
+[Scientific Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Scientific-Workflow)
 
 ### Introduction to Model
+[I/O, Parameters](https://github.com/ua-snap/dvm-dos-tem/wiki/Inputs,-Outputs,-and-Parameters)  
+[Run Stages](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Stages)
 
 ### Developing the Model
 Some of the information in the following links may overlap.  
