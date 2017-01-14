@@ -9,7 +9,7 @@ Eugenie Euskirchen | IAB| dvm-tem development?, PI for DDT grants | ??-current
 Fengming Yuan | IAB | dvm-dos-tem scientist/programmer | ??-??
 Helene Genet | IAB | dos-tem scientist/programmer | ??-current
 Jana Canary | IAB | dvm-dos-tem scientist | 2015-2016
-Mark Lara | IAB | dos-tem scientist | ??-current
+Mark Lara | IAB | dos-tem scientist | ??-Summer 2016
 Ruth Rutter  | IAB | dvm-dos-tem programmer | 2014-current
 Shuhua Yi | IAB | dvm-dos-tem development | ??-??
 Tobey Carman | IAB | dvm-dos-tem programmer | 2011-current
