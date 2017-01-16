@@ -45,5 +45,20 @@ Outputs
 -------
 ###Calibration JSON  
 ###Extrapolation NetCDF
-NetCDF outputs are specified in a csv file named in config/config.js  
-A single output file will be produced for each entry in the specifying file, based on variable name and timestep.
+NetCDF outputs are specified in a csv file named in config/config.js. The csv file specifies a variable name (for identification only - it does not correspond to the variable name in the code), a short description, units, and what level of detail to output on (timestep and variable part).  
+[Link to default file after PR merge]  
+
+`Variable name, Description, Units, Yearly, Monthly, Daily, PFT, Compartment, Layer,`
+
+Example entry: `VEGC,Total veg. biomass C,gC/m2,y,m,,p,c,,`  
+This will output VegC every month, and provide both PFT and PFT compartment values.  
+
+The file is more user-friendly when viewed in a spreadsheet.  
+[example]  
+
+A single output file will be produced for each entry in the specifying file, based on variable name, timestep, and run stage.  
+    `VEGC_monthly_eq.nc`  
+
+At the beginning of the model run, an output file will be constructed for each variable specified, for each run stage where NetCDF output is indicated and that has more than 0 years of run time.  
+
+Currently the model tracks the variables specified for each timestep as separate sets (i.e. monthly separate from yearly, etc). This reduces the number of map lookups every time the output function is called, but increases the number of monthly vs. yearly string comparisons.
