@@ -57,7 +57,7 @@ This will output VegC every month, and provide both PFT and PFT compartment valu
 The file is more user-friendly when viewed in a spreadsheet.  
 [example]  
 
-A complete list of output combinations can be found [here](https://github.com/ua-snap/dvm-dos-tem/issues/252#issue-200331512) (updated as of 2017-01-19)  
+A complete list of output combinations can be found at [Issue #252](https://github.com/ua-snap/dvm-dos-tem/issues/252#issue-200331512)   
 
 ####Process
 A single output file will be produced for each entry in the specifying file, based on variable name, timestep, and run stage.  
