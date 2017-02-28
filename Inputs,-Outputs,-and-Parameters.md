@@ -34,6 +34,7 @@ The model is currently "dumb" in that it does not figure out or guess
 anything about the inputs.
 
 
+Some details are described in the thread for [Issue 135](https://github.com/ua-snap/dvm-dos-tem/issues/135#issuecomment-143900174)
 
 
 Inputs
