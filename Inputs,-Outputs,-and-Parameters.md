@@ -44,9 +44,10 @@ Inputs
 
 Outputs
 -------
-###Calibration JSON  
-###Extrapolation NetCDF
-####Output Selection
+### Calibration JSON  
+
+### Extrapolation NetCDF
+#### Output Selection
 NetCDF outputs are specified in a csv file named in config/config.js. The csv file specifies a variable name (for identification only - it does not correspond to the variable name in the code), a short description, units, and what level of detail to output on (timestep and variable part).  
 [Link to default file after PR merge]  
 
@@ -60,7 +61,9 @@ The file is more user-friendly when viewed in a spreadsheet.
 
 A complete list of output combinations can be found at [Issue #252](https://github.com/ua-snap/dvm-dos-tem/issues/252#issue-200331512)   
 
-####Process
+HKLAYER, LAYERDEPTH, LAYERDZ, LAYERTYPE, TCLAYER, TLAYER, and VWCLAYER must have the layer option specified or they will generate NetCDF dimension bound errors.  
+
+#### Process
 A single output file will be produced for each entry in the specifying file, based on variable name, timestep, and run stage.  
     `VEGC_monthly_eq.nc`  
 
