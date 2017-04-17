@@ -61,6 +61,8 @@ The file is more user-friendly when viewed in a spreadsheet.
 
 A complete list of output combinations can be found at [Issue #252](https://github.com/ua-snap/dvm-dos-tem/issues/252#issue-200331512)   
 
+LAYERDEPTH, LAYERDZ, and LAYERTYPE should be automatically output if the user specifies any by-layer output. They are not currently, so ensure that they are specified on the same timestep as the desired output.  
+
 HKLAYER, LAYERDEPTH, LAYERDZ, LAYERTYPE, TCLAYER, TLAYER, and VWCLAYER must have the layer option specified or they will generate NetCDF dimension bound errors.  
 
 #### Process
