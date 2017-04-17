@@ -15,6 +15,7 @@ Welcome to the wiki for dvmdostem!
 ### Using the Model
 [Common Build Errors]()  
 [Common Run Errors](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Errors)  
+[FAQ](https://github.com/ua-snap/dvm-dos-tem/wiki/FAQ)  
 
 ### Developing the Model
 Some of the information in the following links may overlap.  
