@@ -12,6 +12,10 @@ Welcome to the wiki for dvmdostem!
 [I/O, Parameters](https://github.com/ua-snap/dvm-dos-tem/wiki/Inputs,-Outputs,-and-Parameters)  
 [Run Stages](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Stages)
 
+### Using the Model
+[Common Build Errors]()  
+[Common Run Errors](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Errors)  
+
 ### Developing the Model
 Some of the information in the following links may overlap.  
 [Contribution Tutorial](https://github.com/ua-snap/dvm-dos-tem/wiki/Contribution-Tutorial)  
