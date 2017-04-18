@@ -13,8 +13,8 @@ Welcome to the wiki for dvmdostem!
 [Run Stages](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Stages)
 
 ### Using the Model
-[Common Build Errors]()  
-[Common Run Errors](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Errors)  
+[Possible Build Errors]()  
+[Possible Run Errors](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Errors)  
 [FAQ](https://github.com/ua-snap/dvm-dos-tem/wiki/FAQ)  
 
 ### Developing the Model
