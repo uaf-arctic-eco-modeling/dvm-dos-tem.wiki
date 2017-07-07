@@ -14,7 +14,7 @@ Welcome to the wiki for dvmdostem!
 [Parallel Options](https://github.com/ua-snap/dvm-dos-tem/wiki/Parallel-Options)
 
 ### Using the Model
-[Building the Model](https://github.com/ua-snap/dvm-dos-tem/wiki/Building-the-Model)
+[Building the Model](https://github.com/ua-snap/dvm-dos-tem/wiki/Building-the-Model)  
 [Possible Build Errors]()  
 [Possible Run Errors](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Errors)  
 [FAQ](https://github.com/ua-snap/dvm-dos-tem/wiki/FAQ)  
