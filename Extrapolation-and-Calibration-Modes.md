@@ -2,13 +2,13 @@
  * Extrapolation Mode
  * Calibration Mode
 
-Using calibration mode, you can view the program's progress in real time, you can puase and resume the program, and edit some program options and parameters.
+Using calibration mode, you can view the program's progress in real time, you can pause and resume the program, and edit some program options and parameters.
 
 Extrapolation mode does not provide these capabilities, and should be slightly more efficient. Extrapolation mode should be used for any large scale runs or productions runs.
 
 ### Extrapolation Mode (interface)
 
-Running the model without `--cal-mdoe` will result in an extrapolation run. During an extrapolation run, there are no `.json` files produced by the model, and you cannot pause the simulation. The model should run faster in extrapilation mode and consume fewer resources because the json files do not have to be written to the file system at the end of each timestep. 
+Running the model without `--cal-mode` will result in an extrapolation run. During an extrapolation run, there are no `.json` files produced by the model, and you cannot pause the simulation. The model should run faster in extrapolation mode and consume fewer resources because the json files do not have to be written to the file system at the end of each timestep. 
 
 ### Calibration Mode (interface)
 
