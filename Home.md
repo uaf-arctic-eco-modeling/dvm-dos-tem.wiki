@@ -10,7 +10,7 @@ Welcome to the wiki for dvmdostem!
 
 ### Introduction to Model
 [I/O, Parameters](https://github.com/ua-snap/dvm-dos-tem/wiki/Inputs,-Outputs,-and-Parameters)  
-[Run Stages](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Stages)
+[Run Stages](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Stages)  
 [Parallel Options](https://github.com/ua-snap/dvm-dos-tem/wiki/Parallel-Options)
 
 ### Using the Model
