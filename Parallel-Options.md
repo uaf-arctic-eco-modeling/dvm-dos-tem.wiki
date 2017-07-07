@@ -4,7 +4,7 @@
 
 MPI  
 ------
-Enable in the configuration file:  
+Enable in the Makefile or SConstruct file:  
 `USEMPI = True`
 
 Run with `mpirun`:  
@@ -13,5 +13,5 @@ Run with `mpirun`:
 
 OpenMP  
 ------
-Enable in the configuration file:  
+Enable in the Makefile or SConstruct file: 
 `USEOMP = True`
