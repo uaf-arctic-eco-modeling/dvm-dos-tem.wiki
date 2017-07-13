@@ -16,6 +16,8 @@ Welcome to the wiki for dvmdostem!
 [Parallel Options](https://github.com/ua-snap/dvm-dos-tem/wiki/Parallel-Options)
 
 ### Using the Model
+[30 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/30-minutes-to-setup-dvmdostem)  
+[90 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/90-minutes-to-setup-dvmdostem)  
 [Building the Model](https://github.com/ua-snap/dvm-dos-tem/wiki/Building-the-Model)  
 [Possible Build Errors]()  
 [Possible Run Errors](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Errors)  
