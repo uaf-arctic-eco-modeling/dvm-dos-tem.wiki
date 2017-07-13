@@ -14,4 +14,6 @@ Run with `mpirun`:
 OpenMP  
 ------
 Enable in the Makefile or SConstruct file:   
-`USEOMP = True`
+`USEOMP = True`  
+
+OpenMP does not require a special call.
