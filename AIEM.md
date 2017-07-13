@@ -1,4 +1,4 @@
-The bare requirements for running DDT from the AIEM coupler.  
+The bare requirements for running DDT from the AIEM coupler. INCOMPLETE  
 
 ```
 Json::Value controldata = temutil::parse_control_file([filename])  
