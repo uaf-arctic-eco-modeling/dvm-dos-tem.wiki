@@ -1,4 +1,9 @@
-## Fire Module Concept
+* [Fire](#fire)  
+
+Fire
+------
+
+### Fire Module Concept
 
 The Alaska ecosystem requires a process to transfer materials from one pool to another to mimic wildfires.
 
@@ -7,7 +12,7 @@ TR, SC - Helene's paper
 
 EQ and SP, FRI, julian day of burn based on historic data from 1950-1980?
 
-## Fire Module Mechanics
+### Fire Module Mechanics
 
 Inputs:
 FRI (x,y). This is necessary for EQ and SP only.  
@@ -21,7 +26,7 @@ Soil stack diagram:
 burndepth is calculated based on severity (0-4) and VWC. Moss layers always burn.
 
 
-## Running with fire
+### Running with fire
 To run the model with fire disturbance, either set dsb on for EQ in TEM.cpp (this requires recompiling) or pause the model immediately after the PR to EQ transition and turn dsb on from the command menu.  
 
 To set FRI for all cells to 50 years:  
