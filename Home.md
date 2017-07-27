@@ -1,8 +1,4 @@
-Welcome to the wiki for dvmdostem!
- 
---> Special Topic Pages -->
-
-**Please update as you see fit!**
+Welcome to the wiki for dvmdostem!  
 
 ### Introduction to Science
 [5-minute Intro to Science](https://github.com/ua-snap/dvm-dos-tem/wiki/05-minute-intro-to-science)  
@@ -21,7 +17,6 @@ Welcome to the wiki for dvmdostem!
 [Building the Model](https://github.com/ua-snap/dvm-dos-tem/wiki/Building-the-Model)  
 [Possible Build Errors]()  
 [Possible Run Errors](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Errors)  
-[FAQ](https://github.com/ua-snap/dvm-dos-tem/wiki/FAQ)  
 
 ### Developing the Model
 Some of the information in the following links may overlap.  
@@ -33,7 +28,8 @@ Some of the information in the following links may overlap.
 
 ### General Information
 [Acronyms](https://github.com/ua-snap/dvm-dos-tem/wiki/Acronyms)  
-[Associated People](https://github.com/ua-snap/dvm-dos-tem/wiki/Associated-People)
+[Associated People](https://github.com/ua-snap/dvm-dos-tem/wiki/Associated-People)  
+[FAQ](https://github.com/ua-snap/dvm-dos-tem/wiki/FAQ)  
 
 ### Old Information (archive)
 [Old I/O](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_(PRE-IO-REFACTOR):-Inputs-Outputs,-and-Parameters)
