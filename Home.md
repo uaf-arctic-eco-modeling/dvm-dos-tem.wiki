@@ -12,6 +12,7 @@ Welcome to the wiki for dvmdostem!
 [Run Stages](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Stages)  
 [Extrapolation vs Calibration](https://github.com/ua-snap/dvm-dos-tem/wiki/Extrapolation-and-Calibration-Modes)  
 [Parallel Options](https://github.com/ua-snap/dvm-dos-tem/wiki/Parallel-Options)  
+[Sharing EQ](https://github.com/ua-snap/dvm-dos-tem/wiki/Sharing-EQ-calculations)  
 
 ### Using the Model
 [30 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/30-minutes-to-setup-dvmdostem)  
