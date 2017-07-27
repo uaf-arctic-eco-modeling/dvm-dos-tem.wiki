@@ -9,7 +9,8 @@ Welcome to the wiki for dvmdostem!
 [I/O, Parameters](https://github.com/ua-snap/dvm-dos-tem/wiki/Inputs,-Outputs,-and-Parameters)  
 [Run Stages](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Stages)  
 [Extrapolation vs Calibration](https://github.com/ua-snap/dvm-dos-tem/wiki/Extrapolation-and-Calibration-Modes)  
-[Parallel Options](https://github.com/ua-snap/dvm-dos-tem/wiki/Parallel-Options)
+[Parallel Options](https://github.com/ua-snap/dvm-dos-tem/wiki/Parallel-Options)  
+[Disturbance Modules](https://github.com/ua-snap/dvm-dos-tem/wiki/Disturbance-Modules)  
 
 ### Using the Model
 [30 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/30-minutes-to-setup-dvmdostem)  
