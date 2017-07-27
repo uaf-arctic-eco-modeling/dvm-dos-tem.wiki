@@ -2,7 +2,8 @@ Welcome to the wiki for dvmdostem!
 
 ### Introduction to Science
 [5-minute Intro to Science](https://github.com/ua-snap/dvm-dos-tem/wiki/05-minute-intro-to-science)  
-[Scientific Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Scientific-Workflow)
+[Scientific Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Scientific-Workflow)  
+[Disturbance Modules](https://github.com/ua-snap/dvm-dos-tem/wiki/Disturbance-Modules)  
 
 ### Introduction to Model
 [5-minute Intro to Software](https://github.com/ua-snap/dvm-dos-tem/wiki/05-minute-intro-to-software)  
@@ -10,7 +11,6 @@ Welcome to the wiki for dvmdostem!
 [Run Stages](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Stages)  
 [Extrapolation vs Calibration](https://github.com/ua-snap/dvm-dos-tem/wiki/Extrapolation-and-Calibration-Modes)  
 [Parallel Options](https://github.com/ua-snap/dvm-dos-tem/wiki/Parallel-Options)  
-[Disturbance Modules](https://github.com/ua-snap/dvm-dos-tem/wiki/Disturbance-Modules)  
 
 ### Using the Model
 [30 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/30-minutes-to-setup-dvmdostem)  
@@ -38,4 +38,5 @@ Some of the information in the following links may overlap.
 [PEST on Atlas](https://github.com/ua-snap/dvm-dos-tem/wiki/notes:-setting-up-for-PEST---on-Atlas)  
 
 ### Old Information (archive)
-[Old I/O](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_(PRE-IO-REFACTOR):-Inputs-Outputs,-and-Parameters)
+[Old I/O](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_(PRE-IO-REFACTOR):-Inputs-Outputs,-and-Parameters)  
+[I/O Refactor Notes](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_-IO-REFACTOR-NOTES)  
