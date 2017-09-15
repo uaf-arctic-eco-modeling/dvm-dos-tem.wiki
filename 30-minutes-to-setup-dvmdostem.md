@@ -36,7 +36,7 @@ These components allow the Vagrant VM to make connections to Github and `atlas`.
  * You will need an X Windows Server installed on the host. On Fedora, Ubuntu, and OSX
 hosts, the X Windows system should be available through the pacakge manager if it is not
 already installed. 
-> **On Windows hosts, see the [Special Notes.](#Special Windows Host Notes)**
+> **On Windows hosts, see the [Special Notes](#special-windows-host-notes).**
 
 
 ### Getting started
