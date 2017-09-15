@@ -2,7 +2,7 @@ Welcome to the wiki for dvmdostem!
 
 ### Introduction to Science
 [5-minute Intro to Science](https://github.com/ua-snap/dvm-dos-tem/wiki/05-minute-intro-to-science)  
-[Scientific Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Scientific-Workflow)  
+[Modeling Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Modeling-Workflow)  
 [Disturbance Modules](https://github.com/ua-snap/dvm-dos-tem/wiki/Disturbance-Modules)  
 
 ### Introduction to Model
