@@ -197,15 +197,15 @@ Unfortunately using Windows as a host is a little bit trickier as it is challeng
 * Install Virtual Box.
 * Install Vagrant.
 * Install [Git for Windows](https://git-for-windows.github.io).
-* Fork the `ua-snap/dvm-dos-tem.git` repo on Github so that you have a personal copy.
-* Clone `dvm-dos-tem` from your fork to your host computer.
+* Install [MobaXTerm](http://mobaxterm.mobatek.net)
 * Open MobaXTerm, find the setting to use WINDOWS PATH variable, and restart Moba.
+* Fork the `ua-snap/dvm-dos-tem.git` repo on Github so that you have a personal copy.
+* Using MobaXTerm, clone `dvm-dos-tem` from **your fork** to **your host** computer.
 * With MobaXTerm, change into the `dvm-dos-tem` directory that you just cloned.
 * Run `vagrant up` to build the Virtual Machine (may take a while).
 * Use `ipconfig` to find the IP address of the new VM.
 * In MobaXTerm, make a new session. Use the IP address you just found above. User name: vagrant, password: vagrant, port 2222.
 * Start the session to sign into the Vagrant VM.
-
 
 
 
