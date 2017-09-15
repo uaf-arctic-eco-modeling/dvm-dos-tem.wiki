@@ -1,6 +1,4 @@
-
-
-### Overview 
+### Overview
 
 This page gives a very high level view of how to get started with `dvmdostem` by
 using a Virtual Machine provided by [Vagrant](http://www.vagrantup.com).
@@ -38,7 +36,7 @@ These components allow the Vagrant VM to make connections to Github and `atlas`.
  * You will need an X Windows Server installed on the host. On Fedora, Ubuntu, and OSX
 hosts, the X Windows system should be available through the pacakge manager if it is not
 already installed. 
-> On Windows hosts, see the [section with notes for Windows.](#SpecialWindowsHostNotes)
+> **On Windows hosts, see the [Special Notes.](#Special Windows Host Notes)**
 
 
 ### Getting started
@@ -192,7 +190,7 @@ the VM:
 
 More options are available. See `vagrant --help`
 
-# SpecialWindowsHostNotes
+# Special Windows Host Notes
 
 Unfortunately using Windows as a host is a little bit trickier as it is challenging to get an Xserver running on Windows. The solution is to use piece of software called [MobaXTerm](http://mobaxterm.mobatek.net). Fortunately MobaXTerm is a nice tool with a lot of handy features.
 
