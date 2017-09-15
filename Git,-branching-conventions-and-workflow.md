@@ -5,8 +5,8 @@ A description of the conventions we are using to manage the development of
 <!-- <img src="https://docs.google.com/drawings/d/e/2PACX-1vQYl1dU81MzT23zBQmLAv85pHOQ_KSI4CCzAgJo8mhzBYa1KaioRFxvJ1kvh2eYiRJfqPNQKUgLp6ea/pub?w=2248&amp;h=1398">-->
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vQYl1dU81MzT23zBQmLAv85pHOQ_KSI4CCzAgJo8mhzBYa1KaioRFxvJ1kvh2eYiRJfqPNQKUgLp6ea/pub?w=3372&amp;h=2098">
 
-View full size:
-https://docs.google.com/drawings/d/e/2PACX-1vQYl1dU81MzT23zBQmLAv85pHOQ_KSI4CCzAgJo8mhzBYa1KaioRFxvJ1kvh2eYiRJfqPNQKUgLp6ea/pub?w=3372&h=2098
+Link to <a href="https://docs.google.com/drawings/d/e/2PACX-1vQYl1dU81MzT23zBQmLAv85pHOQ_KSI4CCzAgJo8mhzBYa1KaioRFxvJ1kvh2eYiRJfqPNQKUgLp6ea/pub?w=3372&h=2098">full size</a>.
+
 
 # Tips and Tricks
 
