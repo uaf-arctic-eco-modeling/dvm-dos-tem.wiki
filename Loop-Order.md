@@ -1,6 +1,3 @@
-Loop Order
-----------
-
 Loop order refers to whether the simulation progresses 
 "time major" or "space major". Using nested loops to process
 the time and space dimensions of the model space, we are using 
