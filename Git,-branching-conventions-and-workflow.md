@@ -4,8 +4,9 @@ A description of the conventions we are using to manage the development of
 <!-- This is a link to a Google Drawing entitled 'git_modeling_workflow', created by Tobey Carman. -->
 <!-- <img src="https://docs.google.com/drawings/d/e/2PACX-1vQYl1dU81MzT23zBQmLAv85pHOQ_KSI4CCzAgJo8mhzBYa1KaioRFxvJ1kvh2eYiRJfqPNQKUgLp6ea/pub?w=2248&amp;h=1398">-->
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vQYl1dU81MzT23zBQmLAv85pHOQ_KSI4CCzAgJo8mhzBYa1KaioRFxvJ1kvh2eYiRJfqPNQKUgLp6ea/pub?w=3372&amp;h=2098">
+
 View full size:
-[git_modeling_workflow](https://docs.google.com/drawings/d/e/2PACX-1vQYl1dU81MzT23zBQmLAv85pHOQ_KSI4CCzAgJo8mhzBYa1KaioRFxvJ1kvh2eYiRJfqPNQKUgLp6ea/pub?w=3372&h=2098)
+https://docs.google.com/drawings/d/e/2PACX-1vQYl1dU81MzT23zBQmLAv85pHOQ_KSI4CCzAgJo8mhzBYa1KaioRFxvJ1kvh2eYiRJfqPNQKUgLp6ea/pub?w=3372&h=2098
 
 # Tips and Tricks
 
