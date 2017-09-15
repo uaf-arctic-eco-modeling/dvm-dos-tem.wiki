@@ -1,3 +1,5 @@
+
+
 ### Overview 
 
 This page gives a very high level view of how to get started with `dvmdostem` by
@@ -35,8 +37,9 @@ These components allow the Vagrant VM to make connections to Github and `atlas`.
 
  * You will need an X Windows Server installed on the host. On Fedora, Ubuntu, and OSX
 hosts, the X Windows system should be available through the pacakge manager if it is not
-already installed. On Windows hosts, see the "Special Notes" section in the longer tutorial: 
-[90-minutes-to-dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/90-minutes-to-dvmdostem).
+already installed. 
+> On Windows hosts, see the [section with notes for Windows.](#SpecialWindowsHostNotes)
+
 
 ### Getting started
 
@@ -188,3 +191,6 @@ the VM:
     (host)$ vagrant halt
 
 More options are available. See `vagrant --help`
+
+# SpecialWindowsHostNotes
+Some special notes about moba x term
