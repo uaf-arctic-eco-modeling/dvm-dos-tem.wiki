@@ -1,3 +1,7 @@
+# Overview
+<!--<img src="https://docs.google.com/drawings/d/e/2PACX-1vQc-OuFaMSpaMA05Q_ah9q_Rm5of7cF3uuPRjQ7-d7bJofkahwQ5VLRFYk69KnuoooKl8kWM1xW6t6e/pub?w=960&amp;h=720">-->
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQc-OuFaMSpaMA05Q_ah9q_Rm5of7cF3uuPRjQ7-d7bJofkahwQ5VLRFYk69KnuoooKl8kWM1xW6t6e/pub?w=720&amp;h=540">
+
 ## Develop Goals
 The objectives depend on the uses of the modeling project:
 * Understanding - Design a mathematical abstraction of the real world that helps to identify gaps in our mechanistic understanding of processes.
