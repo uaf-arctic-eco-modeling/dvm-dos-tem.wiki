@@ -193,4 +193,22 @@ the VM:
 More options are available. See `vagrant --help`
 
 # SpecialWindowsHostNotes
-Some special notes about moba x term
+
+Unfortunately using Windows as a host is a little bit trickier as it is challenging to get an Xserver running on Windows. The solution is to use piece of software called [MobaXTerm](http://mobaxterm.mobatek.net). Fortunately MobaXTerm is a nice tool with a lot of handy features.
+
+* Install Virtual Box.
+* Install Vagrant.
+* Install [Git for Windows](https://git-for-windows.github.io).
+* Fork the `ua-snap/dvm-dos-tem.git` repo on Github so that you have a personal copy.
+* Clone `dvm-dos-tem` from your fork to your host computer.
+* Open MobaXTerm, find the setting to use WINDOWS PATH variable, and restart Moba.
+* With MobaXTerm, change into the `dvm-dos-tem` directory that you just cloned.
+* Run `vagrant up` to build the Virtual Machine (may take a while).
+* Use `ipconfig` to find the IP address of the new VM.
+* In MobaXTerm, make a new session. Use the IP address you just found above. User name: vagrant, password: vagrant, port 2222.
+* Start the session to sign into the Vagrant VM.
+
+
+
+
+
