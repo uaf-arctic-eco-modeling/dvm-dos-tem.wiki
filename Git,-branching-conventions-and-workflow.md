@@ -1,5 +1,12 @@
+# Overview
 A description of the conventions we are using to manage the development of 
 `dvmdostem` and related tool/utilities.
+
+<!-- This is a link to a Google Drawing owned by Tobey Carman. -->
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vQYl1dU81MzT23zBQmLAv85pHOQ_KSI4CCzAgJo8mhzBYa1KaioRFxvJ1kvh2eYiRJfqPNQKUgLp6ea/pub?w=2248&amp;h=1398">
+
+
+# Tips and Tricks
 
 ## Setup
 
@@ -75,4 +82,3 @@ lose control of the project.
 ## Links
 
 This page seems to be full of good advice: http://sethrobertson.github.io/GitBestPractices/
-
