@@ -26,12 +26,24 @@ sizes without having to change formats.
 Process
 -------
 
-* Start with data downloaded from SNAP (`.tifs`)
- - Your original files must have the projection information with them.
-* Subset the original files (rectangular subset, pixel coordinates)
+We currently have a scripted process for building `dvmdostem` input data
+from tifs provided by SNAP (for the IEM project). 
+
+* Start by collecting all the data you need from SNAP and or your colleagues. 
+As of 09/18/2017 this includes:
+   - tif files for the 4 climate variables for the historic period
+   - tif files for the 4 climate variables for the projected period
+   - tif files for vegetation cover, soil type, drainage, and topography
+All the files you use as source material must have the projection information
+with them.
+* Subset the original files (rectangular subset, pixel coordinates). Use the
+`create_region_input.py` script to carry out the subsetting.
 * All files must have the same spatial extent and the same projection. 
 The model is currently "dumb" in that it does not figure out or guess
 anything about the inputs.
+* Run the `gapfill.py` script to interpolate over single missing data points
+along the time axis
+* Run the `--conform-mask-to-inputs` option
 
 
 Some details are described in the thread for [Issue 135](https://github.com/ua-snap/dvm-dos-tem/issues/135#issuecomment-143900174)
