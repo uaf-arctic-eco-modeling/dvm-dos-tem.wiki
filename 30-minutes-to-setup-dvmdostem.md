@@ -10,7 +10,7 @@ to get a repeatable, "clean", development environment with all the appropriate
 packages installed so that `dvmdostem` and associated tools will run with 
 minimum fuss. 
 
-<img src="https://docs.google.com/drawings/d/e/2PACX-1vT0yyHMczxzYDLB1aX-tVGCxb-N-ssuogkGxM7pGiC3ozt3akT3ikbaVempXnGaQPAxkNKR131dIId8/pub?w=497&amp;h=439">
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vT0yyHMczxzYDLB1aX-tVGCxb-N-ssuogkGxM7pGiC3ozt3akT3ikbaVempXnGaQPAxkNKR131dIId8/pub?w=745&amp;h=658">
 <!--[[images/Vagrant_diagram.png]]-->
 
 > Note: Depending on your specific needs and experience, Vagrant may not be the 
