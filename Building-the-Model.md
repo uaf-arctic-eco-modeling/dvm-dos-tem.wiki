@@ -6,7 +6,7 @@ Some packages on Atlas are installed to user directories in order to have update
 `$ source env-setup-scripts/setup-env-for-atlas.sh`  
 Following that, either make or scons should work as expected.
 
-The following instructions and issues are specific to NetCDF 4.4.1.1 and HDF5 1.8.19, but should work for newer versions as they are released.
+The following instructions and issues are specific to NetCDF 4.4.1.1 and HDF5 1.8.19.
 
 ```
 $ wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.4.1.1.tar.gz
