@@ -14,7 +14,7 @@ $ wget https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.19.tar.gz
 ```
 Extract to desired directories.
 
-Configure and install HDF5, with parallel IO enabled. Since we are using OpenMPI, `make check` will fail. See [link]
+Configure and install HDF5, with parallel IO enabled. Since we are using OpenMPI, `make check` will fail. See [GitHub issue](https://github.com/Unidata/netcdf-c/issues/432)
 ```
 $ CC=/usr/lib64/openmpi/bin/mpicc ./configure --enable-parallel CFLAGS=-fPIC
 $ make install
