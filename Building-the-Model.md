@@ -24,7 +24,7 @@ Configure NetCDF. Replace the values for H5DIR and prefix as needed.
 ```
 $CC=/usr/lib64/openmpi/bin/mpicc H5DIR=/home/UA/rarutter/downloads/hdf5-1.8.19/hdf5 CPPFLAGS=-I${H5DIR}/include LDFLAGS=-L${H5DIR}/lib ./configure --disable-shared --enable-parallel-tests --prefix=/home/UA/rarutter/downloads/netcdf-4.4.1.1/netcdf
 ```
-The parallel test file is missing an #include, so in order for `make check` to run successfully, add `#include "err_macros.h"` to h5_test/tst_h_par.c, directly after `#include <nc_tests.h>`. See [link]
+The parallel test file is missing an #include, so in order for `make check` to run successfully, add `#include "err_macros.h"` to h5_test/tst_h_par.c, directly after `#include <nc_tests.h>`. See [GitHub issue](https://github.com/Unidata/netcdf-c/issues/377)
 ```
 $ make all check
 $ make install
