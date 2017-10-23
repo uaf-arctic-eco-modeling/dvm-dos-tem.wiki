@@ -19,6 +19,10 @@ Configure and install HDF5, with parallel IO enabled. Since we are using OpenMPI
 $ CC=/usr/lib64/openmpi/bin/mpicc ./configure --enable-parallel CFLAGS=-fPIC
 $ make install
 ```
+Add the HDF5 library directory to LD_LIBRARY_PATH.
+```
+$ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/UA/rarutter/downloads/hdf5-1.8.19/hdf5/lib
+```
 
 Configure NetCDF. Replace the values for H5DIR and prefix as needed.
 ```
@@ -30,10 +34,9 @@ $ make all check
 $ make install
 ```
 
-Add the hdf5 lib and the netcdf include directories to platform_libs and platform_include_path respectively in SConstruct.
+In the SConstruct file, add:
+* HDF5 lib directory to platform_libs
+* NetCDF include directory to platform_include_path
+* NetCDF library directory to platform_library_path (maybe?)
+* curl to libs
 
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/UA/rarutter/downloads/hdf5-1.8.19/hdf5/lib
-
-added the netcdf library directory to platform_library_path.
-
-Add -lcurl to the libraries in SConstruct
