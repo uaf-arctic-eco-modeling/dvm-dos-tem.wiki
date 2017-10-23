@@ -5,3 +5,35 @@ Atlas
 Some packages on Atlas are installed to user directories in order to have updated versions. Before attempting to build, run:  
 `$ source env-setup-scripts/setup-env-for-atlas.sh`  
 Following that, either make or scons should work as expected.
+
+The following instructions and issues are specific to NetCDF 4.4.1.1 and HDF5 1.8.19, but should work for newer versions as they are released.
+
+```
+$ wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.4.1.1.tar.gz
+$ wget https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.19.tar.gz
+```
+Extract to desired directories.
+
+Configure and install HDF5, with parallel IO enabled. Since we are using OpenMPI, `make check` will fail. See [link]
+```
+$ CC=/usr/lib64/openmpi/bin/mpicc ./configure --enable-parallel CFLAGS=-fPIC
+$ make install
+```
+
+Configure NetCDF. Replace the values for H5DIR and prefix as needed.
+```
+$CC=/usr/lib64/openmpi/bin/mpicc H5DIR=/home/UA/rarutter/downloads/hdf5-1.8.19/hdf5 CPPFLAGS=-I${H5DIR}/include LDFLAGS=-L${H5DIR}/lib ./configure --disable-shared --enable-parallel-tests --prefix=/home/UA/rarutter/downloads/netcdf-4.4.1.1/netcdf
+```
+The parallel test file is missing an #include, so in order for `make check` to run successfully, add `#include "err_macros.h"` to h5_test/tst_h_par.c, directly after `#include <nc_tests.h>`. See [link]
+```
+$ make all check
+$ make install
+```
+
+Add the hdf5 lib and the netcdf include directories to platform_libs and platform_include_path respectively in SConstruct.
+
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/UA/rarutter/downloads/hdf5-1.8.19/hdf5/lib
+
+added the netcdf library directory to platform_library_path.
+
+Add -lcurl to the libraries in SConstruct
