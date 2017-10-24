@@ -37,6 +37,6 @@ $ make install
 In the SConstruct file, add:
 * HDF5 lib directory to platform_library_path
 * NetCDF include directory to platform_include_path
-* NetCDF library directory to platform_library_path (maybe?)
+* NetCDF library directory to platform_library_path
 * curl to libs
 
