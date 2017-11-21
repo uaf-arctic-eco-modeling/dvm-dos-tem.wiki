@@ -21,3 +21,7 @@ Using a graphical debugger can be extremely useful for understanding a codebase.
 
 9. Use the debugger.
  [[images/qtcreator-using-the-debugger.png]]
+
+
+For calibration:
+Qtcreator Tools->Options->Debugger->Additional Startup Commands (or Debugging Helper Customization). Add ‘handle SIGINT pass’ (no quotes). When the program runs, use Ctrl-c in the terminal window as normal. It will stop and display variable contents in the debugger window, but not the ddt control menu. Hit continue, and the menu will display.
