@@ -12,7 +12,7 @@ The following instructions and issues are specific to NetCDF 4.4.1.1 and HDF5 1.
 $ wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.4.1.1.tar.gz
 $ wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/hdf5-1.8.19/src/hdf5-1.8.19.tar.gz
 ```
-Edit 2/14/18: 1.8.19 is no longer available at that location. Replace 19 with 20 - testing now. 1.8.20 complains about invalid options to make.
+Edit 2/14/18: Do not attempt to use 1.8.20 or 1.10.x yet. The prior complains about invalid options to make, and the latter introduces some file structure changes.
 
 Extract to desired directories.
 
