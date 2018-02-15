@@ -12,6 +12,8 @@ The following instructions and issues are specific to NetCDF 4.4.1.1 and HDF5 1.
 $ wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.4.1.1.tar.gz
 $ wget https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.19.tar.gz
 ```
+Edit 2/14/18: 1.8.19 is no longer available at that location. Replace 19 with 20 - testing now.
+
 Extract to desired directories.
 
 Configure and install HDF5, with parallel IO enabled. Since we are using OpenMPI, `make check` will fail. See [GitHub issue](https://github.com/Unidata/netcdf-c/issues/432)
