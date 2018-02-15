@@ -10,9 +10,9 @@ The following instructions and issues are specific to NetCDF 4.4.1.1 and HDF5 1.
 
 ```
 $ wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.4.1.1.tar.gz
-$ wget https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.19.tar.gz
+$ wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/hdf5-1.8.19/src/hdf5-1.8.19.tar.gz
 ```
-Edit 2/14/18: 1.8.19 is no longer available at that location. Replace 19 with 20 - testing now.
+Edit 2/14/18: 1.8.19 is no longer available at that location. Replace 19 with 20 - testing now. 1.8.20 complains about invalid options to make.
 
 Extract to desired directories.
 
@@ -26,9 +26,9 @@ Add the HDF5 library directory to LD_LIBRARY_PATH.
 $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/UA/rarutter/downloads/hdf5-1.8.19/hdf5/lib
 ```
 
-Configure NetCDF. Replace the values for H5DIR and prefix as needed.
+Configure NetCDF. Replace the values for H5DIR as needed.
 ```
-$CC=/usr/lib64/openmpi/bin/mpicc H5DIR=/home/UA/rarutter/downloads/hdf5-1.8.19/hdf5 CPPFLAGS=-I${H5DIR}/include LDFLAGS=-L${H5DIR}/lib ./configure --disable-shared --enable-parallel-tests --prefix=/home/UA/rarutter/downloads/netcdf-4.4.1.1/netcdf
+$CC=/usr/lib64/openmpi/bin/mpicc H5DIR=/home/UA/rarutter/downloads/hdf5-1.8.19/hdf5 CPPFLAGS=-I${H5DIR}/include LDFLAGS=-L${H5DIR}/lib ./configure --disable-shared --enable-parallel-tests
 ```
 The parallel test file is missing an #include, so in order for `make check` to run successfully, add `#include "err_macros.h"` to h5_test/tst_h_par.c, directly after `#include <nc_tests.h>`. See [GitHub issue](https://github.com/Unidata/netcdf-c/issues/377)
 ```
