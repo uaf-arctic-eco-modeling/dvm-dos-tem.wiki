@@ -21,6 +21,10 @@ Welcome to the wiki for dvmdostem!
 [Possible Build Errors]()  
 [Possible Run Errors](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Errors)  
 
+### Workflow Examples
+[Run in different geographic area](https://github.com/ua-snap/dvm-dos-tem/wiki/Workflow-Example-examine-different-geographic-area)
+[Compare two model runs](https://github.com/ua-snap/dvm-dos-tem/wiki/Workflow-Example-compare-two-model-runs)
+
 ### Developing the Model
 Some of the information in the following links may overlap.  
 [Contribution Tutorial](https://github.com/ua-snap/dvm-dos-tem/wiki/Contribution-Tutorial)  
