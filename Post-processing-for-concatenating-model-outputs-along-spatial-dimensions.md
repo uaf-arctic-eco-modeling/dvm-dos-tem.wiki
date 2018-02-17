@@ -3,7 +3,7 @@ For a "poor man's parallelization" we can write a script that modifies the `run-
 1. generate some sample outputs
 2. work on developing the process of combining the output files
 
-## Setup
+# Setup
 
 We will run this on atlas, although it could be done on a smaller machine. First sign into atlas and setup your environment so you can build and run `dvmdostem`:
 
@@ -66,6 +66,8 @@ Maybe we better check to see what we've done:
      [0 0 0 0 0 0 0 0 1 1]]
 
 Looks pretty good. Now we need to modify the config file and start a run, and then modify the config file again and start the second run. We'll start with the lower right:
+
+## Starting the runs
 
     tcarman2@atlas [master]$ vim config/config.js
     # Set the lines for run mask and the output directory accordingly:
@@ -163,4 +165,19 @@ To use the monitoring script we have to set the directory so it knows where to l
      [-- -- -- -- -- -- -- -- 1550 1550]
      [-- -- -- -- -- -- -- -- 1550 1550]]
 
+Looks good. When you have the first run going, you can repeat it for the other corner of the grid using the other staging and output directories that we created.
 
+## Post Processing
+
+When the runs are done, I first move the outputs over to the `/workspace...` directory to free up room on `/atlas_scratch`. I am also going to copy the `run-mask.nc` and the input `vegetation.nc` into each output directory as we've found that these files can be handy to have around for plotting, and it makes it less ambiguous where the output data came from:
+
+    tcarman2@atlas [master]$ cp DATA/Toolik_10x10/vegetation.nc ../lower-right-outputs/
+    tcarman2@atlas [master]$ cp DATA/Toolik_10x10/vegetation.nc ../upper-left-outputs/
+
+    tcarman2@atlas [master]$ cp ../staging-lower-right-outputs/run-mask.nc ../lower-right-outputs/
+    tcarman2@atlas [master]$ cp ../staging-upper-left-outputs/run-mask.nc ../upper-left-outputs/
+
+    tcarman2@atlas [master]$ mkdir /workspace/Shared/Tech_Projects/dvmdostem/poor_man_parallel_test
+
+    tcarman2@atlas [master]$ cp -r ..upper-left-outputs /workspace/Shared/Tech_Projects/dvmdostem/poor_man_parallel_test/
+    tcarman2@atlas [master]$ cp -r ..lower-right-outputs /workspace/Shared/Tech_Projects/dvmdostem/poor_man_parallel_test/
