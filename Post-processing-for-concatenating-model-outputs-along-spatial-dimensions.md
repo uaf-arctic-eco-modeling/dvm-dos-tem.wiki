@@ -167,7 +167,7 @@ To use the monitoring script we have to set the directory so it knows where to l
 
 Looks good. When you have the first run going, you can repeat it for the other corner of the grid using the other staging and output directories that we created.
 
-## Post Processing
+## Saving the outputs
 
 When the runs are done, I first move the outputs over to the `/workspace...` directory to free up room on `/atlas_scratch`. I am also going to copy the `run-mask.nc` and the input `vegetation.nc` into each output directory as we've found that these files can be handy to have around for plotting, and it makes it less ambiguous where the output data came from:
 
@@ -181,3 +181,8 @@ When the runs are done, I first move the outputs over to the `/workspace...` dir
 
     tcarman2@atlas [master]$ cp -r ..upper-left-outputs /workspace/Shared/Tech_Projects/dvmdostem/poor_man_parallel_test/
     tcarman2@atlas [master]$ cp -r ..lower-right-outputs /workspace/Shared/Tech_Projects/dvmdostem/poor_man_parallel_test/
+
+# Post-processing
+
+Need to try using `nco`s to stitch files together...
+
