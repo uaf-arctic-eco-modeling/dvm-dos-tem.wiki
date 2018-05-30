@@ -210,12 +210,14 @@ Currently they are written out like standard variables. Automation will need to 
 |QDRAINAGE|Ratio|x|x|-|
 |QINFILTRATION|Ratio|x|x|-|
 |QRUNOFF|Ratio|x|x|-|
+|RAINFALL|Total|-|-|-|
 |RH|Layer|x|x|-|
 | |Total|x|x|-|
 |ROLB| |x|x|-|
 |SHLWC|Total|x|x|-|
 |SHLWDZ|Total|x|-|-|
 |SNOWEND| |x|-|-|
+|SNOWFALL|Total|-|-|-|
 |SNOWSTART| |x|-|-|
 |SNOWTHICK|Total|x|x|x|
 |SOC|Layer|x|x|-|
