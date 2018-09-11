@@ -15,4 +15,4 @@ soil-profiles \
 --print-full-table \
 DATA/SouthBarrow_10x10/output/
 ```
-This will give you 
+[[images/plots/plot-soilprofile-SOC-RH.png]]
