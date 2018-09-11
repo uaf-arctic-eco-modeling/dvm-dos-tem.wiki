@@ -46,7 +46,7 @@ Here is the initial overview:
 
 And to see anything useful you typically have to zoom in to a tighter time
 and depth range:
-![](https://github.com/dvm-dos-tem/wiki/images/plots/plot-fronts-zoom-in.png)
+![](images/plots/plot-fronts-zoom-in.png)
 <!-- .element style="padding: 20px; border-color: red; border-width: 13px; background-color: red; box-shadow: None" -->
 
 
