@@ -1,10 +1,6 @@
-We currently have three soil plots developed:
+# Plot by-layer soil variable(s) for a single timestep.
 
-1. Plot by-layer soil variable(s) for a single timestep.
-2. Plot the fronts and soil layers for a timeseries.
-3. Use a stacked area chart to show a variables distribution over layer across a timeseries.
-
-
+Make a basic plot, note all the command line args:
 ```
 $ ./scripts/output_utils.py --yx 9 9 \
 --timestep 25 \
@@ -12,7 +8,43 @@ $ ./scripts/output_utils.py --yx 9 9 \
 --stage tr \
 soil-profiles \
 --vars RH SOC \
---print-full-table \
 DATA/SouthBarrow_10x10/output/
 ```
 [[images/plots/plot-soilprofile-SOC-RH.png]]
+
+With a command line option (`--print-full-table`) you can get a tabular printout
+to the console:
+
+[[images/plots/plot-soilprofile-datatable.png]]
+
+## Caveats
+
+You must have outputs for `LAYERDEPTH`, and `LAYERDZ` specified in your 
+output_spec.csv file!
+
+
+# Plot the fronts and soil layers for a timeseries.
+
+Here is the initial overview:
+[[images/plots/plot-fronts-with-layers-overview.png]]
+
+And to see anything useful you typically have to zoom in to a tighter time
+and depth range:
+[[images/plots/plot-fronts-zoom-in.png]]
+
+
+## Caveats
+
+* There is a bug with drawing the final segment in the fronts line
+[[images/plots/plot-fronts-last-segment-issue.png]]
+
+* There is minimal error handling in case of improper argument combinations.
+* When viewing a long timeseries the plot is too busy and the axes (and data)
+are hard to read. Try using the matplotlib interactive zoom tool to view a
+a subset of the data!
+*
+
+
+
+
+# Use a stacked area chart to show a variables distribution over layer across a timeseries.
