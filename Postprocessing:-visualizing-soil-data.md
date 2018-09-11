@@ -46,7 +46,7 @@ Here is the initial overview:
 
 And to see anything useful you typically have to zoom in to a tighter time
 and depth range:
-<img src="images/plots/plot-fronts-zoom-in.png" width="100px" height="100px" />
+[[images/plots/plot-fronts-zoom-in.png]]
 
 
 
