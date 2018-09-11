@@ -20,7 +20,7 @@ Welcome to the wiki for dvmdostem!
 [Building the Model](https://github.com/ua-snap/dvm-dos-tem/wiki/Building-the-Model)  
 [Possible Build Errors]()  
 [Possible Run Errors](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Errors)  
-
+[Visualizing outputs: soil](https://github.com/ua-snap/dvm-dos-tem/wiki/Postprocessing:-visualizing-soil-data)
 ### Workflow Examples
 [Run in different geographic area](https://github.com/ua-snap/dvm-dos-tem/wiki/Workflow-Example-examine-different-geographic-area)
 [Compare two model runs](https://github.com/ua-snap/dvm-dos-tem/wiki/Workflow-Example-compare-two-model-runs)
