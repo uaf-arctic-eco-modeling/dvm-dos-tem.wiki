@@ -47,7 +47,7 @@ Here is the initial overview:
 And to see anything useful you typically have to zoom in to a tighter time
 and depth range:
 [[images/plots/plot-fronts-zoom-in.png]]
-<!-- .element style="border: 3px solid orange; background: None; box-shadow: None" -->
+<!-- .element style="border-color: red; border-width: 13px; background: None; box-shadow: None" -->
 
 
 ## Caveats
