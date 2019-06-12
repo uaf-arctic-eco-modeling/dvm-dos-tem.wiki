@@ -22,7 +22,8 @@ mixture of Python, R, and shell scripts.
 
 We have desinged dvmdostem to run on *nix systems, although the build system is 
 not robust enough to automatically configure for a given system. We have
-successfully run dvmdostem on Fedora 20, Ubuntu 12.04, and MacOSX 10.9.
+successfully run dvmdostem on Fedora 20, Ubuntu 12.04, Ubuntu 14.04, Ubuntu 16.04,
+and MacOSX 10.9.
 
 #### Host Requirements
 
@@ -41,24 +42,30 @@ already installed.
 
 ### Getting started
 
-Install Vagrant: https://www.vagrantup.com/downloads.html
+You need 3 things to get going:
+1. The Vagrant software.
+2. The Virtual Box software.
+3. A Vagrantfile and associated shell scripts.
 
-Install VirtualBox: https://www.virtualbox.org/wiki/Downloads
+First, install Vagrant: https://www.vagrantup.com/downloads.html
+
+Second, install VirtualBox: https://www.virtualbox.org/wiki/Downloads
 > Note: Make sure to get and install the Extension Pack for Virtual Box.
 
-Next you need a Vagrantfile with instructions so that Vagrant knows how to 
-assemble and configure the VM. For `dvmdostem` the Vagrantfile and an associated
-directory titled `vagrant/` are stored in the root of the project and are kept
-in version control. Clone the repo to get the files:
-
-    (host)$ git clone git@github.com:<your-fork>/dvm-dos-tem.git
-    (host)$ cd dvm-dos-tem
+Third, you need a Vagrantfile. The Vagrantfile has instructions so that 
+Vagrant knows how to assemble and configure the VM. There is a selection
+of Vagrantfiles and (associated shell scripts) for several different VMs 
+in the `dvm-dos-tem/virtualmachines` directory. As of 6/11/2019, the most
+up-to-date machine is probably `ubuntu1604`. There are two options for 
+getting a Vagrantfile to work with:
+1. Download only the Vagrantfile and shell scripts you need.
+2. Clone the entire dvm-dos-tem repo to your host computer.
 
 > Note: Cloning the repo from github, will mean that you keep a copy of
 `dvmdostem` on your host computer, even though you will likely do most of your 
 work on the guest VM. While slightly awkward, this is not really a problem. 
 
-> Note: The Vagrant VM is setup such that the project directory on the host (dvm-dos-tem)
+> Note: Some of the VMs are setup such that the project directory on the host (dvm-dos-tem)
 is shared with the guest. In the guest, the folder is mounted at `/vagrant/`. In theory
 it should be possible to do most of your work on the host machine (using your normal editor)
 and compile and run on the guest machine, but we've encountered some issues with NetCDF, 
@@ -72,10 +79,13 @@ provider (Virtual Box), and further install packages inside the Virtual Machine.
 
 The machine specified in the Vagrantfile is roughly this:
 
- * Fedora 20, ~0.75GB RAM, 4 CPUs
+ * ~0.75GB RAM, 4 CPUs
  * Has a handful variety of software libraries installed.
  * Has clones of `dvmdostem`.
  * Has settings specific to our lab or working group.
+
+If you have more RAM available on your host computer, you can adjust the Vagrantfile
+to allocate more memory to the guest.
 
 Build the VM. This can take several minutes, especailly if you do not already have
 the base image for the VM cached locally:
@@ -114,15 +124,17 @@ eventually give you a shell on your new VM:
     Last login: Thu Apr  2 18:28:00 2015 from 10.0.2.2
     [vagrant@localhost ~]$
 
-If there were no errors in the `vagrant up` step, then you should have copies of 
-`dvmdostem` and `ddtv` in the home directory:
+If there were no errors in the `vagrant up` step, then you should have a clone of 
+`dvmdostem` in the home directory:
 
     [vagrant@localhost ~]$ ls
-    ddtv dvm-dos-tem
+    dvm-dos-tem
 
-In addition, the following things should be setup:
+In addition, the following things might be setup (look at the boostrap-*.sh
+scripts that are with your Vagrantfile to see what is configured for the 
+machine you are using):
 
- * The `devel` branch is checked out in the main repo
+ * The `devel` and `master` branch are pulled from main repo.
  * Remote repository points to github.com:ua-snap named `upstream`
  * Already installed boost, netcdf, jsoncpp, vim, gitk, git gui, qt-creator, 
  ipython, gdal, and more
@@ -134,25 +146,21 @@ In addition, the following things should be setup:
 Using Make:
 
     [vagrant@localhost ~]$ cd dvm-dos-tem
-    [vagrant@localhost dvm-dos-tem (devel)]$ make
+    [vagrant@localhost dvm-dos-tem (master)]$ make
 
 Or using Scons:
 
-    [vagrant@localhost dvm-dos-tem (devel)]$ scons
+    [vagrant@localhost dvm-dos-tem (master)]$ scons
 
-### Running the model FIX
+### Running the model
 
-Single site, nothing special:
+Default, sample configuration:
 
-    [vagrant@localhost dvm-dos-tem (devel)]$ ./dvmdostem
+    [vagrant@localhost dvm-dos-tem (master)]$ ./dvmdostem
 
-Multi-site
-
-    [vagrant@localhost dvm-dos-tem (devel)]$ ./dvmdostem --ctrl-file config/controlfile_regn.txt
-
-Multi-site, different loop order:
-
-    [vagrant@localhost dvm-dos-tem (devel)]$ ./dvmdostem --ctrl-file config/controlfile_regn.txt --loop-order space-major
+To see how this run is setup, look at the `config/config.js` file
+and notice the defaults for the command line options when you run
+`./dvmdostem --help`
 
 ### Running, Calibration
 
@@ -163,11 +171,11 @@ viewing script.
 
 In one window, start the calibration viewer:
 
-    [vagrant@localhost dvm-dos-tem (devel)]$ ./calibration/calibration-viewer.py
+    [vagrant@localhost dvm-dos-tem (master)]$ ./calibration/calibration-viewer.py
 
 Now in another window, start the simulation:
 
-    [vagrant@localhost dvm-dos-tem (devel)]$ ./dvmdostem --cal-mode
+    [vagrant@localhost dvm-dos-tem (master)]$ ./dvmdostem --cal-mode
 
 The simulation should run a 100 year "warm-up" period and then stop and
 ask for input. The graphs in the calibration viewer should update to show the 
@@ -206,7 +214,6 @@ Unfortunately using Windows as a host is a little bit trickier as it is challeng
 * Use `ipconfig` to find the IP address of the new VM.
 * In MobaXTerm, make a new session. Use the IP address you just found above. User name: vagrant, password: vagrant, port 2222.
 * Start the session to sign into the Vagrant VM.
-
 
 
 
