@@ -5,8 +5,7 @@ titled with the date.
 You must be connected to the UAF network (physically, or thru the VPN),
 then `ssh <user@>137.229.65.115` and supply your password.
 
-06-11-2018
-==========
+## 06-11-2018
 
 Modified the room 418 computer (the actual comptuter name is dvmdostem-Inspiron-560):
 * Added a new user admin with sudo privileges, thinking this is the account Ruth and I will use to add/remove software, changes users, etc
@@ -25,5 +24,4 @@ admin@dvmdostem-Inspiron-560:~$ sudo chgrp -R dvmdostemuser /data
 admin@dvmdostem-Inspiron-560:~$ sudo chmod -R 2755 /data
 ```
 
-06-18-2019
-==========
+## 06-18-2019
