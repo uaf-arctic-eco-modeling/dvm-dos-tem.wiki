@@ -142,6 +142,13 @@ machine you are using):
  * X-11 forwarding setup so that you can use graphical tools on your VM.
 
 ### Compile the model
+
+> Note: You probably need to setup your environment before compiling. This
+involves setting particular variables and loading certain software so that
+all the supporting libraries for `dvmdostem` can be found during compilation.
+Look in the `env-setup-scripts` directory for a script for your
+machine, or ideas if a script for your exact machine does not exist. As
+of 06-20-2019, the `setup-env-for-pecanVM.sh` will work for the ubuntu1604 VM.
     
 Using Make:
 
@@ -214,6 +221,5 @@ Unfortunately using Windows as a host is a little bit trickier as it is challeng
 * Use `ipconfig` to find the IP address of the new VM.
 * In MobaXTerm, make a new session. Use the IP address you just found above. User name: vagrant, password: vagrant, port 2222.
 * Start the session to sign into the Vagrant VM.
-
 
 
