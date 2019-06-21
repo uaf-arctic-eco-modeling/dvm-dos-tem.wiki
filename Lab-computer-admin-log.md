@@ -41,4 +41,6 @@ And then modified the `update-mirror.sh` script so that it can take extra ssh pa
 Install ipython:
 
     admin@dvmdostem-Inspiron-560:/home/admin$ sudo pip install ipython==5.0
+    admin@dvmdostem-Inspiron-560:/home/admin$ sudo pip install commentjson
+
 
