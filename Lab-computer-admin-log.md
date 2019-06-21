@@ -1,9 +1,9 @@
-Admin log for dvmdostem-Inspiron-560. Add entries at the bottom,
+Admin log for `dvmdostem-Inspiron-560`. Add entries at the bottom,
 titled with the date.
 
 ### Connecting to the computer:
 You must be connected to the UAF network (physically, or thru the VPN),
-then `ssh <user@>137.229.65.115` and supply your password.
+then `ssh <user>@137.229.65.115` and supply your password.
 
 ## 06-11-2018
 
