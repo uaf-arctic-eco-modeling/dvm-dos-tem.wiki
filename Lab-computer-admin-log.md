@@ -25,3 +25,20 @@ admin@dvmdostem-Inspiron-560:~$ sudo chmod -R 2755 /data
 ```
 
 ## 06-18-2019
+
+Setting up shared data directory and the `update-mirror.sh` script so that it can be run to access `atlas`. Made an `/home/admin/.ssh/config` with the following:
+
+```
+Host atlas
+HostName atlas.snap.uaf.edu
+User tcarman2
+```
+
+And then modified the `update-mirror.sh` script so that it can take extra ssh parameters (path to this config file). This seems to work, but still needs someone to type in tobey's password...so this won't work under a cron job. Maybe should setup keys??
+
+## 06-21-2019
+
+Install ipython:
+
+    admin@dvmdostem-Inspiron-560:/home/admin$ sudo pip install ipython==5.0
+
