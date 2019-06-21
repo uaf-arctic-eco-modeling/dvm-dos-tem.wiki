@@ -7,7 +7,7 @@ then `ssh <user>@137.229.65.115` and supply your password.
 
 ## 06-11-2018
 
-Modified the room 418 computer (the actual comptuter name is dvmdostem-Inspiron-560):
+Modified the room 418 computer (the actual comptuter name is `dvmdostem-Inspiron-560`):
 * Added a new user admin with sudo privileges, thinking this is the account Ruth and I will use to add/remove software, changes users, etc
 * Added a new user rkrasnoff for Rosalie Krasnoff, the summer REU student
 * Added a new user jclein for Joy’s summer work
