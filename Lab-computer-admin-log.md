@@ -43,4 +43,44 @@ Install ipython:
     admin@dvmdostem-Inspiron-560:/home/admin$ sudo pip install ipython==5.0
     admin@dvmdostem-Inspiron-560:/home/admin$ sudo pip install commentjson
 
+## 06-25-2019
+
+Firefox and Chrome both give a system error upon startup for users logged into the desktop.
+Also `nco` tools (e.g. `ncdump`) are broken with a shared library loading error:
+
+    $ admin@dvmdostem-Inspiron-560:~$ ncdump
+    ncdump: error while loading shared libraries: libhdf5_hl.so.7: cannot open shared object file: No such file or directory
+
+Also `ncview` broken, and python `netCDF4` library. However using `pip` to un/install `netCDF4`
+the python scripts and `ncview`.
+
+And the calibration viewer throws some kind of exception about `blitting` and doesn't
+seem to update unless the window is resized or buttons are pressed.
+
+## 06-26-2019
+
+    $ sudo apt-get update
+    $ sudo apt-get upgrade
+
+Still doesn't work. Starting to think somethign was messed up during the release upgrade.
+Try demo program `glxgears`:
+
+```
+admin@dvmdostem-Inspiron-560:~$ LIBGL_DEBUG=verbose glxgears
+libGL: OpenDriver: trying /usr/lib/x86_64-linux-gnu/dri/tls/swrast_dri.so
+libGL: OpenDriver: trying /usr/lib/x86_64-linux-gnu/dri/swrast_dri.so
+libGL: Can't open configuration file /home/admin/.drirc: No such file or directory.
+libGL: Can't open configuration file /home/admin/.drirc: No such file or directory.
+libGL error: No matching fbConfigs or visuals found
+libGL error: failed to load driver: swrast
+X Error of failed request:  BadValue (integer parameter out of range for operation)
+  Major opcode of failed request:  149 (GLX)
+  Minor opcode of failed request:  3 (X_GLXCreateContext)
+  Value in failed request:  0x0
+  Serial number of failed request:  28
+  Current serial number in output stream:  30
+```
+
+And try following directions here: https://askubuntu.com/questions/541343/problems-with-libgl-fbconfigs-swrast-through-each-update/566522
+to update nvidia drivers. Still broken, same problem.
 
