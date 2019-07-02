@@ -84,3 +84,38 @@ X Error of failed request:  BadValue (integer parameter out of range for operati
 And try following directions here: https://askubuntu.com/questions/541343/problems-with-libgl-fbconfigs-swrast-through-each-update/566522
 to update nvidia drivers. Still broken, same problem.
 
+## 06-29-2019
+
+Clean install by Ruth, setup networking to allow remote access.
+Notes?
+
+## 07-02-2019
+
+Add more users:
+
+```
+   joy@dvmdostem-Inspiron-560:~$  sudo adduser rkrasnoff
+   joy@dvmdostem-Inspiron-560:~$  sudo adduser jclein
+   joy@dvmdostem-Inspiron-560:~$  sudo adduser admin
+   joy@dvmdostem-Inspiron-560:~$  sudo usermod -aG sudo admin
+```
+
+Logout, log in as admin, remove sudo privilege from user joy:
+
+```
+    admin@dvmdostem-Inspiron-560:~$  sudo deluser joy sudo
+```
+
+Log in as `jclein`, make a `Desktop` folder for user `jclein`, clone dvm-dos-tem into it and work on getting dvm-dos-tem running. Looks like we will need to install a bunch of software which I am doing thru the admin account:
+
+```
+$ sudo apt-get install git gitk git-gui xauth
+$ sudo apt-get install libjsoncpp-dev libnetcdf-dev libboost-all-dev
+$ sudo apt-get install libreadline-dev
+$ sudo apt-get install liblapacke liblapacke-dev
+```
+
+> Interesting side note: on this machine I had to install `libreadline-dev` but did not need `libopenblas-base` and `libopenblas-dev`, while on R. Krasnoff's VM the opposite was the case??
+
+Also for user `jclein`, I added `export SITE_SPECIFIC_INCLUDES="-I/usr/include/jsoncpp"` to the `.bashrc` as well as the bit about git branch in the prompt and adjusting the history variables.
+
