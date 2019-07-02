@@ -94,22 +94,22 @@ Notes?
 Add more users:
 
 ```
-   joy@dvmdostem-Inspiron-560:~$  sudo adduser rkrasnoff
-   joy@dvmdostem-Inspiron-560:~$  sudo adduser jclein
-   joy@dvmdostem-Inspiron-560:~$  sudo adduser admin
-   joy@dvmdostem-Inspiron-560:~$  sudo usermod -aG sudo admin
+joy@dvmdostem-Inspiron-560:~$  sudo adduser rkrasnoff
+joy@dvmdostem-Inspiron-560:~$  sudo adduser jclein
+joy@dvmdostem-Inspiron-560:~$  sudo adduser admin
+joy@dvmdostem-Inspiron-560:~$  sudo usermod -aG sudo admin
 ```
 
 Logout, log in as admin, remove sudo privilege from user joy:
 
 ```
-    admin@dvmdostem-Inspiron-560:~$  sudo deluser joy sudo
+admin@dvmdostem-Inspiron-560:~$  sudo deluser joy sudo
 ```
 
 Log in as `jclein`, make a `Desktop` folder for user `jclein`, clone dvm-dos-tem into it and work on getting dvm-dos-tem running. Looks like we will need to install a bunch of software which I am doing thru the admin account:
 
 ```
-$ sudo apt-get install git gitk git-gui xauth
+$ sudo apt-get install git
 $ sudo apt-get install libjsoncpp-dev libnetcdf-dev libboost-all-dev
 $ sudo apt-get install libreadline-dev
 $ sudo apt-get install liblapacke liblapacke-dev
@@ -119,3 +119,19 @@ $ sudo apt-get install liblapacke liblapacke-dev
 
 Also for user `jclein`, I added `export SITE_SPECIFIC_INCLUDES="-I/usr/include/jsoncpp"` to the `.bashrc` as well as the bit about git branch in the prompt and adjusting the history variables.
 
+Install a bunch of other assorted things:
+```
+$ sudo apt-get install gitk git-gui xauth python-pip python-tk gdal-bin nco ncview libgeos-dev
+```
+
+And now a bunch of python stuff (logged in as admin):
+
+```
+sudo pip install ipython==5.8.0 matplotlib numpy pandas commentjson netCDF4
+```
+
+And python/matplotlib/basemap, (something about too big to host on pypi, so we install from github); needs libgeos-dev to be installed!!)
+
+```
+sudo pip install https://github.com/matplotlib/basemap/archive/v1.1.0.tar.gz
+```
