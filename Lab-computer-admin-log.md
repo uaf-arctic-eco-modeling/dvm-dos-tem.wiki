@@ -134,4 +134,7 @@ And python/matplotlib/basemap, (something about too big to host on pypi, so we i
 
 ```
 sudo pip install https://github.com/matplotlib/basemap/archive/v1.1.0.tar.gz
+# Downgrade pyproj, otherwise you get some error about datadir
+sudo pip uninstall pyproj 
+sudo pip install pyproj==1.9.3
 ```
