@@ -155,5 +155,6 @@ Clone dvmdostem into admin's home so we can use the `update_mirror.sh` script. T
 > NOTE: not sure how to best do this so that Ruth can run this script too??? As is, she'd have to sign in as admin, then modify the `User` in the `/home/admin/.ssh/config` to her name and then use her PW to login...
 
 ```
-sudo CUST_SSH_CONFIG="-e ssh -F /home/admin/.ssh/config" DST="/data/" ./dvm-dos-tem/scripts/update-mirror.sh
+admin@dvmdostem-Inspiron-560:~$ sudo mkdir -p /data/mirrors/atlas/dvmdostem-input-catalog
+admin@dvmdostem-Inspiron-560:~$ sudo CUST_SSH_CONFIG="-e ssh -F /home/admin/.ssh/config" DST="/data/mirrors/atlas/dvmdostem-input-catalog" ./dvm-dos-tem/scripts/update-mirror.sh 
 ```
