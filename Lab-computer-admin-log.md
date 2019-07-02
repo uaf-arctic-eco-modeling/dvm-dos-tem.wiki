@@ -138,3 +138,22 @@ sudo pip install https://github.com/matplotlib/basemap/archive/v1.1.0.tar.gz
 sudo pip uninstall pyproj 
 sudo pip install pyproj==1.9.3
 ```
+
+Added shared data directory for input data:
+```
+admin@dvmdostem-Inspiron-560:~$ sudo mkdir -p /data/
+admin@dvmdostem-Inspiron-560:~$ sudo groupadd dvmdostemuser
+admin@dvmdostem-Inspiron-560:~$ sudo usermod -a -G dvmdostemuser admin
+admin@dvmdostem-Inspiron-560:~$ sudo usermod -a -G dvmdostemuser rkrasnoff
+admin@dvmdostem-Inspiron-560:~$ sudo usermod -a -G dvmdostemuser jclein
+admin@dvmdostem-Inspiron-560:~$ sudo chgrp -R dvmdostemuser /data
+admin@dvmdostem-Inspiron-560:~$ sudo chmod -R 2755 /data
+```
+
+Clone dvmdostem into admin's home so we can use the `update_mirror.sh` script. Then setup and `.ssh/config` for the `admin` user.
+
+> NOTE: not sure how to best do this so that Ruth can run this script too??? As is, she'd have to sign in as admin, then modify the `User` in the `/home/admin/.ssh/config` to her name and then use her PW to login...
+
+```
+sudo CUST_SSH_CONFIG="-e ssh -F /home/admin/.ssh/config" DST="/data/" ./dvm-dos-tem/scripts/update-mirror.sh
+```
