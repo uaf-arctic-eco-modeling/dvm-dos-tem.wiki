@@ -170,3 +170,8 @@ admin@dvmdostem-Inspiron-560:~$ sudo CUST_SSH_CONFIG="-e ssh -F /home/admin/.ssh
 ```
 
 Ruth: Restored the old contents of the `joy` account's `Desktop` folder from USB.
+
+Install various netcdf tools:
+```
+admin@dvmdostem-Inspiron-560:~$ sudo apt-get install netcdf-bin
+```
