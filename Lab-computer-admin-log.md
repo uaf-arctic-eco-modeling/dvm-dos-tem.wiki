@@ -85,9 +85,19 @@ And try following directions here: https://askubuntu.com/questions/541343/proble
 to update nvidia drivers. Still broken, same problem.
 
 ## 06-29-2019
+Ruth's notes:  
+Saved the contents of the `Desktop` directory from the `joy` account to USB.  
+Installed Ubuntu 16.04 from a bootable USB drive. This resulted in loss of remote access to the machine.  
+Ran ```sudo apt-get install openssh-server```  
+Attempted to manually modify the IP address, mask, default gateway, and DNS server addresses to match the static settings it was assigned before. Could not access the internet, so reverted to automatic. 
 
-Clean install by Ruth, setup networking to allow remote access.
-Notes?
+Submitted service request 265126 with the following details:  
+The static IP assigned to it last time was 137.229.65.115.  
+Current IP is 172.20.128.76  
+MAC: B8-AC-6F-E5-41-02  
+We would like access on ports 22 and 80.  
+ 
+Ticket was successfully resolved the morning of 07-02-2019
 
 ## 07-02-2019
 
@@ -158,3 +168,5 @@ Clone dvmdostem into admin's home so we can use the `update_mirror.sh` script. T
 admin@dvmdostem-Inspiron-560:~$ sudo mkdir -p /data/mirrors/atlas/dvmdostem-input-catalog
 admin@dvmdostem-Inspiron-560:~$ sudo CUST_SSH_CONFIG="-e ssh -F /home/admin/.ssh/config" DST="/data/mirrors/atlas/dvmdostem-input-catalog" ./dvm-dos-tem/scripts/update-mirror.sh 
 ```
+
+Ruth: Restored the old contents of the `joy` account's `Desktop` folder from USB.
