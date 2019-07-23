@@ -175,3 +175,13 @@ Install various netcdf tools:
 ```
 admin@dvmdostem-Inspiron-560:~$ sudo apt-get install netcdf-bin
 ```
+
+## 07-23-2019
+
+Install rasterio under admin account:
+
+```
+    $ sudo pip install rasterio
+```
+
+Made directory for snap data in the admin's home directory.
