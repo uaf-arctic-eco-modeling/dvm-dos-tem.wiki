@@ -1,0 +1,53 @@
+# Intro
+
+Calibration of `dvmdostem` involves adjusting a set of parameters so that certain model outputs are as close as possible to our defined target values. Calibration is generally done for each CMT (community type). In addition to the many adjustable parameters for `dvmdostem`, there are many ways to setup the calibration process, for example choosing a location, and choosing settings for the run such as the stages to, the modules to enable and the number of years to run. This document is an attempt to define the outline of a standard process so that we can perform calibration and calibration evaluations the same way each time. This document does not attempt to explain the details of using the calibration-viewer and adjusting the parameters while the model is running.
+
+# Process Overview
+
+1. Select a CMT you wish to calibrate.
+2. Select a site (physical location) you wish to calibrate.
+3. Select a dvmdostem model version that you wish to calibrate.
+4. Setup your working directory and make sure all the appropriate input data files are available, including your target values.
+5. Perform the calibration process until you are satisfied with the results.
+6. Produce the final evaluation graphs.
+7. Bundle the results and submit to the group for review.
+8. Pending the review of the group, the new calibration numbers will be comitted to the repository and the new numbers merged to the master branch. This will trigger a change to the middle version number.
+
+## 1. Select CMT.
+This part is pretty easy, especially if the CMT exists. Just pick one!
+
+## 2. Select a site (physical location) for calibration.
+Also pretty easy. Browse the input data catalog and see if you can find a site that matches your needs. If nothing exists, then you may need to create a new set of inputs or ask someone to create them for you.
+
+## 3. Select a `dvmdostem` model version to work with.
+Also pretty easy, just choose one! And then keep the version of the code you are working on up-to-date. The one thing to be aware of here is that if the model version increments a major or minor number (version numbers follow the pattern: `v<major>.<minor>.<patch>`) while you are working on your calibration, you will need to make a decision about whether the update will interfere with your calibration work. This will entirely depend on the circumstances of your calibration work, and and the nature of the updates that have been made to dvmdostem.
+
+## 4. Setup your working directory.
+Use the `scripts/setup_working_directory.py` script that comes with `dvmdostem`, make sure to pass the path to the input data files you selected above.
+
+If you are working with a new CMT that is not yet incorporated into the main `dmvdostem` code, then you will need to add the appropriate blocks of data to all the parameter files as well as the `calibration_targets.py` file.
+
+## 5. Perform the calibration process.
+Details not included in this document. See <page that we have not written yet>.
+
+## 6. Produce the final evaluation graphs.
+When you are finally done with the calibration process and are happy with the numbers you have achieved, then run the model one last time, from start to finish, with your new numbers in place in the parameter files:
+
+> Note the following examples assume the following: you have the `dvm-dos-tem` repo in your home directory; the working directory you setup above is also in your home directory, and named "example-cal-work"; you have the input catalog on your machine under `/data/`. Adjust your own paths accordingly.
+
+```
+$ ./dvmdostem \
+--log-level info \
+--cal-mode --force-cmt <YOUR CMTNUM!> \
+--tar-caljson \
+--pr-yrs 100 \
+--eq-yrs 1000 \
+--sp-yrs 250 \
+--tr-yrs 85 \
+--sc-yrs 115
+```
+
+When the run is done you should have in your `output/` folder one `*-data.tar.gz` file for each run-stage containing the calibration json files along with whatever netcdf outputs were enabled.
+ 
+> Note: when the `qcal` branch is merged, there will be a command line option for `outspec_utils.py` that can enable all the calibration variables in NetCDF format.
+
