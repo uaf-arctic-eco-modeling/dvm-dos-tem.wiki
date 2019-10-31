@@ -185,3 +185,31 @@ Install rasterio under admin account:
 ```
 
 Made directory for snap data in the admin's home directory.
+
+## 10-31-2019
+
+Try installing slack desktop app:
+
+```
+$ mv slack-desktop-4.1.1-amd64.deb downloads/
+$ sudo dpkg -i downloads/slack-desktop-4.1.1-amd64.deb
+$ sudo apt-get -f install 
+$ sudo dpkg -i downloads/slack-desktop-4.1.1-amd64.deb
+```
+Seemed to work, but get errors when trying to start:
+
+```
+admin@dvmdostem-Inspiron-560:~$ slack
+libGL error: No matching fbConfigs or visuals found
+libGL error: failed to load driver: swrast
+Initializing local storage instance at path: /home/admin/.config/Slack/local-settings.json
+libGL error: No matching fbConfigs or visuals found
+libGL error: failed to load driver: swrast
+Creating Slack Application
+
+(slack:5867): libappindicator-WARNING **: Unable to get the session bus: Unknown or unsupported transport 'disabled' for address 'disabled:'
+
+(slack:5867): LIBDBUSMENU-GLIB-WARNING **: Unable to get session bus: Unknown or unsupported transport 'disabled' for address 'disabled:'
+```
+
+Run apt-get update: `sudo apt-get update`
