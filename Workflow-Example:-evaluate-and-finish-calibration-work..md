@@ -71,6 +71,11 @@ Now create the plots that summarize the calibration result:
 
 ## 7. Bundle the results and submit to the group for review.
 
+NEED TO DEVISE THIS STEP. 
+* Tar the entire working directory? 
+* Is there more metadata that needs to be included? 
+* Do we want a way to bundle just the plots so that we don't have to send around the heaps of output data?
+
 ## 8. Pending review, commit to repo and merge to master.
 
 
