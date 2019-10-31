@@ -25,18 +25,22 @@ Also pretty easy, just choose one! And then keep the version of the code you are
 ## 4. Setup your working directory.
 Use the `scripts/setup_working_directory.py` script that comes with `dvmdostem`, make sure to pass the path to the input data files you selected above.
 
-If you are working with a new CMT that is not yet incorporated into the main `dmvdostem` code, then you will need to add the appropriate blocks of data to all the parameter files as well as the `calibration_targets.py` file.
+If you are working with a new CMT that is not yet incorporated into the main `dmvdostem` code, then you will need to add the appropriate blocks of data to all the parameter files as well as the `calibration_targets.py` file. Other items that you might end up changing:
+* Using `outspec_utils.py` to setup netcdf outputs.
+* Using `runmask_util.py` to set the pixel used for the calibration.
+* Modifying `config/config.js` for some reason?
 
 ## 5. Perform the calibration process.
-Details not included in this document. See <page that we have not written yet>.
+Details not included in this document. See `<page that we have not written yet>`.
 
 ## 6. Produce the final evaluation graphs.
-When you are finally done with the calibration process and are happy with the numbers you have achieved, then run the model one last time, from start to finish, with your new numbers in place in the parameter files:
+When you are finally done with the calibration process and are happy with the numbers you have achieved, then run the model one last time, from start to finish, with your new numbers in place in the parameter files.
 
 > Note the following examples assume the following: you have the `dvm-dos-tem` repo in your home directory; the working directory you setup above is also in your home directory, and named "example-cal-work"; you have the input catalog on your machine under `/data/`. Adjust your own paths accordingly.
 
 ```
-$ ./dvmdostem \
+(/home/user)$ cd ~/example-cal-work
+(/home/user/example-cal-work)$ ~/dvmdostem \
 --log-level info \
 --cal-mode --force-cmt <YOUR CMTNUM!> \
 --tar-caljson \
@@ -48,6 +52,25 @@ $ ./dvmdostem \
 ```
 
 When the run is done you should have in your `output/` folder one `*-data.tar.gz` file for each run-stage containing the calibration json files along with whatever netcdf outputs were enabled.
- 
-> Note: when the `qcal` branch is merged, there will be a command line option for `outspec_utils.py` that can enable all the calibration variables in NetCDF format.
+
+Now create the plots that summarize the calibration result:
+
+```
+(/home/user/example-cal-work)$ ~/dvm-dos-tem/calibration/calibration-viewer.py \
+--from-archive /home/user/example-cal-work/output/eq-data.tar.gz \
+--archive-series sp-data.tar.gz tr-data.tar.gz \
+--help # WHAT OPTIONS ARE BEST HERE???
+       # Are the above options how folks have been running this?
+       # Maybe we can define a custom calibration suite that has only
+       # the plots we are interested in? User could always run
+       # the dynamic viewer over the archive later if they want to see more
+       # detail?
+       # Do we need to call this in a loop for all the PFTS?
+
+```
+
+## 7. Bundle the results and submit to the group for review.
+
+## 8. Pending review, commit to repo and merge to master.
+
 
