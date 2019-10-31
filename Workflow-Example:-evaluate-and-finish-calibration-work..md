@@ -1,6 +1,6 @@
 # Intro
 
-Calibration of `dvmdostem` involves adjusting a set of parameters so that certain model outputs are as close as possible to our defined target values. Calibration is generally done for each CMT (community type). In addition to the many adjustable parameters for `dvmdostem`, there are many ways to setup the calibration process, for example choosing a location, and choosing settings for the run such as the stages to, the modules to enable and the number of years to run. This document is an attempt to define the outline of a standard process so that we can perform calibration and calibration evaluations the same way each time. This document does not attempt to explain the details of using the calibration-viewer and adjusting the parameters while the model is running.
+Calibration of `dvmdostem` involves adjusting a set of parameters so that certain model outputs are as close as possible to our defined target values. Calibration is generally done for each CMT (community type). In addition to the many adjustable parameters for `dvmdostem`, there are many ways to setup the calibration process, for example choosing a location, choosing settings for the run such as the stages to run, the modules to enable and the number of years to run. This document is an attempt to outline a standard process so that we can perform calibration and calibration evaluations the same way each time. This document does not attempt to explain the details of using the calibration-viewer and adjusting the parameters while the model is running.
 
 # Process Overview
 
