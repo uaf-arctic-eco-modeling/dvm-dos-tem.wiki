@@ -69,6 +69,66 @@ Now create the plots that summarize the calibration result:
 
 ```
 
+### Proposed steps once qcal branch is merged
+
+Make a place to work:
+```
+(/home/user) $ ./dvm-dos-tem/scripts/setup_working_directory.py \
+   --input-data-path /data/mirrors/atlas/dvmdostem-input-catalog/cru-ts40_ar5_rcp85_ncar ccsm4_kougarok_hillslope_10x10/ \
+   kg-shrub
+(/home/user/kg-shrub) $ cd kg-shrub/
+```
+
+Enable all the calibration specific output variables:
+```
+(/home/user/kg-shrub) $ ~/dvm-dos-tem/scripts/outspec_utils.py --enable-cal-vars config/output_spec.csv 
+```
+
+Turn on the eq stage netcdf output
+```
+(/home/user/kg-shrub) $ vim config/config.js 
+# Edit so as to produce eq stage output
+```
+
+Turn on pixel of interest in the run-mask:
+```
+(/home/user/kg-shrub) $ ~/dvm-dos-tem/scripts/runmask-util.py --reset --yx 0 0 run-mask.nc 
+```
+
+Run the model
+```
+(/home/user/kg-shrub) $ ~/dvm-dos-tem/dvmdostem -c --tar-caljson -p 100 -e 1000 -s 250 -t 85 -n 115 --force-cmt 4 -l warn
+```
+
+Run the Qcal to get a metric:
+(/home/user/kg-shrub) $ ../dvm-dos-tem/scripts/qcal.py \
+  --ref-params parameters/ \
+  --ref-targets calibration/ \
+  output/
+
+Loading calibration_targets from : ['/tmp/dvmdostem-user-1003-tmp-cal']
+Cleaning up temporary targets and __init__.py file used for import...
+Resetting path...
+        modeled data: output/eq-data.tar.gz
+        targets file: calibration/
+     parameter files: parameters/
+                 CMT: set([u'CMT04'])
+                 QCR: 1003.33614482
+        Weighted QCR: 4.63824022755
+
+
+
+Run the viewer
+```
+(/home/user/kg-shrub) $ ../dvm-dos-tem/calibration/calibration-viewer.py \
+  --no-blit \
+  --from-archive output/eq-data.tar.gz \
+  --archive-series output/sp-data.tar.gz output/tr-data.tar.gz \
+  --suite Calibration --targets \
+  --ref-targets calibration/
+```  
+
+
 ## 7. Bundle the results and submit to the group for review.
 
 NEED TO DEVISE THIS STEP. 
