@@ -101,6 +101,7 @@ Run the model
 ```
 
 Run the Qcal to get a metric:
+```
 (/home/user/kg-shrub) $ ../dvm-dos-tem/scripts/qcal.py \
   --ref-params parameters/ \
   --ref-targets calibration/ \
@@ -115,7 +116,7 @@ Resetting path...
                  CMT: set([u'CMT04'])
                  QCR: 1003.33614482
         Weighted QCR: 4.63824022755
-
+```
 
 
 Run the viewer
