@@ -254,5 +254,6 @@ Now setup virtualenv:
 
 I am sure there is going to be more stuff to install with pip...
    
+Also added to `~/.bashrc` so that it automatically sources the virtual environment script when logging in.
 
 
