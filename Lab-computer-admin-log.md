@@ -213,3 +213,13 @@ Creating Slack Application
 ```
 
 Run apt-get update: `sudo apt-get update`
+
+## 07-19-2020
+
+Log on to admin account, dvm-dos-tem repo, update from upstream, re-build. Seems to work.
+
+Log on to jclein account, update dvm-dos-tem repo from upstream, rebuild. Seems to work.
+
+Then work on `python3`. Can't pip or apt-get install stuff from non-admin account. Try changing to admin user, installing `pip3`, and various other stuff, ipython, numpy, etc. Seems to work. But I can't get `ipython` to run python 3...
+
+
