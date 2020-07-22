@@ -222,4 +222,37 @@ Log on to jclein account, update dvm-dos-tem repo from upstream, rebuild. Seems 
 
 Then work on `python3`. Can't pip or apt-get install stuff from non-admin account. Try changing to admin user, installing `pip3`, and various other stuff, ipython, numpy, etc. Seems to work. But I can't get `ipython` to run python 3...
 
+## 07-22-2020
+
+Decide to try for a local install in the user's directory for Python 3, roughly following directions from here: https://github.com/EarthScientist/etc/blob/master/python_362_without_root.sh
+
+Go with Python 3.8.0, have to install a bunch of dependencies thru the `admin` account.
+
+    admin@dvmdostem-Inspiron-560:/home/admin $sudo apt-get install libssl-dev libncurses5-dev libsqlite3-dev libreadline-dev libtk8.5 libgdm-dev libdb4o-cil-dev libpcap-dev libffi-dev libgdbm-dev zlib1g-dev build-essential python-tk python3-tk tk-dev liblzma-dev libuuid-dev
+
+Had to run `ldconfig` but not sure if this is because it took me several tries switching between jclein and admin account to get everything installed.
+
+Then on the `jclein` account:
+
+    jclein@dvmdostem-Inspiron-560:~ $ mkdir ~/src && cd ~/src
+    jclein@dvmdostem-Inspiron-560: /home/jclein/src $ wget https://www.python.org/ftp/python/3.8.0/Python-3.8.0.tar.xz
+    jclein@dvmdostem-Inspiron-560: /home/jclein/src $ tar xvfJ Python-3.8.0.tar.xz
+    jclein@dvmdostem-Inspiron-560: /home/jclein/src $ cd Python-3.8.0
+    jclein@dvmdostem-Inspiron-560: /home/jclein/src/Python-3.8.0 $ make clean
+    jclein@dvmdostem-Inspiron-560: /home/jclein/src/Python-3.8.0 $ ./configure --prefix=/home/jclein/.localpython --enable-optimizations
+    jclein@dvmdostem-Inspiron-560: /home/jclein/src/Python-3.8.0 $ make
+    jclein@dvmdostem-Inspiron-560: /home/jclein/src/Python-3.8.0 $ make install
+
+Now setup virtualenv:
+
+    jclein@dvmdostem-Inspiron-560: /home/jclein/src/Python-3.8.0 $ cd ~
+    jclein@dvmdostem-Inspiron-560: ~ $ ./.localpython/bin/python3 -m venv py38
+    jclein@dvmdostem-Inspiron-560: ~ $ source ~/py38/bin/activate
+    (py38) jclein@dvmdostem-Inspiron-560:~ $ pip install numpy
+    (py38) jclein@dvmdostem-Inspiron-560:~ $ pip install pandas netCDF4 matplotlib
+    (py38) jclein@dvmdostem-Inspiron-560:~ $ pip install ipython[all]
+
+I am sure there is going to be more stuff to install with pip...
+   
+
 
