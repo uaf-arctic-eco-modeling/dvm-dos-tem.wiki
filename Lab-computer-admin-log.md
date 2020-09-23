@@ -327,6 +327,6 @@ eval "$(pyenv global 3.8.5)"
 ```
 
 ```
-jclein@UAF-IAB-DDT-laptop:~/development/dvm-dos-tem (master)$ pip install matplotlib
-jclein@UAF-IAB-DDT-laptop:~/development/dvm-dos-tem (master)$ pip install numpy pandas commentjson netCDF4 rasterio
+jclein@UAF-IAB-DDT-laptop:~$ pip install matplotlib
+jclein@UAF-IAB-DDT-laptop:~$ pip install numpy pandas commentjson netCDF4 rasterio
 ```
