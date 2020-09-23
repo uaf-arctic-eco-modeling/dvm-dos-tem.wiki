@@ -330,5 +330,5 @@ eval "$(pyenv global 3.8.5)"
 jclein@UAF-IAB-DDT-laptop:~$ pip install matplotlib
 jclein@UAF-IAB-DDT-laptop:~$ pip install numpy pandas commentjson netCDF4 rasterio
 ```
-Cloned dvm-dos-tem into /home/jclein/Desktop
+Cloned dvm-dos-tem into /home/jclein/Desktop  
 Added Slack, Zoom, and Terminal to jclein's favorites bar.
