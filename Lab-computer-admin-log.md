@@ -259,7 +259,8 @@ Also added to `~/.bashrc` so that it automatically sources the virtual environme
 
 ## 09-22-2020
 Setup for Joy's new laptop.
-
+Installed Ubuntu 20.04.1 as dual-boot with a very very small Windows partition.
+```
 ruth@UAF-IAB-DDT-laptop:~$ sudo adduser admin
 ruth@UAF-IAB-DDT-laptop:~$ sudo adduser jclein
 ruth@UAF-IAB-DDT-laptop:~$ sudo usermod -aG sudo admin
@@ -283,26 +284,31 @@ ruth@UAF-IAB-DDT-laptop:~$ sudo apt-get install qgis
 ruth@UAF-IAB-DDT-laptop:~$ sudo apt-get install netcdf-bin nco ncview
 ruth@UAF-IAB-DDT-laptop:~$ sudo apt-get install vim
 ruth@UAF-IAB-DDT-laptop:~$ sudo apt-get install net-tools
+```
 
 For accessing UA VPNs with the new provider:
+```
 ruth@UAF-IAB-DDT-laptop:~$ sudo apt-get install openconnect network-manager-openconnect
 ruth@UAF-IAB-DDT-laptop:~$ sudo apt-get install network-manager-openconnect-gnome 
-
+```
 
 The following four should not have been done:
+```
 ruth@UAF-IAB-DDT-laptop:~$ sudo apt-get install ipython3
 ruth@UAF-IAB-DDT-laptop:~$ sudo pip3 install matplotlib
 ruth@UAF-IAB-DDT-laptop:~$ sudo pip3 install numpy pandas commentjson netCDF4
 ruth@UAF-IAB-DDT-laptop:~$ sudo pip3 install rasterio
-
+```
 
 Modify ~/.bashrc and ~/.vimrc based on notes in the Ubuntu 16.04 scripts for Vagrant
 
-clone dvm-dos-tem
-
-ruth@UAF-IAB-DDT-laptop:~/development/dvm-dos-tem$ sudo CUST_SSH_CONFIG="-e ssh -F /home/ruth/.ssh/config" DST="/data/mirrors/atlas/dvmdostem-input-catalog/" ./scripts/update-mirror.sh 
+Clone dvm-dos-tem
+```
+ruth@UAF-IAB-DDT-laptop:~/development/dvm-dos-tem$ sudo CUST_SSH_CONFIG="-e ssh -F /home/ruth/.ssh/config" DST="/data/mirrors/atlas/dvmdostem-input-catalog/" ./scripts/update-mirror.sh
+```
 
 For pyenv:
+```
 sudo apt-get install -y make build-essential libssl-dev zlib1g-dev \
 libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev \
 libncursesw5-dev xz-utils tk-dev libffi-dev liblzma-dev python-openssl
@@ -310,12 +316,17 @@ libncursesw5-dev xz-utils tk-dev libffi-dev liblzma-dev python-openssl
 jclein@UAF-IAB-DDT-laptop:~$ curl https://pyenv.run | bash
 jclein@UAF-IAB-DDT-laptop:~ $ pyenv install 3.8.5
 jclein@UAF-IAB-DDT-laptop:~ $ pyenv global 3.8.5
+```
 
 add to .bashrc:
+```
 export PATH="/home/jclein/.pyenv/bin:$PATH"
 eval "$(pyenv init -)"
 eval "$(pyenv virtualenv-init -)"
 eval "$(pyenv global 3.8.5)"
+```
 
+```
 jclein@UAF-IAB-DDT-laptop:~/development/dvm-dos-tem (master)$ pip install matplotlib
 jclein@UAF-IAB-DDT-laptop:~/development/dvm-dos-tem (master)$ pip install numpy pandas commentjson netCDF4 rasterio
+```
