@@ -352,5 +352,5 @@ because it seems more secure and doesn't require a user to deal with ssh keys.
 
         $ rsync -rv iocatalog@137.229.65.115:/data/mirrors/atlas/dvmdostem-input-catalog/ /tmp
 
-Seemed to work. I don't think the `iocatalog` user has write access to the /data directory so it 
+Seemed to work. I don't think the `iocatalog` user has write access to the `/data` directory so it 
 should be safe enough for now.
