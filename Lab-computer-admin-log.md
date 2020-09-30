@@ -332,3 +332,24 @@ jclein@UAF-IAB-DDT-laptop:~$ pip install numpy pandas commentjson netCDF4 raster
 ```
 Cloned dvm-dos-tem into /home/jclein/Desktop  
 Added Slack, Zoom, and Terminal to jclein's favorites bar.
+
+## 09-29-2020
+
+Trying to setup access for new users in our group to be able to sync with the input catalog.
+Problem is that Atlas (where our main input catalog is stored) is not really designed
+to be a publicly accessible server and to grant access to new users we need to go thru SNAP. 
+Using the lab computer means we can add/remove users as needed. The solution presented here is 
+still not fully publicly accessible (intentionally) because it requires the user 
+to be connected to UAF VPN or on campus to connect to the the lab computer!
+
+Considered just adding users to `admin`'s authorized_keys file, but ended up with this solution
+because it seems more secure and doesn't require a user to deal with ssh keys.
+1. add package "restricted ssh" (`rssh`) to lab computer: `$ sudo apt install rush`)
+2. edit the `/etc/rssh.conf`, simply uncomment the lines for `scp`, `rsync`, `sftp`.
+3. add new user (`iocatalog`) whose shell is `rssh`: `$ sudo useradd --create-home --shell /usr/bin/rssh iocatalog`
+4. set password for the new user: `$ sudo passwd iocatalog` (pw: temdl)
+5. test the command from another computer:
+    $ rsync -rv iocatalog@137.229.65.115:/data/mirrors/atlas/dvmdostem-input-catalog/ /tmp
+
+Seemed to work. I don't think the `iocatalog` user has write access to the /data directory so it 
+should be safe enough for now.
