@@ -344,13 +344,17 @@ to be connected to UAF VPN or on campus to connect to the the lab computer!
 
 Considered just adding users to `admin`'s authorized_keys file, but ended up with this solution
 because it seems more secure and doesn't require a user to deal with ssh keys.
+
+On the lab computer:
 1. add package "restricted ssh" (`rssh`) to lab computer: `$ sudo apt install rush`)
 2. edit the `/etc/rssh.conf`, simply uncomment the lines for `scp`, `rsync`, `sftp`.
 3. add new user (`iocatalog`) whose shell is `rssh`: `$ sudo useradd --create-home --shell /usr/bin/rssh iocatalog`
 4. set password for the new user: `$ sudo passwd iocatalog` (pw: temdl)
-5. test the command from another computer:
 
-        $ rsync -rv iocatalog@137.229.65.115:/data/mirrors/atlas/dvmdostem-input-catalog/ /tmp
+And on a local computer:
+1. test the command from another computer:
+
+        $ rsync -rv iocatalog@137.229.65.115:/data/mirrors/atlas/dvmdostem-input-catalog/ /path/to/where/ever/you/want/data
 
 Seemed to work. I don't think the `iocatalog` user has write access to the `/data` directory so it 
 should be safe enough for now.
