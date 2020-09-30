@@ -350,7 +350,7 @@ because it seems more secure and doesn't require a user to deal with ssh keys.
 4. set password for the new user: `$ sudo passwd iocatalog` (pw: temdl)
 5. test the command from another computer:
 
-    $ rsync -rv iocatalog@137.229.65.115:/data/mirrors/atlas/dvmdostem-input-catalog/ /tmp
+        $ rsync -rv iocatalog@137.229.65.115:/data/mirrors/atlas/dvmdostem-input-catalog/ /tmp
 
 Seemed to work. I don't think the `iocatalog` user has write access to the /data directory so it 
 should be safe enough for now.
