@@ -21,15 +21,14 @@ Then these things should be installed:
 Then, the forked dvm-dos-tem repository can be cloned:
 * git clone [here personal address]
 
-The original repositorz can be added as an upstream:
+The original repository can be added as an upstream:
 *  git remote add upstream https://github.com/ua-snap/dvm-dos-tem.git
 
 The next steps:
-*  make
 * sudo apt update
-*  cat env-setup-scripts/setup-env-for-pecanVM.sh
+* cat env-setup-scripts/setup-env-for-pecanVM.sh
 * source env-setup-scripts/setup-env-for-pecanVM.sh
-*  make
+* make
 
 Then you can run the model:
 *  ./dvmdostem
@@ -54,6 +53,15 @@ Installing things for that python environment:
 * pip install numpy
 * pip install pandas netCDF4 matplotlib xarray
 * pip install commentjson
+
+Accessing Linux files:
+* explorer.exe . (in the wsl)
+* \\wsl$ in the file explorer
+Note here, that issues are common and a known problem. If one way works, use that one. 
+
+Set up a new experiment:
+*../dvm-dos-tem/scripts/setup_working_directory.py --input-data-path ../dvmdostem-input-catalog/cru-ts40_ar5
+    _rcp85_mri-cgcm3_MurphyDome_10x10/ [name of experiment]
 
 
 
