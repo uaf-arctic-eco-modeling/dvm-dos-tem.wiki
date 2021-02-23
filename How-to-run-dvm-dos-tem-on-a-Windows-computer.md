@@ -60,7 +60,7 @@ Accessing Linux files:
 Note here, that issues are common and a known problem. If one way works, use that one. 
 
 Set up a new experiment:
-*../dvm-dos-tem/scripts/setup_working_directory.py --input-data-path ../dvmdostem-input-catalog/cru-ts40_ar5
+* ../dvm-dos-tem/scripts/setup_working_directory.py --input-data-path ../dvmdostem-input-catalog/cru-ts40_ar5
     _rcp85_mri-cgcm3_MurphyDome_10x10/ [name of experiment]
 
 
