@@ -43,4 +43,4 @@ With the appropriate virtualenv (and underlying Python version) set, use `pip` t
 matplotlib pandas commentjson netCDF4 dumpy bokeh GDAL geopandas ipython 
 ```
 
-
+From this point, the likely next steps are acquiring or assembling the input datasets relevant for your work with `dmvdostem`. The programs `scripts/create_region_input.py` and `scripts/create_site_input.py` are both designed to create dvmdostem compliant input datasets for historic and projected periods in Alaska and NW Canada using data downloaded from `snap.uaf.edu`.
