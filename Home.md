@@ -15,6 +15,7 @@ Welcome to the wiki for dvmdostem!
 [Sharing EQ](https://github.com/ua-snap/dvm-dos-tem/wiki/Sharing-EQ-calculations)  
 
 ### Using the Model
+[15 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/15-minutes-to-setup-dvmdostem)
 [30 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/30-minutes-to-setup-dvmdostem)  
 [90 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/90-minutes-to-setup-dvmdostem)  
 [Building the Model](https://github.com/ua-snap/dvm-dos-tem/wiki/Building-the-Model)  
