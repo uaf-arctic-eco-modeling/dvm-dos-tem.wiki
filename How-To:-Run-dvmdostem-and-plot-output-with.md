@@ -148,15 +148,18 @@ Finally, lets run some plotting scripts:
 develop@1538e66f79f1:/data/workflows/test-run$ plot_output_var.py --file output/VEGC_monthly_sc.nc
 # 1_SAMPLE_plot_output_var.png
 ```
+[[images/how-to-run-dvmdostem-and-plot-output/1_SAMPLE_plot_output_var.png]]
+
 
 ```bash
 develop@1538e66f79f1:/data/workflows/test-run$ plot_output_var.py --file output/RH_yearly_tr.nc
 # 2_SAMPLE_plot_output_var.png
 ```
+[[images/how-to-run-dvmdostem-and-plot-output/2_SAMPLE_plot_output_var.png]]
 
 ```bash
 develop@1538e66f79f1:/data/workflows/test-run$ output_utils.py --timeres monthly --yx 0 0 basic-ts --stitch tr  --vars VEGC --savename junk output
 # 1_plot_basic_timeseries.png
 ```
 > Note that the command line interface for this is misleading and there is a bunch of stuff that we never finished implementing, like the `--savename`.
-
+[[images/how-to-run-dvmdostem-and-plot-output/1_plot_basic_timeseries.png]]
