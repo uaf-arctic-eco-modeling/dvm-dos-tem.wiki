@@ -15,10 +15,10 @@ This tutorial will walk through doing a very basic `dvmdostem` run and plotting 
 
 ## Get setup
 
-Get an interactive session on the `dvmdostem_run` Docker container:
+Get an interactive session on the `dvmdostem-run` Docker container:
 
 ```bash
-$ docker-compose exec dvmdostem_run bash
+$ docker-compose exec dvmdostem-run bash
 develop@ac7293bc134b:/work$ 
 ```
 
