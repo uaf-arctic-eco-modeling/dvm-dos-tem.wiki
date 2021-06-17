@@ -4,10 +4,15 @@ This tutorial is not meant to be exhaustive and assumes that you have already se
 
 In general the steps to making a `dvmdostem` run are as follows:
 
-1. Decide where on your computer you want to store your model run.
-2. Decide what area you want to run.
+1. Decide where on your computer you want to store your model run(s).
+2. Decide what spatial (geographic) area you want to run.
 3. Decide what variables you want to have output
-4. Decide what other run parameters you want, i.e. years to run, which community type, etc
+4. Decide on all other run settings/parameters:
+* Which stages to run and for how many years.
+* Is the community type (CMT) fixed or driven by input vegetation.nc map?
+* For which stages should the output files be generated and saved?
+* Calibration settings if necessary (--cal-mode).
+* Any other command line options or environment settings.
 5. Launch the run
 6. Make plots or other analysis.
 
