@@ -8,11 +8,11 @@ In general the steps to making a `dvmdostem` run are as follows:
 2. Decide what spatial (geographic) area you want to run.
 3. Decide what variables you want to have output
 4. Decide on all other run settings/parameters:
-* Which stages to run and for how many years.
-* Is the community type (CMT) fixed or driven by input vegetation.nc map?
-* For which stages should the output files be generated and saved?
-* Calibration settings if necessary (--cal-mode).
-* Any other command line options or environment settings.
+    * Which stages to run and for how many years.
+    * Is the community type (CMT) fixed or driven by input vegetation.nc map?
+    * For which stages should the output files be generated and saved?
+    * Calibration settings if necessary (--cal-mode).
+    * Any other command line options or environment settings.
 5. Launch the run
 6. Make plots or other analysis.
 
