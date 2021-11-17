@@ -11,7 +11,7 @@
 <details>
   <summary>DVM-DOS-TEM Model Structure</summary>
   <ul>
-    <li><a href="https://github.com/ua-snap/dvm-dos-tem/wiki/Model_Overview_Structure">Structure</a></li>
+    <li><a href="https://github.com/ua-snap/dvm-dos-tem/wiki/Model-Overview-Structure">Structure</a></li>
     <li><a href="https://github.com/ua-snap/dvm-dos-tem/wiki/Model_Overview_Processes">Processes</a></li>
     <li><a href="https://github.com/ua-snap/dvm-dos-tem/wiki/Model_Overview_Inputs_Outputs">Inputs/Outputs</a></li>
   </ul>
