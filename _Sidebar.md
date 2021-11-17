@@ -31,7 +31,7 @@
 <details>
   <summary>Running DVM-DOS-TEM</summary>
   <ul>
-    <!-- Note for these pages, I opted to use the 
+    <!-- Note for these pages, I opted to use the -->
     <li><a href="https://github.com/ua-snap/dvm-dos-tem/wiki/Running_Conceptual">Conceptual</a></li>
     <li><a href="https://github.com/ua-snap/dvm-dos-tem/wiki/Running_Practical">Practical</a></li>
   </ul>
