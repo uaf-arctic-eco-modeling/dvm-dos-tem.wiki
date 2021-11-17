@@ -2,7 +2,7 @@
   <summary><a href="https://github.com/ua-snap/dvm-dos-tem/wiki">Introduction</a></summary>
   <ul>
     <li>
-     <a href="https://github.com/ua-snap/dvm-dos-tem/wiki">Intro</a>
+     <a href="https://github.com/ua-snap/dvm-dos-tem/wiki/Intro.md">Intro</a>
     </li>
   </ul>
 </details>
@@ -11,9 +11,9 @@
 <details>
   <summary>DVM-DOS-TEM Model Structure</summary>
   <ul>
-    <li><a href="https://github.com/ua-snap/dvm-dos-tem/wiki/">Structure</a></li>
-    <li><a href="https://github.com/ua-snap/dvm-dos-tem/wiki/">Processes</a></li>
-    <li><a href="https://github.com/ua-snap/dvm-dos-tem/wiki/">Inputs/Outputs</a></li>
+    <li><a href="https://github.com/ua-snap/dvm-dos-tem/wiki/Structure.md">Structure</a></li>
+    <li><a href="https://github.com/ua-snap/dvm-dos-tem/wiki/Processes.md">Processes</a></li>
+    <li><a href="https://github.com/ua-snap/dvm-dos-tem/wiki/Inputs_Outputs.md">Inputs/Outputs</a></li>
   </ul>
 </details>
 
