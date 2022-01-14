@@ -96,7 +96,7 @@ develop@1538e66f79f1:/data/workflows/test-run$ outspec_utils.py config/output_sp
 
 > Note that there the output specification is simply a csv file, so you can edit it by hand, the `outspec_utils.py` is simply a convenience tool with some error checking.
 
-> Also note that the order of arguments to `outspec_utils.py` is very counterintuitive. Basically the file you want to modify needs to be the last argument so that it doesn't get confused with the resolution specification.
+> Also note that the order of arguments to `outspec_utils.py` is very counterintuitive. Basically the file you want to modify needs to be the first argument so that it doesn't get confused with the resolution specification.
 
 ## Launch your run
 
