@@ -46,7 +46,7 @@ Some of the information in the following links may overlap.
 [Old I/O](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_(PRE-IO-REFACTOR):-Inputs-Outputs,-and-Parameters)  
 [I/O Refactor Notes](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_-IO-REFACTOR-NOTES)
 
-The following pages have migrated to the Google Doc "dvmdostem-knowledge-base". You can find the old version in the sidebar at the bottom, prefixed with "ZZ_M2GD"
+### The following pages have migrated to the Google Doc "dvmdostem-knowledge-base". You can find the old version in the sidebar at the bottom, prefixed with "ZZ_M2GD"
 [Contribution Tutorial](https://github.com/ua-snap/dvm-dos-tem/wiki/Contribution-Tutorial)  
 [Git Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Git,-branching-conventions-and-workflow)  
 [Version Control Primer](https://github.com/ua-snap/dvm-dos-tem/wiki/Version-Control-Primer)  
