@@ -1,4 +1,5 @@
 Welcome to the wiki for dvmdostem!  
+> NOTE: (Feb 2022), we are in the process of migrating most of this wiki content into a Google Doc, which will eventually be published in a yet-to-be-determined form in place of this wiki.
 
 ### Introduction to Science
 [5-minute Intro to Science](https://github.com/ua-snap/dvm-dos-tem/wiki/05-minute-intro-to-science)  
@@ -31,13 +32,6 @@ Welcome to the wiki for dvmdostem!
 Some of the information in the following links may overlap.  
 [Debugging with QTCreator](https://github.com/ua-snap/dvm-dos-tem/wiki/Debugging-with-QTCreator)  
 
-The following pages have migrated to the Google Doc "dvmdostem-knowledge-base". You can find the old version in the sidebar at the bottom, prefixed with "ZZ_M2GD"
-
-[Contribution Tutorial](https://github.com/ua-snap/dvm-dos-tem/wiki/Contribution-Tutorial)  
-[Git Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Git,-branching-conventions-and-workflow)  
-[Version Control Primer](https://github.com/ua-snap/dvm-dos-tem/wiki/Version-Control-Primer)  
-[Version Control & Git](https://github.com/ua-snap/dvm-dos-tem/wiki/Version-Control-and-Git)
-
 ### General Information
 [Acronyms](https://github.com/ua-snap/dvm-dos-tem/wiki/Acronyms)  
 [Associated People](https://github.com/ua-snap/dvm-dos-tem/wiki/Associated-People)  
@@ -50,4 +44,10 @@ The following pages have migrated to the Google Doc "dvmdostem-knowledge-base". 
 
 ### Old Information (archive)
 [Old I/O](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_(PRE-IO-REFACTOR):-Inputs-Outputs,-and-Parameters)  
-[I/O Refactor Notes](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_-IO-REFACTOR-NOTES)  
+[I/O Refactor Notes](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_-IO-REFACTOR-NOTES)
+
+The following pages have migrated to the Google Doc "dvmdostem-knowledge-base". You can find the old version in the sidebar at the bottom, prefixed with "ZZ_M2GD"
+[Contribution Tutorial](https://github.com/ua-snap/dvm-dos-tem/wiki/Contribution-Tutorial)  
+[Git Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Git,-branching-conventions-and-workflow)  
+[Version Control Primer](https://github.com/ua-snap/dvm-dos-tem/wiki/Version-Control-Primer)  
+[Version Control & Git](https://github.com/ua-snap/dvm-dos-tem/wiki/Version-Control-and-Git)
