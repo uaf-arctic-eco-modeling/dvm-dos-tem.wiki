@@ -31,7 +31,8 @@ Welcome to the wiki for dvmdostem!
 Some of the information in the following links may overlap.  
 [Debugging with QTCreator](https://github.com/ua-snap/dvm-dos-tem/wiki/Debugging-with-QTCreator)  
 
-The following pages have migrated to Google Doc dvmdostem-knowledge-base. You can find the old version in the sidebar at the bottom, prefixed with "ZZ_M2GD"
+The following pages have migrated to the Google Doc "dvmdostem-knowledge-base". You can find the old version in the sidebar at the bottom, prefixed with "ZZ_M2GD"
+
 [Contribution Tutorial](https://github.com/ua-snap/dvm-dos-tem/wiki/Contribution-Tutorial)  
 [Git Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Git,-branching-conventions-and-workflow)  
 [Version Control Primer](https://github.com/ua-snap/dvm-dos-tem/wiki/Version-Control-Primer)  
