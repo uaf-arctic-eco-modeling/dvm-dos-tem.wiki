@@ -7,7 +7,6 @@ Welcome to the wiki for dvmdostem!
 
 ### Introduction to Model
 [5-minute Intro to Software](https://github.com/ua-snap/dvm-dos-tem/wiki/05-minute-intro-to-software)  
-[I/O, Parameters (migrated to google docs)](https://github.com/ua-snap/dvm-dos-tem/wiki/Inputs,-Outputs,-and-Parameters)  
 [Loop Order](https://github.com/ua-snap/dvm-dos-tem/wiki/Loop-Order)  
 [Run Stages](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Stages)  
 [Extrapolation vs Calibration](https://github.com/ua-snap/dvm-dos-tem/wiki/Extrapolation-and-Calibration-Modes)  
@@ -47,6 +46,7 @@ Some of the information in the following links may overlap.
 
 The following pages have migrated to the Google Doc "dvmdostem-knowledge-base". You can find the old version in the sidebar at the bottom, prefixed with "ZZ_M2GD"
 
+[I/O, Parameters (migrated to google docs)](https://github.com/ua-snap/dvm-dos-tem/wiki/Inputs,-Outputs,-and-Parameters)  
 [Modeling Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Modeling-Workflow) 
 [Contribution Tutorial](https://github.com/ua-snap/dvm-dos-tem/wiki/Contribution-Tutorial)  
 [Git Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Git,-branching-conventions-and-workflow)  
