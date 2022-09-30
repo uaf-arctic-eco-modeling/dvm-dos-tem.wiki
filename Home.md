@@ -1,5 +1,15 @@
-Welcome to the wiki for dvmdostem!  
-> NOTE: (Feb 2022), we are in the process of migrating most of this wiki content into a Google Doc, which will eventually be published in a yet-to-be-determined form in place of this wiki.
+Welcome to the wiki for dvmdostem! 
+ 
+## IMPORTANT NOTE
+
+**September 2022.** We are in the process of migrating most of this wiki content Github pages!
+
+Access the new site here:
+ 
+http://ua-snap.github.io/dvm-dos-tem/index.html
+
+***
+
 
 ### Introduction to Science
 [5-minute Intro to Science](https://github.com/ua-snap/dvm-dos-tem/wiki/05-minute-intro-to-science)   
