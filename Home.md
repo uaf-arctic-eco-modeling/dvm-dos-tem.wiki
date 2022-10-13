@@ -6,7 +6,7 @@ Welcome to the wiki for dvmdostem!
 
 Access the new site here:
  
-http://ua-snap.github.io/dvm-dos-tem/index.html
+https://uaf-arctic-eco-modeling.github.io/dvm-dos-tem/index.html
 
 ***
 
