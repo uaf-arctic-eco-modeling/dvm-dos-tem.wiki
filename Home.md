@@ -26,8 +26,7 @@ https://uaf-arctic-eco-modeling.github.io/dvm-dos-tem/index.html
 ### Using the Model
 [15 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/15-minutes-to-setup-dvmdostem)  
 [30 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/30-minutes-to-setup-dvmdostem)  
-[90 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/90-minutes-to-setup-dvmdostem)  
-[Building the Model](https://github.com/ua-snap/dvm-dos-tem/wiki/Building-the-Model)  
+[90 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/90-minutes-to-setup-dvmdostem)   
 [Possible Build Errors]()  
 [Possible Run Errors](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Errors)  
 [Visualizing outputs: soil](https://github.com/ua-snap/dvm-dos-tem/wiki/Postprocessing:-visualizing-soil-data)
