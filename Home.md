@@ -20,8 +20,7 @@ https://uaf-arctic-eco-modeling.github.io/dvm-dos-tem/index.html
 [Loop Order](https://github.com/ua-snap/dvm-dos-tem/wiki/Loop-Order)  
 [Run Stages](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Stages)  
 [Extrapolation vs Calibration](https://github.com/ua-snap/dvm-dos-tem/wiki/Extrapolation-and-Calibration-Modes)  
-[Parallel Options](https://github.com/ua-snap/dvm-dos-tem/wiki/Parallel-Options)  
-[Sharing EQ](https://github.com/ua-snap/dvm-dos-tem/wiki/Sharing-EQ-calculations)  
+[Parallel Options](https://github.com/ua-snap/dvm-dos-tem/wiki/Parallel-Options)    
 
 ### Using the Model
 [15 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/15-minutes-to-setup-dvmdostem)  
@@ -42,8 +41,7 @@ Some of the information in the following links may overlap.
 ### General Information 
 [FAQ](https://github.com/ua-snap/dvm-dos-tem/wiki/FAQ)  
 
-### SNAP-specific Information
-[AIEM](https://github.com/ua-snap/dvm-dos-tem/wiki/AIEM)  
+### SNAP-specific Information  
 [PEST](https://github.com/ua-snap/dvm-dos-tem/wiki/PEST)  
 [PEST on Atlas](https://github.com/ua-snap/dvm-dos-tem/wiki/notes:-setting-up-for-PEST---on-Atlas)  
 
