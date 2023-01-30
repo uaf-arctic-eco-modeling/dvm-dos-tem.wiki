@@ -39,9 +39,7 @@ https://uaf-arctic-eco-modeling.github.io/dvm-dos-tem/index.html
 Some of the information in the following links may overlap.  
 [Debugging with QTCreator](https://github.com/ua-snap/dvm-dos-tem/wiki/Debugging-with-QTCreator)  
 
-### General Information
-[Acronyms](https://github.com/ua-snap/dvm-dos-tem/wiki/Acronyms)  
-[Associated People](https://github.com/ua-snap/dvm-dos-tem/wiki/Associated-People)  
+### General Information 
 [FAQ](https://github.com/ua-snap/dvm-dos-tem/wiki/FAQ)  
 
 ### SNAP-specific Information
