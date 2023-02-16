@@ -41,10 +41,6 @@ Some of the information in the following links may overlap.
 ### General Information 
 [FAQ](https://github.com/ua-snap/dvm-dos-tem/wiki/FAQ)  
 
-### SNAP-specific Information  
-[PEST](https://github.com/ua-snap/dvm-dos-tem/wiki/PEST)  
-[PEST on Atlas](https://github.com/ua-snap/dvm-dos-tem/wiki/notes:-setting-up-for-PEST---on-Atlas)  
-
 ### Old Information (archive)
 [Old I/O](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_(PRE-IO-REFACTOR):-Inputs-Outputs,-and-Parameters)  
 [I/O Refactor Notes](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_-IO-REFACTOR-NOTES)
