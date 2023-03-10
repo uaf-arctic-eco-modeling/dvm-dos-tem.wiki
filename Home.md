@@ -2,9 +2,9 @@ Welcome to the wiki for dvmdostem!
  
 ## IMPORTANT NOTE
 
-**September 2022.** We are in the process of migrating most of this wiki content Github pages!
+**March 2023.** We are in the process of migrating most of this wiki content elsewhere. Some of the information here might still be current, but a lot of it is out of date and should not be depended on.
 
-Access the new site here:
+New documentation:
  
 https://uaf-arctic-eco-modeling.github.io/dvm-dos-tem/index.html
 
@@ -37,9 +37,6 @@ https://uaf-arctic-eco-modeling.github.io/dvm-dos-tem/index.html
 ### Developing the Model
 Some of the information in the following links may overlap.  
 [Debugging with QTCreator](https://github.com/ua-snap/dvm-dos-tem/wiki/Debugging-with-QTCreator)  
-
-### General Information 
-[FAQ](https://github.com/ua-snap/dvm-dos-tem/wiki/FAQ)  
 
 ### Old Information (archive)
 [Old I/O](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_(PRE-IO-REFACTOR):-Inputs-Outputs,-and-Parameters)  
