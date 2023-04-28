@@ -28,23 +28,9 @@ https://uaf-arctic-eco-modeling.github.io/dvm-dos-tem/index.html
 [Possible Run Errors](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Errors)  
 [Visualizing outputs: soil](https://github.com/ua-snap/dvm-dos-tem/wiki/Postprocessing:-visualizing-soil-data)
 ### Workflow Examples
-[Run in different geographic area](https://github.com/ua-snap/dvm-dos-tem/wiki/Workflow-Example-examine-different-geographic-area)
-
-[Compare two model runs](https://github.com/ua-snap/dvm-dos-tem/wiki/Workflow-Example-compare-two-model-runs)
-
-### Developing the Model
-Some of the information in the following links may overlap.  
-[Debugging with QTCreator](https://github.com/ua-snap/dvm-dos-tem/wiki/Debugging-with-QTCreator)  
+[Run in different geographic area](https://github.com/ua-snap/dvm-dos-tem/wiki/Workflow-Example-examine-different-geographic-area)  
+[Compare two model runs](https://github.com/ua-snap/dvm-dos-tem/wiki/Workflow-Example-compare-two-model-runs)  
 
 ### Old Information (archive)
 [Old I/O](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_(PRE-IO-REFACTOR):-Inputs-Outputs,-and-Parameters)  
 [I/O Refactor Notes](https://github.com/ua-snap/dvm-dos-tem/wiki/ZZ_-IO-REFACTOR-NOTES)
-
-The following pages have migrated to the Google Doc "dvmdostem-knowledge-base". You can find the old version in the sidebar at the bottom, prefixed with "ZZ_M2GD"
-
-[I/O, Parameters (migrated to google docs)](https://github.com/ua-snap/dvm-dos-tem/wiki/Inputs,-Outputs,-and-Parameters)  
-[Modeling Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Modeling-Workflow) 
-[Contribution Tutorial](https://github.com/ua-snap/dvm-dos-tem/wiki/Contribution-Tutorial)  
-[Git Workflow](https://github.com/ua-snap/dvm-dos-tem/wiki/Git,-branching-conventions-and-workflow)  
-[Version Control Primer](https://github.com/ua-snap/dvm-dos-tem/wiki/Version-Control-Primer)  
-[Version Control & Git](https://github.com/ua-snap/dvm-dos-tem/wiki/Version-Control-and-Git)
