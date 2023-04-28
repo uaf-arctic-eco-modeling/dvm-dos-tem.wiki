@@ -17,10 +17,8 @@ https://uaf-arctic-eco-modeling.github.io/dvm-dos-tem/index.html
 
 ### Introduction to Model
 [5-minute Intro to Software](https://github.com/ua-snap/dvm-dos-tem/wiki/05-minute-intro-to-software)  
-[Loop Order](https://github.com/ua-snap/dvm-dos-tem/wiki/Loop-Order)  
-[Run Stages](https://github.com/ua-snap/dvm-dos-tem/wiki/Run-Stages)  
-[Extrapolation vs Calibration](https://github.com/ua-snap/dvm-dos-tem/wiki/Extrapolation-and-Calibration-Modes)  
-[Parallel Options](https://github.com/ua-snap/dvm-dos-tem/wiki/Parallel-Options)    
+[Loop Order](https://github.com/ua-snap/dvm-dos-tem/wiki/Loop-Order)   
+[Extrapolation vs Calibration](https://github.com/ua-snap/dvm-dos-tem/wiki/Extrapolation-and-Calibration-Modes)     
 
 ### Using the Model
 [15 Minutes to dvmdostem](https://github.com/ua-snap/dvm-dos-tem/wiki/15-minutes-to-setup-dvmdostem)  
